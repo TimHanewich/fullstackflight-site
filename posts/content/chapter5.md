@@ -5,7 +5,7 @@ description: 'Step inside a MicroPython flight controller running on a Raspberry
 ---
 
 # Full-Stack Flight, Chapter 5: Quadcopter, Part 3: The Flight Controller
-![banner](https://i.imgur.com/aA4AtE7.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/aA4AtE7.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0). This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
@@ -23,7 +23,7 @@ That said, this isn't without trade-offs. As mentioned above, MicroPython runs s
 ## The Centauri Flight Controller: What it is, What it isn't
 Within the domain of quadcopter flight controllers and computers, there are what I'd call four "levels" of flight control, which I'll describe below.
 
-![four levels of digital flight control](https://i.imgur.com/kQ4pQuv.png)
+![four levels of digital flight control](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/kQ4pQuv.png)
 
 - **Rate Control**: the most primitive form of flight controller. It only monitors and controls angular velocity (the rate of change in orientation). If the pilot lifts off the sticks, the flight controller tries to achieve zero change in orientation, holding whatever orientation it's currently in.
 - **Attitude Control**: one level up from rate control. This is more complex: the flight controller not only observes and controls the rate of change in orientation, but also its absolute orientation: its pitch and roll angle relative to the ground. If the pilot lifts off the sticks, the flight controller tries to "level out" the quadcopter, achieving 0 degrees of pitch and roll.
@@ -41,7 +41,7 @@ The first is the **startup sequence**: everything the flight controller does to 
 
 The second is the **control loop**: the core loop that continuously and rapidly performs all normal operation, both in flight and when grounded.
 
-![Centauri Flight Controller Architecture Visualization](https://i.imgur.com/bnEmiu2.png)
+![Centauri Flight Controller Architecture Visualization](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/bnEmiu2.png)
 
 The graphic above depicts the high-level architecture of the Centauri Flight Controller, split into its two "phases." I'll describe each step in detail in the sections below, alongside some code snippets!
 
@@ -65,7 +65,7 @@ led = machine.Pin("LED", machine.Pin.OUT)
 led.on()
 ```
 
-![onboard LED](https://i.imgur.com/U76Uwd3.png)
+![onboard LED](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/U76Uwd3.png)
 
 As shown in the image above, the Raspberry Pi Pico has a small onboard LED that can be controlled by code. I turn it on simply to confirm that power has successfully reached the Pico and the flight controller code is now running.
 
@@ -95,7 +95,7 @@ I'll elaborate on two things in the code snippet above:
 
 `duty_ns`: you'll notice `duty_ns` is set to `1000000`. This value is **1,000,000** nanoseconds, the **width of the PWM signal**. In the world of ESCs, a pulse width of 1,000,000 ns represents 0% throttle, while 2,000,000 ns represents 100% throttle. So by initializing each motor's pulse width at 1,000,000 nanoseconds, we start each at 0% throttle.
 
-![pulse width](https://i.imgur.com/9l9QAGe.png)
+![pulse width](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/9l9QAGe.png)
 
 The graphic above depicts this, showing the pulse width changing to represent different throttle levels. 0% throttle lasts 1 ms and 100% throttle lasts 2 ms, with linear scaling between the two.
 
@@ -749,7 +749,7 @@ if excess_us > 0:
 ```
 
 ## Close
-![first boot](https://i.imgur.com/rqTUDaU.png)
+![first boot](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/rqTUDaU.png)
 
 We've now covered arguably the most challenging part of the entire *Centauri* ecosystem! We designed and printed the airframe in [chapter 3](../chapter3), added and wired up the hardware in [chapter 4](../chapter4), and have now programmed the flight controller firmware here in chapter 5!
 

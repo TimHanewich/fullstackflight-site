@@ -5,7 +5,7 @@ description: 'Walk through the design of a 3D-printed quadcopter airframe, from 
 ---
 
 # Full-Stack Flight, Chapter 3: Quadcopter, Part 1: Designing a 3D-Printed Airframe
-![banner](https://i.imgur.com/VRfvxHI.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/VRfvxHI.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0). This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
@@ -13,7 +13,7 @@ As mentioned in a previous chapter, one of my goals with the new *Centauri* quad
 
 After a month and change of planning and designing, I had a finished body!
 
-![flyaround_1080](https://i.imgur.com/aTfsBlg.gif)
+![flyaround_1080](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/aTfsBlg.gif)
 
 The airframe design files are [on Thingiverse](https://www.thingiverse.com/thing:7429193). Follow the [Quadcopter Build Guide](../quadcopter-build-guide/) for assembly instructions.
 
@@ -47,17 +47,17 @@ In this section I'll document, in detail, the airframe design I developed to acc
 
 Given my 5-inch goal (prop diameter) and my desire to keep the frame 3D-printer friendly (not huge!), my first decision was to space the motors exactly 200mm apart:
 
-![measurements with props](https://i.imgur.com/SDOqmRm.png)
+![measurements with props](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/SDOqmRm.png)
 
 At 200 millimeters between motors, the 5-inch props (127mm) have plenty of clearance from each other and won't strike any onboard components.
 
 To hold all of the planned hardware and electronics, I designed the airframe with two levels: a lower level ("level 1") and an upper level ("level 2"):
 
-![levels](https://i.imgur.com/cxuBjoK.png)
+![levels](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/cxuBjoK.png)
 
 The two levels are separated by 19.5 mm, a gap conveniently set by the height of the arms themselves. I sized this height to exactly match what an M3*30mm screw provides!
 
-![M3*30mm](https://i.imgur.com/ed3qHKK.png)
+![M3*30mm](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/ed3qHKK.png)
 
 The arms incorporate several design considerations:
 - The 19mm x 16mm hole pattern at the end (where the motor mounts) perfectly matches the mounting screw positions of [the motors I used](https://amzn.to/4pgOY9G).
@@ -65,36 +65,36 @@ The arms incorporate several design considerations:
 - A 2mm "tunnel" through that bridge lets a small zip tie pass through and clamp the ESC firmly in place.
 - Two M3 holes at the base of the arm let two M3*30mm screws pass through, holding the two levels together while the arm acts as a natural spacer between them.
 
-![arm_design](https://i.imgur.com/MeEeymi.png)
+![arm_design](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/MeEeymi.png)
 
 The arm above is shared by all four positions, with only minor modifications on some versions to accommodate an antenna mast.
 
 The lower level holds the electronics needed for flight: the carrier board with its Raspberry Pi Pico, the HC-12 radio module, the MPU-6050 IMU, and the MP1584EN 5V regulator.
 
-![Lower electronics bay with components](https://i.imgur.com/TGhhh6k.png)
+![Lower electronics bay with components](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/TGhhh6k.png)
 
 The carrier board is secured to the lower plate with M2 screws. The Pico is soldered onto the board, with its USB port accessible from outside the frame for programming and downloading telemetry.
 
-![Carrier-board mounting points and accessible Raspberry Pi Pico USB port](https://i.imgur.com/M0uga26.png)
+![Carrier-board mounting points and accessible Raspberry Pi Pico USB port](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/M0uga26.png)
 
 The MPU-6050 sits in a small printed frame near the center of the aircraft. Double-sided foam tape secures the sensor and helps isolate it from motor vibration. Its orientation matters; the build guide shows how to position it.
 
-![MPU-6050 printed frame, foam-tape mounting, and sensor orientation](https://i.imgur.com/Le4CZCV.png)
+![MPU-6050 printed frame, foam-tape mounting, and sensor orientation](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Le4CZCV.png)
 
 The HC-12 sits at the rear left, close to the antenna mast. Zip ties secure it to the lower plate, with its antenna connector facing rearward. This keeps the coaxial cable route short. The mounting slots let the zip ties pass through the lower plate and around the HC-12, holding the module in place without mounting screws.
 
-![HC-12 mounting slots and zip-tie routing in the lower plate](https://i.imgur.com/p4EEWkx.png)
+![HC-12 mounting slots and zip-tie routing in the lower plate](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/p4EEWkx.png)
 
 The MP1584EN regulator is also secured with a zip tie. It supplies regulated 5V power for the electronics. Battery leads exit through the rear of the lower plate and are held down with zip ties, ending in an XT60 connector for the flight battery. Securing these leads provides strain relief, helping prevent cable movement from pulling on the electrical connections.
 
-![MP1584EN regulator mounting and rear battery-lead strain relief](https://i.imgur.com/XlLTAEy.png)
+![MP1584EN regulator mounting and rear battery-lead strain relief](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/XlLTAEy.png)
 
 The upper level holds three components:
 - The battery, which takes up the vast majority of this level. As mentioned, I used a rather large 4S 3,300 mAh battery!
 - A 3-prong GoPro mount at the very front of the drone. It can hold a GoPro, or really any device with a compatible 2-prong mount!
 - The antenna mast at the rear of the drone (shown in red). While it isn't technically *on* the upper-level plate, antenna line of sight is very important, so I positioned the antenna at the very top of this mast, away from electronics that could interfere or obstruct it.
 
-![level2_components](https://i.imgur.com/dEDRxz6.png)
+![level2_components](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/dEDRxz6.png)
 
 ## Unused Design Aspects
 As mentioned earlier, the Centauri airframe includes several design elements that aren't used in the current iteration of *Centauri* but are available to leverage in the future.
@@ -103,20 +103,20 @@ One of those future ideas was mounting a LiDAR unit to the underbelly, letting t
 
 The simple solution was four M4 screw holes on the lower level.
 
-![M4 holes for landing studs](https://i.imgur.com/GqHYMol.png)
+![M4 holes for landing studs](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/GqHYMol.png)
 
 Four M4*30mm screws can thread through to act as "landing legs", keeping the LiDAR module off the ground. I would *not* recommend landing on these on cement, as they're rigid with no flexibility or "cushion." Instead, I gently set the quadcopter on them before takeoff and always do a soft landing on grass.
 
-![M4 studsTF Luna on underbelly](https://i.imgur.com/RFNRN2m.png)
+![M4 studsTF Luna on underbelly](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/RFNRN2m.png)
 
 For mounting the LiDAR unit itself (a [TF Luna](https://amzn.to/4fk1hxM)), two small M2 holes at the center let the unit attach to the underbelly. If you scroll up, you'll see this M2 hole also penetrates the MPU-6050 frame!
 
-![M2 holes for mounting TF Luna to underbelly](https://i.imgur.com/g6aAUN1.png)
+![M2 holes for mounting TF Luna to underbelly](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/g6aAUN1.png)
 
 ## Four Configurations
 The section above described the Centauri airframe in "Configuration D", its most advanced and capable form. There are actually *four* configurations, each only slightly different from the others.
 
-![configurations](https://i.imgur.com/dd01Brh.png)
+![configurations](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/dd01Brh.png)
 
 As seen above, the only thing that changes across the four configurations is the **antenna position**. I found the 433 MHz antenna's position significantly affects the quadcopter's range; each configuration achieves a different antenna position, and thus a different range:
 - **Configuration A: Internal Spring Antenna = Least Range** - this configuration uses *no* externally mounted 433 MHz antenna at all! It relies on the [HC-12's standard spring antenna](https://www.google.com/search?udm=2&q=hc12+spring+antenna) soldered directly to the HC-12 and bent into a compromised position to fit the tight gap between levels 1 and 2. I **do not recommend** this configuration, as it severely limits range, but I'll grant that it's the quickest to get running, the simplest, the most durable, and perfectly fine for a first iteration just to validate that the quadcopter works.
@@ -155,19 +155,19 @@ Print one lower plate, one upper plate, four arms, the MPU-6050 frame, and the t
 
 That's **10 printed pieces**, or **11 with the optional GoPro mount**. The layout below shows the complete set so you can check that you have everything before assembly.
 
-![Complete set of printed airframe parts, including the optional GoPro mount](https://i.imgur.com/pBxx105.png)
+![Complete set of printed airframe parts, including the optional GoPro mount](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/pBxx105.png)
 
 Below are some photos I got while printing a few of the parts!
 
 *Printing the lower level:*
 
-![printing lower level](https://i.imgur.com/0L9z7Zc.jpeg)
+![printing lower level](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/0L9z7Zc.jpg)
 
 *Printing the arms:*
 
-![printing the arms 1](https://i.imgur.com/MnDo5US.jpeg)
+![printing the arms 1](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/MnDo5US.jpg)
 
-![printing the arms 2](https://i.imgur.com/G4NlhgW.jpeg)
+![printing the arms 2](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/G4NlhgW.jpg)
 
 ## Close
 With the body designed and printed, the next chapter details the hardware package and electronics wiring mounted onboard: the sensors and components that make flight possible in the first place!

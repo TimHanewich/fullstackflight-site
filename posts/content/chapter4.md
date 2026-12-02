@@ -5,7 +5,7 @@ description: 'Get to know the hardware onboard Centauri and how its carrier boar
 ---
 
 # Full-Stack Flight, Chapter 4: Quadcopter, Part 2: Hardware and Electronics Package
-![banner](https://i.imgur.com/dKRuwCe.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/dKRuwCe.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0). This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
@@ -19,7 +19,7 @@ Like any flight system, the full hardware and electronics package can appear sop
 
 The image below shows all hardware onboard *Centauri*, classified into four sections:
 
-![pic of all onboard hardware, classified](https://i.imgur.com/v51C7Zr.png)
+![pic of all onboard hardware, classified](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/v51C7Zr.png)
 
 - **Avionics**: the central nervous system and "brain" of the operation.
 - **Propulsion**: the active elements that directly make the drone fly.
@@ -28,7 +28,7 @@ The image below shows all hardware onboard *Centauri*, classified into four sect
 
 The two most important categories to understand are **Avionics** and **Propulsion**, as these are the "bread and butter" of quadcopters. The diagram below gives a high-level visualization of the basic process chain a quadcopter flight controller follows, and how the **avionics** and **propulsion** hardware work together to achieve stable flight:
 
-![Flight Control Chain](https://i.imgur.com/6GhtfyW.png)
+![Flight Control Chain](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/6GhtfyW.png)
 
 In the diagram above, each blue box is a different hardware component onboard the quadcopter. Each component plays a unique and vital role during flight. **If you are new to quadcopters and want to grasp how they work, focus on understanding how each of these components work together to achieve flight!** I'll provide a crash course below to get you started.
 
@@ -76,7 +76,7 @@ The first area we'll focus on is *Centauri's* avionics package. As mentioned in 
 
 Several components make up the avionics package:
 
-![avionics](https://i.imgur.com/d1MwR1Y.png)
+![avionics](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/d1MwR1Y.png)
 
 **Microcontroller**: the microcontroller is the "brain" of the entire quadcopter operation. It runs firmware, called the "flight controller", that performs a number of operations at a very rapid rate to achieve flight - but more on that in the next chapter! Within the propulsion chain, the microcontroller's role is to provide the **throttle signal** (in [Pulse Width Modulation](https://en.wikipedia.org/wiki/Pulse-width_modulation), or PWM, format) to each of the four ESCs (throttle from 0-100%), controlling the speed of each of the four motors to vary the thrust each propeller provides.
 
@@ -90,12 +90,12 @@ In *Centauri* I used the [MPU-6050](https://amzn.to/4yh76Ev), a very common, low
 
 As described in the previous chapter, all three critical avionics elements are securely mounted on the **lower level** of the airframe:
 
-![avionics mounted to lower level](https://i.imgur.com/zDKA1rb.png)
+![avionics mounted to lower level](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/zDKA1rb.png)
 
 ## Propulsion
 What physical components onboard the quadcopter allow it to actually lift off? Enter the **propulsion** package!
 
-![propulsion](https://i.imgur.com/Z8S0C7f.png)
+![propulsion](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Z8S0C7f.png)
 
 **Propellers**: the propellers on a quadcopter are arguably the most important component! The propellers are what spin and push air downward, producing the downward pressure that creates lift and allows the quadcopter to achieve flight.
 
@@ -105,7 +105,7 @@ Trust me, you could do a *very* deep dive into the science behind propellers and
 
 While I went with very high-performance motors in my previous quadcopter build, [Scout](https://timhanewich.medium.com/taking-flight-with-the-raspberry-pi-pico-micropython-diy-quadcopter-drone-61ed4f7ee746), for *Centauri* I opted for middle/low-performance motors. I used four Readytosky 2300 KV Brushless DC Motors, purchased on Amazon [here](https://amzn.to/44lyILf). The **KV value** of 2300 means that for every one volt applied to the motor, it is capable of spinning an additional 2,300 RPM. So at 14.8 volts (4S LiPo), these motors can spin at 34,000 RPM under no load. A high KV value like this is important for spinning propellers, as high speed is needed to move air and create lift efficiently.
 
-![motors](https://i.imgur.com/0QLtzYT.png)
+![motors](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/0QLtzYT.png)
 
 The motors connect to their ESCs through short intermediate wires with insulated splices and strain relief, as shown in the build guide. This avoids pulling directly on the ESC pads when the motor leads move. Wire size must suit the motor current; these are power connections, not signal wires.
 
@@ -113,7 +113,7 @@ The motors connect to their ESCs through short intermediate wires with insulated
 
 However, that switching of the magnetic poles within the motor is *very* fast - as in many tens of thousands of times per second! This switching rate, usually between 20,000 and 100,000 times per second, exceeds what a normal microcontroller can achieve. Because of this, quadcopters that use BLDCs typically have four **Electronic Speed Controllers** (ESCs) onboard, solely responsible for rapidly switching the supply of electricity to each of the four motors, changing the polarity of the stator within each motor and causing the rotor to turn.
 
-![escs](https://i.imgur.com/D4vtGHw.png)
+![escs](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/D4vtGHw.png)
 
 In the image above you'll see the ESCs I used for *Centauri* mounted to the frame. I purchased these ESCs as a [4-pack from Amazon](https://amzn.to/3SMnnBr) and was very pleased with their compact footprint and light weight.
 
@@ -136,7 +136,7 @@ The supply current from the battery directly powers the ESCs and motors. But wha
 
 Before connecting the regulator output to the rest of the electronics, verify it is set to 5V with a multimeter. Match the carrier board's VIN pads to the module's VIN terminals and VOUT pads to VOUT, with positive and ground matched on each pair. The build guide shows the mounting and connections.
 
-![MP1584EN regulator mounted beside the radio and carrier board](https://i.imgur.com/b4fa8cY.png)
+![MP1584EN regulator mounted beside the radio and carrier board](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/b4fa8cY.png)
 
 A buck converter regulates its output within its specified input range and load limits. Set and check the output before connecting sensitive electronics; do not assume that a module arrives adjusted correctly.
 
@@ -146,7 +146,7 @@ While building *Centauri*, I learned that managing and regulating the power supp
 
 I discovered this after some pretty severe accidents. The *Centauri* quadcopter was severely limited in range - at only tens of meters away, it would struggle to receive clean signals from the pilot's transmitter, often resulting in crashes. Upon further testing with an [RTL-SDR](https://amzn.to/44UV46q), I found there was a *serious* amount of noise coming from the antenna on the quadcopter, even while idling at a low RPM.
 
-![example gif of crash due to Rx cut out](https://i.imgur.com/Sd3Yyyz.gif)
+![example gif of crash due to Rx cut out](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Sd3Yyyz.gif)
 
 *The above shows an example of a crash due to a Rx communication issue.*
 
@@ -158,7 +158,7 @@ I made some changes, described below, that drastically reduced the noise in the 
 
 After implementing the capacitors and ferrite beads, I saw quite a bit of improvement in the ambient electrical noise present while the ESCs are operating:
 
-![before and after ferrite beads and capacitors](https://i.imgur.com/gHiBzPP.png)
+![before and after ferrite beads and capacitors](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/gHiBzPP.png)
 
 As you can see above, the severe noise pollution from the ESCs was drastically reduced by implementing the capacitors and ferrite beads; this improves the ability of the highly-sensitive HC-12 to receive messages from the transmitter.
 
@@ -169,7 +169,7 @@ In addition to the "active" components above, which play a direct role in the fu
 
 You can read more about voltage dividers [here](https://ohmslawcalculator.com/voltage-divider-calculator), but the gist is that a voltage divider with an R1 resistor of 100,000 ohms and an R2 resistor of 22,000 ohms divides the supply voltage down to 18% of itself, meaning a fully charged 16.8v 4S LiPo battery would be divided down to 3.03v and a fully depleted 12v 4S LiPo battery would be divided down to 2.164v - both well within the safe range for the Pico's ADC pins.
 
-![voltage divider](https://i.imgur.com/dk0OZye.png)
+![voltage divider](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/dk0OZye.png)
 
 Knowing the fixed proportion of divided voltage to full voltage, and reading the divided voltage within that range, we can then do some basic math onboard the quadcopter to infer the *actual* voltage of the battery! We simply divide whatever voltage is read on the Pico's ADC pin by 0.18 to get the actual supply voltage of the battery.
 
@@ -177,7 +177,7 @@ Knowing the fixed proportion of divided voltage to full voltage, and reading the
 
 While flying with the FPV AIO module onboard, I noticed that the very tip, where the 5.8 GHz antenna attaches to the body, is very fragile and *very* prone to breaking if the quadcopter flipped over and drove this tip into the ground. So I designed this simple yet effective two-piece frame that extends above the height of the fragile tip, designed to take the brunt of any impact and protect the FPV AIO module itself.
 
-![FPV AIO Module protective frame](https://i.imgur.com/Ar4QQVT.png)
+![FPV AIO Module protective frame](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Ar4QQVT.png)
 
 This AIO module frame and all other assets are available on [Centauri's GitHub repo](https://github.com/TimHanewich/centauri).
 
@@ -187,7 +187,7 @@ With the FPV AIO module onboard the quadcopter body with a 5v supply, all we hav
 
 Let me tell you, finding and using *the right* antenna proved harder than I thought! I assumed it would be as simple as picking a 433 MHz antenna off of Amazon and being done. This is *not* the case; in the world of antennas, none is *exactly* perfect, and you have to be very discriminating about which you use.
 
-Long story short, I purchased and used the [TI.10.0111](https://www.digikey.com/en/products/detail/taoglas-limited/TI-10-0111/3131969) by Taoglas Limited, purchased through Digikey. I bought a pack of four, and all four tested with SWRs of 2.0 and below, [one even at 1.05](https://i.imgur.com/I65SBzN.jpeg). I also purchased [a NanoVNA](https://amzn.to/4pmRmw0) to test the resonance (performance) of the antennas. Warning: I do not recommend trusting antennas purchased on Amazon or other consumer retail sites; I did originally and found *awful* performance from these antennas: poor SWRs and incorrect tuning bands. I highly recommend purchasing your 433 MHz antenna from a reputable retailer that provides datasheets; the quality control should be much better!
+Long story short, I purchased and used the [TI.10.0111](https://www.digikey.com/en/products/detail/taoglas-limited/TI-10-0111/3131969) by Taoglas Limited, purchased through Digikey. I bought a pack of four, and all four tested with SWRs of 2.0 and below, [one even at 1.05](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/I65SBzN.jpg). I also purchased [a NanoVNA](https://amzn.to/4pmRmw0) to test the resonance (performance) of the antennas. Warning: I do not recommend trusting antennas purchased on Amazon or other consumer retail sites; I did originally and found *awful* performance from these antennas: poor SWRs and incorrect tuning bands. I highly recommend purchasing your 433 MHz antenna from a reputable retailer that provides datasheets; the quality control should be much better!
 
 **U.FL to SMA Coaxial Cable**: if you *do* go down the "Configuration B, C, or D" route with an external antenna, you will need to purchase a U.FL to SMA coaxial cable: this is the cable that connects the 433 MHz antenna to the HC-12. The antenna screws into one end of the cable while the other snaps into the HC-12.
 
@@ -198,21 +198,21 @@ So what does the airframe, fully printed, look like with all of this hardware on
 
 View from the front:
 
-![front](https://i.imgur.com/GsYE2rI.jpeg)
+![front](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/GsYE2rI.jpg)
 
 View from the side:
 
-![side](https://i.imgur.com/g1joibO.jpeg)
+![side](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/g1joibO.jpg)
 
 The carrier board keeps the connections organized, leaving fewer wires to route by hand. Here is the lower electronics bay:
 
-![Carrier-board build with the Pico, IMU, radio, and regulator installed](https://i.imgur.com/Sx5pEcv.gif)
+![Carrier-board build with the Pico, IMU, radio, and regulator installed](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Sx5pEcv.gif)
 
 You still need to keep external wires short enough to fit, insulate splices, and secure them away from moving parts.
 
 Assembled weight depends on your battery, camera, printed parts, and wiring. Weigh your completed aircraft with its flight battery and any accessories fitted; filament weight alone does not tell you the aircraft's takeoff weight.
 
-![weight](https://i.imgur.com/Kh0mNKz.jpeg)
+![weight](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Kh0mNKz.jpg)
 
 As you can see above, mine weighs approximately 782 grams, but this is with my largest and heaviest 3,300 mAh battery, larger and heavier than I would recommend using!
 

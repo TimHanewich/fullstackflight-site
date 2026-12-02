@@ -5,13 +5,13 @@ description: 'Learn how a drone and its transmitter exchange control commands, s
 ---
 
 # Full-Stack Flight, Chapter 2: Defining a Communication Protocol
-![banner](https://i.imgur.com/DE0pEtw.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/DE0pEtw.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0). This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
 As mentioned in [the previous article](../chapter1), *Centauri* is an entire quadcopter ecosystem. Since in this project I take on designing and building both the drone and the pilot's transmitter from the ground up, I am also responsible for designing how the two communicate with each other over radio. The communication protocol is an *extremely* important part of the Centauri ecosystem. 
 
-![protocol](https://i.imgur.com/1L4IfVg.png)
+![protocol](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/1L4IfVg.png)
 
 There are 4 different classifications of information (data) that may be exchanged between the Transmitter and Drone:
 1. **Control Packet** (*transmitter --> drone*): an update in the throttle, pitch, roll, and yaw input the pilot is applying. (high frequency during flight)
@@ -35,7 +35,7 @@ Three challenges are presented in designing this packet that we must consider:
 
 The following depicts the binary design I developed to contain the required input data in an efficient package:
 
-![control packet](https://i.imgur.com/jnvSrOE.png)
+![control packet](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/jnvSrOE.png)
 
 As seen above, **eleven** bytes are used, each byte serving as either A) packet metadata (identifier), B) control data, or C) a checksum:
 
@@ -56,7 +56,7 @@ What is *not* included in the graphic above but *is* included in the transmitted
 ## The "Settings Packet"
 As I mentioned previously in the opening chapter of this series, one of the serious challenges I had with my previous flight controller, *Scout*, was updating PID gains while PID tuning. In *Scout*, the PID gains were "hard-coded" into the flight controller code, meaning the process of PID tuning involved me updating the code and re-flashing it to the flight controller every time I wanted to experiment with a minor PID adjustment. 
 
-![GIF of oscilations](https://i.imgur.com/ecQJZ33.gif)
+![GIF of oscilations](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/ecQJZ33.gif)
 
 *PID tuning is arguably one of the most important aspects of a flight controller - and it isn't easy!*
 
@@ -64,7 +64,7 @@ Unlike *Scout*, *Centauri* would have an onboard radio communication module (the
 
 During development of *Centauri*, this would enable me to enter in any PID gains I'd like on the transmitter side and then send them over to the quadcopter to then be updated live, obviously while unarmed (not flying). Thus, the **Settings Packet** was created to allow for the exchange of this flight settings data:
 
-![settings_packet](https://i.imgur.com/7gpTt6y.png)
+![settings_packet](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/7gpTt6y.png)
 
 As seen above, the settings packet is 22 bytes:
 - **Byte 1**: Metadata byte, a packet header. This identifies the packet as a settings packet to the drone which then proceeds to unpack it as so.
@@ -98,7 +98,7 @@ Before proceeding, I want to explain that the telemetry packet actually has a du
 Due to Tx/Rx constraints and to keep communication fast and lightweight, only a *subset* of all the telemetry collected and recorded will be sent to the transmitter. In other words, *all* of the telemetry collected will be **recorded** to onboard storage while only a select few data points will be **transmitted** back to the transmitter.
 
 ### The "Recorded" Telemetry Packet
-![telemetry_packet_recorded](https://i.imgur.com/sucA5GV.png)
+![telemetry_packet_recorded](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/sucA5GV.png)
 
 As seen above, the "recorded" version of the telemetry packet is 19 bytes in length; with the traditional `\r\n` terminator appended to the end, that is a total frame length of 21 bytes.
 
@@ -125,14 +125,14 @@ Note that unlike other packets, there is *not* a checksum for the "Recorded" ver
 
 By recording the live telemetry periodically and storing to flash storage, this allows the user of *Centauri* to later download the telemetry, unpack it, and analyze it, or overlay it against a live in-flight video:
 
-![overlay_example](https://i.imgur.com/aHxXC7U.gif)
+![overlay_example](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/aHxXC7U.gif)
 
 ### The "Transmitted" (Sent) Telemetry Packet
 The 19-byte full telemetry packet described as the "Recorded" packet in the section above captures all of the relevant telemetry and records that to the onboard flash storage (low latency). As described earlier, a subsection of this telemetry is also periodically *transmitted* from the quadcopter to the transmitter (pilot) over radio communication.
 
 Specifically, the following data points are delivered: **Battery Voltage**, **Pitch/Roll/Yaw Rates** (degrees per second), and **Pitch/Roll Angles**. I selected these fields as the bare minimum that would allow the pilot to A) check battery voltage before flying and B) validate the IMU is working as expected, two items that are critical to flying safely!
 
-![telemetry_packet_transmitted](https://i.imgur.com/m9SoIgb.png)
+![telemetry_packet_transmitted](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/m9SoIgb.png)
 
 If you look closely, you can tell that **Bytes 2-7 are direct transpositions of Bytes 4-9 from the "Recorded" version of the Telemetry Packet**. In Chapter 4, when we look closely at how the Flight Controller works, you'll see this design choice was chosen specifically for its efficiency over the need to "repack" *another* packet version.
 
@@ -195,7 +195,7 @@ for b in to_pack_into:
 ## The "Special Packet"
 The final packet type is the "Special Packet". This packet allows for the transmission of otherwise unstructured data, usually expressed in very short text-based messages (only a few characters). While designing *Centauri*, I wanted the ability for the drone to transmit miscellaneous messages to the pilot about various things from successful bootup or calibrations, to errors it encountered. 
 
-![special_packet](https://i.imgur.com/s9TDmGz.png)
+![special_packet](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/s9TDmGz.png)
 
 As seen above, the special packet has a very simple structure. The first byte is always `0b00000001` (equivalent to `1`), with bit 0 set to 1 to identify it as a Special Packet. The following 50 bytes each contain the decimal equivalent of each character of a message. This allows for small messages like "SETUPOK", for example, to be sent. Finally, the `\r\n` terminator is appended at the end to mark the end of the packet.
 

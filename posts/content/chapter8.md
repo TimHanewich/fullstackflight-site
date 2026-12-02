@@ -5,7 +5,7 @@ description: 'Turn raw flight logs into readable data you can graph, analyze, an
 ---
 
 # Full-Stack Flight, Chapter 8: Unpacking Flight Telemetry for Analysis
-![banner](https://i.imgur.com/63Vq8ue.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/63Vq8ue.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0).*
 
@@ -15,7 +15,7 @@ As discussed in [chapter 5](../chapter5), the *Centauri Flight Controller* logs 
 
 And as we discussed in [chapter 1](../chapter1), Centauri's 3D-printed airframe was designed so the USB port on the Raspberry Pi Pico (the microcontroller) is easily accessible:
 
-![pico port](https://i.imgur.com/W7o9izK.png)
+![pico port](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/W7o9izK.png)
 
 Because the port is so accessible, it's very easy to plug a USB cable between your computer and the quadcopter after a flight and pull off the telemetry!
 
@@ -26,11 +26,11 @@ Use a decoder compatible with the firmware that produced your log; see the [anal
 ## Accessing the Telemetry
 After plugging in your Raspberry Pi Pico (which has already been configured with MicroPython, flashed with the *Centauri Flight Controller Firmware*, and completed a successful flight), you can use [Thonny](https://thonny.org/) to access the files on the Pico's small flash memory, shown below:
 
-![using thonny](https://i.imgur.com/B5EOT7c.png)
+![using thonny](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/B5EOT7c.png)
 
 The top left of the window shows the directory on your PC you're currently in, and the bottom left shows the files on the Raspberry Pi Pico. Using Thonny, we can easily transfer a file from the Pico to our computer by right-clicking it and choosing "Download to ...".
 
-![download](https://i.imgur.com/aGSSgtV.png)
+![download](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/aGSSgtV.png)
 
 After a few moments of transferring (depending on file size), you'll have the file saved and accessible on your computer!
 
@@ -42,7 +42,7 @@ This raw `log` file contains all the telemetry, but in a very information-dense 
 ## Unpacking the Telemetry
 I wrote a lightweight script that handles **unpacking** the raw telemetry the quadcopter records into a human-readable format. You can find that script [here](https://github.com/TimHanewich/centauri/tree/880aef867fc2f1b2ec5d29fdde0b9acc81f665ad/components/analysis).
 
-![unpacking](https://i.imgur.com/wsQo81w.png)
+![unpacking](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/wsQo81w.png)
 
 As you can see above, using the analysis script is quite simple!
 1. Run `main.py` (Python script)
@@ -54,17 +54,17 @@ Next, it performs some analysis over the telemetry frames in the `log` file. Mor
 
 At the very end of its output, the script prompts you for the path of a file to dump the raw telemetry into, in a *human-readable format*:
 
-![saving to CSV](https://i.imgur.com/wEyuF0H.png)
+![saving to CSV](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/wEyuF0H.png)
 
 After passing in the path to a brand-new (empty) CSV file, you can open it and see the telemetry data presented in a spreadsheet format!
 
-![opened CSV](https://i.imgur.com/LkBRTpB.png)
+![opened CSV](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/LkBRTpB.png)
 
 And now we have that telemetry, unpacked, in a human-readable format!
 
 *Note: below is the difference in storage size between the binary `log` file and the unpacked `log.csv` file, illustrating the efficiency gains of storing as binary. At 112 KB vs. 293 KB, the unpacked version is 162% bigger! The binary version has a footprint of only 38% of the unpacked version.*
 
-![difference](https://i.imgur.com/WsvIVIr.png)
+![difference](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/WsvIVIr.png)
 
 ## Understanding the Telemetry
 With the telemetry data unpacked into a human-readable format (a CSV file), let's take a closer look at the full data available:
@@ -83,7 +83,7 @@ With a heap of telemetry data from the flights *Centauri* took, there's a lot we
 
 The first use of the telemetry I want to highlight (and probably the flashiest 😊) is as a *telemetry overlay* on any onboard or ground-based video recordings of *Centauri* flying. [Dashware](https://dashware.software.informer.com/) is a discontinued, yet still widely used, PC app that lets you overlay telemetry data onto a video recording. The [Centauri DashWare project](https://github.com/TimHanewich/centauri/tree/master/dashware) includes a reusable template, data profile, and gauges. These save setup work, but the footage and telemetry still need careful timing checks before export.
 
-![example telemetry overlay gif](https://i.imgur.com/bUNN34B.gif)
+![example telemetry overlay gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/bUNN34B.gif)
 
 The above is just a short clip from a much longer flight with *Centauri*. You can watch the full recording of that flight [here on YouTube](https://www.youtube.com/watch?v=evh0FCPapC8), embedded below:
 
@@ -101,7 +101,7 @@ A start-time offset fixes an initial mismatch, but cannot fix footage that gradu
 
 Besides overlaying telemetry on top of a video, we can also plot this data in any dashboarding or reporting software like Power BI or Tableau. Or, in the modern era, you can prompt any AI coding agent to create a bespoke dashboard for you, like the one I made below in 5 minutes.
 
-![dashboard](https://i.imgur.com/xuKC9Sh.gif)
+![dashboard](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/xuKC9Sh.gif)
 
 *If you want to test this out for yourself, you can download the `dashboard.html` file [here](https://github.com/TimHanewich/centauri/releases/download/54577736/dashboard.html).*
 
@@ -112,15 +112,15 @@ The best example of a problem occurring and telemetry analysis leading me to a c
 
 As you can see below, it was *not* a successful flight!
 
-![error side by side](https://i.imgur.com/QlyCvWp.gif)
+![error side by side](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/QlyCvWp.gif)
 
 And unfortunately the quadcopter broke in multiple places and needed repairs:
 
-![broken](https://i.imgur.com/xobvz1Z.png)
+![broken](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/xobvz1Z.png)
 
 As soon as I applied any throttle, the motors spooled up to an aggressive speed and the quadcopter uncontrollably smacked the roof, then fell and crashed. I was puzzled as to why! Fortunately, I had the onboard telemetry, and analyzing it helped me determine the root cause:
 
-![telemetry analysis](https://i.imgur.com/hBq2l0E.png)
+![telemetry analysis](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/hBq2l0E.png)
 
 I'll spare you the lengthy details, but this kicked off a multi-week investigation into the root cause, [experimental tests to isolate the issue](https://github.com/TimHanewich/centauri/blob/880aef867fc2f1b2ec5d29fdde0b9acc81f665ad/flights/20260213%20Nokomis%20Community%20Park/tests.md), and the development of [some theories](https://github.com/TimHanewich/centauri/blob/880aef867fc2f1b2ec5d29fdde0b9acc81f665ad/flights/20260213%20Nokomis%20Community%20Park/humidity-short-theory.md), which ultimately led to a more secure, failsafe-heavy communication protocol between the transmitter and quadcopter.
 

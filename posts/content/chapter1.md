@@ -5,7 +5,7 @@ description: 'Explore the Centauri quadcopter, pilot transmitter, Link radio mon
 ---
 
 # Full-Stack Flight, Chapter 1: The Centauri Ecosystem
-![banner](https://i.imgur.com/JLIMLAe.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/JLIMLAe.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0). This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
@@ -21,13 +21,13 @@ The aircraft uses a carrier PCB to simplify electrical connections. See the [Qua
 In this article, I'll describe each of these components, their roles, and how they work together.
 
 ## The Centauri Quadcopter
-![quadcopter](https://i.imgur.com/GsYE2rI.jpeg)
+![quadcopter](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/GsYE2rI.jpg)
 
 The star of the show! The Centauri Quadcopter is where most of the effort of this project went and where a lot of the frustration was concentrated. It is, by far, the most complex component of the system.
 
 The *Centauri* Quadcopter is fully designed and developed from the ground up. While off-the-shelf components were used for the motors, electric speed controllers, battery, IMU, etc., I designed the body itself, 3D-printed it, assembled and wired it all, and fully programmed the flight controller that runs on the onboard Raspberry Pi Pico. Every decision about how the quadcopter behaves in the air traces back to code I wrote.
 
-![first flight](https://i.imgur.com/TuQ06gF.gif)
+![first flight](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/TuQ06gF.gif)
 
 *Above: first flight of the Centuari quadcopter*
 
@@ -41,7 +41,7 @@ The quadcopter is the most engineering-intensive component of this entire ecosys
 That is how a quadcopter stays in the air, via a very fast feedback loop.
 
 ## The Centauri Transmitter
-![transmitter](https://i.imgur.com/MEK0Utk.jpeg)
+![transmitter](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/MEK0Utk.jpg)
 
 In the quadcopter ecosystem, the *Transmitter* (commonly called "Radio Transmitter", "Radio Controller", or simply "Tx") is the device that the pilot uses to steer and control the drone during flight. The transmitter typically has a number of physical joysticks, switches, and buttons that capture the pilot's intent and digitally relay it to the quadcopter in real time. It is the bridge between human decision-making and machine behavior.
 
@@ -64,7 +64,7 @@ As you can see in the image above, I went for a *very* simple and accessible des
 - A Python program that runs on the computer, interprets Xbox controller input, and broadcasts control commands via the HC-12.
 
 ## Analysis Software
-![analysis](https://i.imgur.com/qYf9UDG.png)
+![analysis](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/qYf9UDG.png)
 
 The **analysis software** lets us inspect recorded flight data. As explained in chapter 5, telemetry is collected into a RAM buffer during flight and flushed to onboard flash storage while throttle is zero. Buffer and flash capacity limit how much can be retained. Because the storage on the Raspberry Pi Pico is tiny (only 2 MB) *and* the flight controller must be as efficient as possible, wasting no precious CPU cycles on formatting, the telemetry is logged in raw binary format.
 
@@ -85,7 +85,7 @@ The analysis software that comes with Centauri is a lightweight Python script th
 
 Once converted, that data can be analyzed after a flight to diagnose problems, validate tuning changes, or better understand the behavior of the quadcopter's PID loops in a given environment or situation:
 
-![example_analysis](https://i.imgur.com/M8lCkOG.png)
+![example_analysis](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/M8lCkOG.png)
 
 ## Centauri Link
 

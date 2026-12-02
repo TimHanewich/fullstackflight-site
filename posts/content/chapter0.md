@@ -5,7 +5,7 @@ description: 'Discover the story behind Centauri, an open-source quadcopter ecos
 ---
 
 # Full-Stack Flight: Building a Quadcopter Ecosystem from Scratch
-![banner](https://i.imgur.com/3kLfGs5.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/3kLfGs5.jpg)
 
 *This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
@@ -50,7 +50,7 @@ This series explains Centauri's engineering and design decisions. Follow the [Qu
 
 And true to the goal of keeping this whole system understandable and approachable, Centauri is **fully open source**. Every bit of it, the flight controller code, the airframe design files, the transmitter software, and the telemetry analysis tools, is available for free on [GitHub](https://github.com/TimHanewich/centauri). Anyone is welcome to explore it, learn from it, build their own, or contribute back!
 
-![flying gif](https://i.imgur.com/3GprQfl.gif)
+![flying gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/3GprQfl.gif)
 
 Being a fan of astronomy, I named this system *Centauri* after [Alpha Centauri](https://en.wikipedia.org/wiki/Alpha_Centauri), the closest star system to our solar system. Alpha Centauri contains three stars, with two being more prominent. When I named the project, Centauri had three components: the quadcopter, transmitter, and analysis software. The quadcopter and transmitter took most of my attention, so the comparison felt fitting! Link brings the ecosystem to four systems.
 

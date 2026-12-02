@@ -5,7 +5,7 @@ description: 'Reflect on the challenges and rewards of building a quadcopter fro
 ---
 
 # Full-Stack Flight, Chapter 9: Closing Thoughts
-![banner](https://i.imgur.com/mJ1f6Ak.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/mJ1f6Ak.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0).*
 
@@ -40,11 +40,11 @@ Let me be the first to tell you: building a custom quadcopter is *not* an easy f
 
 PID tuning, shown below, is one of the most frustrating part of the building process:
 
-![not easy](https://i.imgur.com/4K6UwEW.gif)
+![not easy](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/4K6UwEW.gif)
 
 And even after you have everything working, things happen!
 
-![crash](https://i.imgur.com/y0qJR6k.gif)
+![crash](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/y0qJR6k.gif)
 
 ## Future Improvements
 As I described in [chapter 1](../chapter1), *Centauri* was already a huge upgrade over *Scout*, for a number of reasons. Centauri focuses on approachable rate control rather than the extensive flight features found in mature commercial systems.
@@ -62,7 +62,7 @@ In the three years since I released [my write-up series on *Scout*](https://timh
 
 **I'm creating a space for any makers interested in building *their own* iteration of *Centauri* to share progress and ideas, ask questions, and celebrate their successes**! You can join us on the **Full Stack Flight Discord Server**. It's completely free to join in on the conversation!
 
-![join](https://i.imgur.com/e5zezO2.png)
+![join](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/e5zezO2.png)
 
 Scan the QR code above or click [here](https://discord.gg/wwqfmCUzGg) for an invite to the Full Stack Flight Discord Server!
 

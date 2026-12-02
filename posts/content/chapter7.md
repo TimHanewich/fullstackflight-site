@@ -5,15 +5,15 @@ description: 'See how Python turns a laptop and Xbox controller into a drone tra
 ---
 
 # Full-Stack Flight, Chapter 7: Transmitter, Part 2: The Pilot's Control Interface
-![banner](https://i.imgur.com/AAwQJPK.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/AAwQJPK.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0).*
 
-![transmitter](https://i.imgur.com/MEK0Utk.jpeg)
+![transmitter](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/MEK0Utk.jpg)
 
 In the last chapter, we explored the role the *Transmitter* plays in the flight ecosystem. As we learned, the *Transmitter* is the critical device the pilot uses to both control the quadcopter's flight and, potentially, view telemetry or other data the quadcopter sends back.
 
-![pic of 3-part transmitter system](https://i.imgur.com/ysyQIHS.png)
+![pic of 3-part transmitter system](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/ysyQIHS.png)
 
 The *Centauri* Transmitter is really a **3-part** system, acting together as one:
 - **Transceiver Platform**: covered in depth in the last chapter, this grants the PC the ability to communicate over the 433 MHz spectrum.
@@ -36,7 +36,7 @@ The [transmitter source](https://github.com/TimHanewich/centauri/tree/master/com
 ## How the Transmitter Operates
 The transmitter program itself is written in **Python**, with an assortment of SDK dependencies I'll describe later in this chapter. There are **four** critical coroutines that run within the transmitter program, side by side, continuously and indefinitely:
 
-![four coroutines](https://i.imgur.com/hke2gUM.png)
+![four coroutines](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/hke2gUM.png)
 
 - **Read Controller Inputs**: read the inputs on the Xbox controller to understand how the pilot wants to change the quadcopter's flight characteristics.
 - **Transmit Control Data**: send updated control packets to the drone, telling it to adjust its flight to the pilot's wishes.
@@ -156,7 +156,7 @@ And that's it! That's the entire portion of the code that *reads input* from the
 
 First, the `NonlinearTransformer`. This borrows from a concept I developed while building [*Scout*](https://github.com/TimHanewich/scout), my previous quadcopter flight controller, but never actually used. One problem I hit early in testing *Centauri*, after it became air-worthy, was how a *minor* input on the sticks would produce a relatively large reaction from the quadcopter, making it feel "twitchy". To combat this, the Transmitter implements a **NonlinearTransformer**.
 
-![nonlinear transformer](https://i.imgur.com/kvxK6v4.png)
+![nonlinear transformer](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/kvxK6v4.png)
 
 This is just a basic mathematical model that uses trigonometry to transform an input into a "dampened" version of itself, while still preserving the full range of input at the extremities. As you can see in the code snippet above, all three orientation inputs (pitch, roll, yaw) pass through a `NonlinearTransformer` that dampens the raw inputs. You may also notice the `NonlinearTransformer` implements a minor deadzone, preventing extremely small non-zero positions from being interpreted as valid input.
 
@@ -286,13 +286,13 @@ As you can see in the code above, various variables (`vbat`, `pitch_rate`, `roll
 ## Coroutine: Update Display
 We now focus on the final coroutine: *displaying* all of this data for the pilot to see! This is a critical capability, as the pilot needs to see their own control input to confirm everything is working as expected, and also monitor the quadcopter's status to confirm it's still fit to fly.
 
-![normal operations gif](https://i.imgur.com/fCYhbGL.gif)
+![normal operations gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/fCYhbGL.gif)
 
 The Transmitter program itself does *not* use a full GUI (graphical user interface); it uses the terminal directly. I'm using [rich](https://github.com/textualize/rich), a popular Python library that lets you build beautiful formatting directly in the terminal, to display the pilot's dashboard.
 
 I developed [`display.py`](https://github.com/TimHanewich/centauri/blob/880aef867fc2f1b2ec5d29fdde0b9acc81f665ad/components/transmitter/PC/src/display.py) as a modular capability that uses `rich` to display all the data in the terminal, in a format I like. You pass a `DisplayPack` object into the `construct()` function, and the function builds a structure that's displayed in the terminal.
 
-![display](https://i.imgur.com/TciVzxN.png)
+![display](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/TciVzxN.png)
 
 *Above: the pilot's control interface*
 
@@ -354,7 +354,7 @@ If you're looking at [the complete `main.py` Transmitter program](https://github
 
 The ability to update these settings lives in the `update_settings()` function. This function first prints the current settings (idle throttle, max throttle, PID configurations, etc.) and then asks what the pilot wants to do, if anything.
 
-![setings](https://i.imgur.com/dj1Wiyv.png)
+![setings](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/dj1Wiyv.png)
 
 From here, the pilot has a few options:
 1. **Load Settings Profile**: pre-load default PID gains, values I use that are confirmed to work. You can adjust this PID profile in the source code if you wish.
@@ -364,7 +364,7 @@ From here, the pilot has a few options:
 5. **Send Settings to Drone**: send the PID settings the pilot set on the transmitter (currently "loaded and ready") off to the drone via a *Settings Update Packet* (read more about this in [Chapter 2](../chapter2)).
 6. **Return**: go back to the main dashboard.
 
-![flashing settings gif](https://i.imgur.com/fnvlLw3.gif)
+![flashing settings gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/fnvlLw3.gif)
 
 *Above: from the main control interface, pressing 'S' on the keyboard, and then sending over a settings update packet, receiving confirmation from the drone, and then returning to the main control interface.*
 

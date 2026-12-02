@@ -5,7 +5,7 @@ description: 'Discover how a Raspberry Pi Pico and HC-12 radio module give your 
 ---
 
 # Full-Stack Flight, Chapter 6: Transmitter, Part 1: Transceiver Platform
-![banner](https://i.imgur.com/1vB7TGB.jpeg)
+![banner](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/1vB7TGB.jpg)
 
 *This article is part of a 10-part series on how the [Centauri Quadcopter](https://github.com/TimHanewich/centauri) was created. For a list of all other articles, please visit the introductory article found [here](../chapter0). This article contains Amazon affiliate links. If you make a purchase through them, I may earn a small commission at no extra cost to you.*
 
@@ -25,7 +25,7 @@ Both options have their pros and cons. To cut a long story short, I ultimately c
 
 We can think of the transmitter as three separate components brought together as one:
 
-![pic of 3-part transmitter system](https://i.imgur.com/ysyQIHS.png)
+![pic of 3-part transmitter system](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/ysyQIHS.png)
 
 Since the gamepad side is very simple (buy [an Xbox controller](https://amzn.to/4wUxGlE) and plug it into the PC via USB!), I'll focus on how I developed the other two components: **the transceiver platform** and the **transmitter program**. In this article, I'll focus on *the transceiver platform*.
 
@@ -48,17 +48,17 @@ On its own, a laptop can't communicate over the 433 MHz band the way the HC-12 o
 
 The transceiver platform is a very simple device that plugs into the laptop via USB:
 
-![transceiver plugged in](https://i.imgur.com/F31LuQk.png)
+![transceiver plugged in](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/F31LuQk.png)
 
 As pointed out in the photo above, it connects to the laptop via a [CP2102](https://amzn.to/4wDVgTh) USB-to-UART adapter that lets the laptop communicate with it seamlessly. On the radio side, a [FLEXI-SMA-433 433 MHz antenna](https://www.digikey.com/short/qjz8575r) lets it broadcast and receive data over the 433 MHz band. I've had a lot of success with this antenna and recommend it!
 
 At the logic layer, the transceiver platform is very simple: a Raspberry Pi Pico wired to an HC-12:
 
-![close up pic of the transceiver platform](https://i.imgur.com/BPXfCkq.png)
+![close up pic of the transceiver platform](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/BPXfCkq.png)
 
 And as you can probably tell from the images above, I designed and 3D-printed a very simple platform for mounting all the components:
 
-![pic of platform design files](https://i.imgur.com/mHdCT64.png)
+![pic of platform design files](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/mHdCT64.png)
 
 You can download the `.stl` files [on Thingiverse](https://www.thingiverse.com/thing:7376838)! As noted above, it's a simple two-component design. (See the *Quick Reference* list above for the full parts list.)
 
@@ -71,7 +71,7 @@ And so our code is quite simple too! You can find the complete source code (two 
 - [main.py](https://github.com/TimHanewich/centauri/blob/880aef867fc2f1b2ec5d29fdde0b9acc81f665ad/components/transmitter/transceiver/src/main.py): the main transceiver platform operation code, handling the receiving and transmitting of messages via the onboard HC-12.
 - [HC12.py](https://github.com/TimHanewich/centauri/blob/880aef867fc2f1b2ec5d29fdde0b9acc81f665ad/components/transmitter/transceiver/src/HC12.py): a lightweight "helper" module I wrote that makes interfacing with the HC-12 in MicroPython easier. More information about it can be found [here](https://github.com/TimHanewich/MicroPython-Collection/tree/master/HC-12).
 
-![complete transmitter](https://i.imgur.com/NqpJCmr.png)
+![complete transmitter](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/NqpJCmr.png)
 
 As shown in the diagram above, there are **four types** of communication exchanged between the PC program and the transceiver platform (connected via USB, using UART to communicate):
 1. **PING/PONG**: the PC can send `TRANPING` (encoded in ASCII) to the transceiver as a "hey, are you there?" check. If received, the transceiver responds `TRANPONG` to confirm it's on.
@@ -83,7 +83,7 @@ The fourth communication type, the "passthrough," is the most important and most
 
 With those communication types covered, let's take a high-level look at how the transceiver platform, powered by code running on the Raspberry Pi Pico, operates:
 
-![operational architecture](https://i.imgur.com/GWdYiV4.png)
+![operational architecture](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/GWdYiV4.png)
 
 As you can see above, when the transceiver platform's Raspberry Pi Pico first boots up, it runs through a four-step boot sequence. In this stage, it:
 - Turns on the onboard LED to confirm it has received power and is booting.
