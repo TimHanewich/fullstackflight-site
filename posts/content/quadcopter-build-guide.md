@@ -33,6 +33,10 @@ Two arms being printed:
 
 ![arms printed](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/BSvSEuq.gif)
 
+Note that no part of the Centauri Quadcopter Airframe needs [supports](https://www.hubs.com/knowledge-base/supports-3d-printing-technology-overview/) during printing! Every component is designed to be printed entirely without supports from a particular angle. For example, in the picture below, the arms can be printed without supports by flipping them upside down!
+
+![arms without supports]()
+
 After you finish the print, add a small piece of double-sided foam tape to the MPU6050 (IMU) frame. This foam tape will secure the MPU6050 to the frame, doing a significantly better job filtering out high frequency noise (vibrations) than screwing it in directly would do.
 
 ## Carrier Board Setup
@@ -124,6 +128,8 @@ Next, do the ferrite bead. The ferrite bead needs to be soldered where "BEAD" is
 
 Do the same with the resistors: solder them in where they belong, either direction and orientation is fine. *Note: if you can't tell the ohm value for each (can't tell them apart), use a multimeter to test their resistance.*
 
+**IMPORTANT**: after soldering on the capacitors, resistors, and ferrite beads, you will likely have excess component leads (long wires) protruding from the underside of the board. These excess leads from the capacitors, resistors, and ferrite beads are a risk as they may touch each other and cause a short. Before you continue on, simply clip these excess leads off from the underside while preserving the solder joint itself!
+
 Finally, solder in "placeholder" wires to the remaining pads (holes) on the board that will be used: for the battery leads (middle of ESC pads), all four ESCs, the 5v regulator, MPU6050, and HC-12. 
 
 ![all_soldered](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/Krd50n6.png)
@@ -164,6 +170,16 @@ Rinse and repeat this for every necessary connection between each component and 
 After you finish, it should look something like this. You'll notice I also did my best here to trim the wires down so any excess wire is not "bundled up" in the lower level and also more weight the drone has to unnecessarily carry around.
 
 ![spliced](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/8bvDEF0.png)
+
+**RECOMMENDED SHORT TEST BEFORE APPLYING POWER**: check for a short before applying power. With the battery, USB cable, and all other power sources disconnected, use a multimeter in resistance mode to check between the carrier board's battery positive and negative connections. What you should see: the resistance across the two terminals should start low and slowly rise. Why? Because the two capacitors onboard Centauri (soldered directly to the carrier board) are *charging* as the multimeter supplies it with some power! You should see resistance continue to rise up and up until the capacitors are fully charged, which may take some time given how low the power being supplied by the multimeter is. At some point, you should see the resistance level off. My successfully working Centauri quadcopter levels off at approximately 112,500 ohms after a minute or two, representing the fully charged  resistance across the two capacitors. A *persistently low* resistance **may indicate a short**: inspect your wiring, solder joints, and component leads before applying power. 
+
+Resistance testing on my completed quadcopter, resistance slowly rising while the capacitors charge:
+
+![testing on my completed quadcopter, charging phase]()
+
+And after a minute or two, resistance levels off around 112,500 ohms
+
+![testing on my completed quadcopter, leveled off]()
 
 At this stage, with the core electronics wired up (the carrier board, the 5v regulator, the IMU, and the HC-12), we *technically* have the "brain" of the quadcopter able to operate. You can flash the Centauri Quadcopter flight controller software (found [here](https://github.com/TimHanewich/centauri/tree/master/components/quadcopter/src) on GitHub) to the Raspberry Pi Pico using [Thonny](https://thonny.org/) and a USB cable (after flashing the latest version of MicroPython to your pico). I'll expand on how to do this in the future, but for now, there are plenty of tutorials you can find online through a simple internet search, like [this good one](https://www.youtube.com/watch?v=_ouzuI_ZPLs) for example.
 
@@ -209,7 +225,7 @@ With the XT60 female connector set up at the very end of the power lead wires, y
 
 ![XT60 at the end](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/6HF4Flt.png)
 
-Excellent work! And now, after double and triple checking your connections, you should be able to provide electrical power to the Centauri system, this time through a battery itself - the battery you later plan to run the quadcopter on!
+Excellent work! Before connecting the battery, disconnect all power and repeat the resistance check between the battery connector's positive and negative terminals. Investigate any suspected short and double and triple check your connections. Then you should be able to provide electrical power to the Centauri system, this time through a battery itself - the battery you later plan to run the quadcopter on!
 
 ![power from battery](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/0XTJ2uF.png)
 
