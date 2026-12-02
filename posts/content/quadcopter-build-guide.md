@@ -128,7 +128,7 @@ Next, do the ferrite bead. The ferrite bead needs to be soldered where "BEAD" is
 
 Do the same with the resistors: solder them in where they belong, either direction and orientation is fine. *Note: if you can't tell the ohm value for each (can't tell them apart), use a multimeter to test their resistance.*
 
-**IMPORTANT**: after soldering on the capacitors, resistors, and ferrite beads, you will likely have excess component leads (long wires) protruding from the underside of the board. These excess leads from the capacitors, resistors, and ferrite beads are a risk as they may touch each other and cause a short. Before you continue on, simply clip these excess leads off from the underside while preserving the solder joint itself!
+**IMPORTANT**: after soldering on the capacitors, resistors, and ferrite beads, you will likely have excess component leads (long wires) protruding from the underside of the board. These excess leads from the capacitors, resistors, and ferrite beads are a risk as they may touch each other and cause a short. Before you continue on, disconnect all power and clip these excess leads off from the underside while preserving the solder joint itself! Wear eye protection and catch the clipped ends so they don't land on the board.
 
 Finally, solder in "placeholder" wires to the remaining pads (holes) on the board that will be used: for the battery leads (middle of ESC pads), all four ESCs, the 5v regulator, MPU6050, and HC-12. 
 
@@ -171,13 +171,15 @@ After you finish, it should look something like this. You'll notice I also did m
 
 ![spliced](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/8bvDEF0.png)
 
-**RECOMMENDED SHORT TEST BEFORE APPLYING POWER**: check for a short before applying power. With the battery, USB cable, and all other power sources disconnected, use a multimeter in resistance mode to check between the carrier board's battery positive and negative connections. What you should see: the resistance across the two terminals should start low and slowly rise. Why? Because the two capacitors onboard Centauri (soldered directly to the carrier board) are *charging* as the multimeter supplies it with some power! You should see resistance continue to rise up and up until the capacitors are fully charged, which may take some time given how low the power being supplied by the multimeter is. At some point, you should see the resistance level off. My successfully working Centauri quadcopter levels off at approximately 112,500 ohms after a minute or two, representing the fully charged  resistance across the two capacitors. A *persistently low* resistance **may indicate a short**: inspect your wiring, solder joints, and component leads before applying power. 
+**RECOMMENDED SHORT TEST BEFORE APPLYING POWER**: check for a short before applying power. With the battery, USB cable, and all other power sources disconnected, use a multimeter in resistance mode to check between the carrier board's battery positive and negative connections. You may see the resistance start low and rise as capacitors charge from the multimeter's test current. The reading and how it changes depend on your meter and connected components, so you won't necessarily see the same pattern on every build.
+
+On my successfully working Centauri quadcopter, the reading levels off at approximately 112,500 ohms after a minute or two. That is a measurement of the *connected circuit*, not just the capacitors, and it is an example rather than a target your build must match. A *persistently very low* resistance **may indicate a short**: inspect your wiring, solder joints, and component leads before applying power. A rising or high reading does not prove the wiring is safe, so double-check your connections as well. 
 
 Resistance testing on my completed quadcopter, resistance slowly rising while the capacitors charge:
 
 ![testing on my completed quadcopter, charging phase](https://github.com/TimHanewich/fullstackflight-site/releases/download/f995d561/charging.gif)
 
-And after a minute or two, resistance levels off around 112,500 ohms
+And after a minute or two, resistance levels off around 112,500 ohms (just in my build example, yours may be a bit different):
 
 ![testing on my completed quadcopter, leveled off](https://github.com/TimHanewich/fullstackflight-site/releases/download/f995d561/after.gif)
 
