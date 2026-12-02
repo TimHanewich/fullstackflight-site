@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 - Page not found | Full Stack Flight</title>
+  <meta name="description" content="This page is off course. Head back to Full Stack Flight to explore the Centauri ecosystem and learn to build a quadcopter from scratch." />
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/styles.css?v=fsf-centauri-demo" />
+  <script src="/site.js?v=fsf-transmitter-photos-20261122" defer></script>
+  <link rel="icon" type="image/svg+xml" href="/full-stack-flight.svg" />
+  <style>
+    .not-found { display: grid; place-items: center; min-height: calc(100svh - var(--header-height)); padding: 64px 24px; text-align: center; }
+    .not-found__content { width: 100%; max-width: 640px; }
+    .not-found__code { color: var(--accent); font-size: clamp(96px, 22vw, 180px); font-weight: 700; line-height: 1; letter-spacing: -0.06em; }
+    .not-found h1 { margin-top: 24px; font-size: clamp(32px, 6vw, 48px); font-weight: 500; line-height: 1.2; letter-spacing: -1px; }
+    .not-found__message { max-width: 480px; margin: 24px auto 0; color: var(--muted); font-size: 17px; }
+    .not-found__actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin-top: 32px; }
+    .not-found__actions a { display: inline-flex; align-items: center; min-height: 44px; }
+    .not-found__actions .store-link { padding: 10px 24px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-brand" href="/" aria-label="Full Stack Flight home">
+        <img src="/full-stack-flight.svg" alt="" width="43" height="43" />
+        <span>Full Stack Flight</span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="/#ecosystem">Discover</a>
+        <a href="/#chapters">Learn</a>
+        <a href="/#community">Join</a>
+        <a href="/#get-started">Build</a>
+      </nav>
+      <div class="header-actions">
+        <a class="store-link" href="/shop/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          Shop
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="not-found" id="main">
+    <div class="not-found__content">
+      <p class="not-found__code">404</p>
+      <h1>This page is off course.</h1>
+      <p class="not-found__message">We couldn't find the page you're looking for. It may have moved, or the link might be incorrect. Let's get you back on course.</p>
+      <div class="not-found__actions">
+        <a class="store-link" href="/">Back to home</a>
+        <a href="/#chapters">Explore the chapters</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
