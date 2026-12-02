@@ -35,7 +35,7 @@ Two arms being printed:
 
 Note that no part of the Centauri Quadcopter Airframe needs [supports](https://www.hubs.com/knowledge-base/supports-3d-printing-technology-overview/) during printing! Every component is designed to be printed entirely without supports from a particular angle. For example, in the picture below, the arms can be printed without supports by flipping them upside down!
 
-![arms without supports]()
+![arms without supports](https://github.com/TimHanewich/fullstackflight-site/releases/download/f995d561/arms.png)
 
 After you finish the print, add a small piece of double-sided foam tape to the MPU6050 (IMU) frame. This foam tape will secure the MPU6050 to the frame, doing a significantly better job filtering out high frequency noise (vibrations) than screwing it in directly would do.
 
@@ -175,11 +175,11 @@ After you finish, it should look something like this. You'll notice I also did m
 
 Resistance testing on my completed quadcopter, resistance slowly rising while the capacitors charge:
 
-![testing on my completed quadcopter, charging phase]()
+![testing on my completed quadcopter, charging phase](https://github.com/TimHanewich/fullstackflight-site/releases/download/f995d561/charging.gif)
 
 And after a minute or two, resistance levels off around 112,500 ohms
 
-![testing on my completed quadcopter, leveled off]()
+![testing on my completed quadcopter, leveled off](https://github.com/TimHanewich/fullstackflight-site/releases/download/f995d561/after.gif)
 
 At this stage, with the core electronics wired up (the carrier board, the 5v regulator, the IMU, and the HC-12), we *technically* have the "brain" of the quadcopter able to operate. You can flash the Centauri Quadcopter flight controller software (found [here](https://github.com/TimHanewich/centauri/tree/master/components/quadcopter/src) on GitHub) to the Raspberry Pi Pico using [Thonny](https://thonny.org/) and a USB cable (after flashing the latest version of MicroPython to your pico). I'll expand on how to do this in the future, but for now, there are plenty of tutorials you can find online through a simple internet search, like [this good one](https://www.youtube.com/watch?v=_ouzuI_ZPLs) for example.
 
