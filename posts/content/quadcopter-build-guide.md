@@ -76,6 +76,8 @@ The image below, of an ESC, shows each of these wires, labeled.
 
 Ok, now to start setting up the carrier board! First we will add the Raspberry Pi Pico to the board, serving as the MCU (Microcontroller Unit), the "brain" of the Centauri Quadcopter.
 
+*Optional: removable Pico. Some Centauri builders solder female header sockets into the Pico footprint on the carrier board, then press a Pico with male header pins into the sockets instead of soldering the Pico directly to the board as shown below. This makes it easier to swap out the Pico if it is damaged, for example by a wiring mistake or a solder bridge causing a short during assembly. If you do this, double-check the Pico's orientation and pin alignment, ensure it is securely seated, and check that the added height fits your build.*
+
 Get your board handy!
 
 ![pic of board](https://i.imgur.com/E1IihSN.png)
