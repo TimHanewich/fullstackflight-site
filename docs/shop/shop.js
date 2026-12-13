@@ -40,7 +40,7 @@
     }
   };
 
-  [...shopLinks, ...links, ...document.querySelectorAll(".shop-kit__link")].forEach((link) => {
+  [...shopLinks, ...links, ...document.querySelectorAll("a.shop-kit")].forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
