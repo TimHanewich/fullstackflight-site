@@ -297,7 +297,7 @@ img.step-card__icon { filter: invert(1); }
 .shop-toggle__item:hover { color: var(--text); background: var(--panel); }
 .shop-toggle__item[aria-current="true"] { color: var(--white); background: var(--button-bg); }
 .shop-kits__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 960px; margin-inline: auto; }
-.shop-kit { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 8px; background: var(--bg-soft); color: var(--text); text-decoration: none; }
+.shop-kit { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 8px; background: var(--bg-soft); color: var(--text); text-decoration: none; }
 .shop-kit:hover { border-color: var(--accent); color: var(--text); }
 .shop-kit__image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: var(--panel); }
 .shop-kit__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 24px; }
