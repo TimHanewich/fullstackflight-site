@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop &amp; Parts | Full Stack Flight</title>
   <meta name="description" content="Build the Centauri ecosystem. Explore quadcopter and transmitter kits, or shop individual carrier boards and component lists for your next build." />
-  <link rel="stylesheet" href="../styles.css?v=shop-green-badge-20261213" />
+  <link rel="stylesheet" href="../styles.css?v=transmitter-kit-details-20261213" />
   <script src="../site.js" defer></script>
-  <script src="shop.js?v=compact-kits-20261213" defer></script>
+  <script src="shop.js?v=transmitter-kit-details-20261213" defer></script>
   <link rel="icon" type="image/svg+xml" href="../full-stack-flight.svg">
 
   <!--Microsoft Clarity-->
@@ -66,12 +66,12 @@
               <p class="shop-kit__price">$270 <small>shipping included</small></p>
             </div>
           </a>
-          <a class="shop-kit" href="#transmitter" aria-labelledby="transmitter-kit-title">
+          <a class="shop-kit" href="#transmitter-kit" aria-labelledby="transmitter-kit-title">
             <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit preview (placeholder image)" />
             <div class="shop-kit__body">
               <p class="shop-kit__status">Coming soon</p>
               <h3 id="transmitter-kit-title">Centauri Transmitter Kit</h3>
-              <p class="shop-kit__description">The pilot's connection to Centauri. Explore the transmitter build while kit details and ordering are on the way.</p>
+              <p class="shop-kit__description">The pilot's connection to Centauri. Build your own radio interface with a carrier PCB, Raspberry Pi Pico 2, and the included electronics and hardware.</p>
               <p class="shop-kit__price">$80 <small>shipping included</small></p>
             </div>
           </a>
@@ -87,6 +87,92 @@
           </a>
         </div>
       </div>
+
+      <article class="kit-detail" id="transmitter-kit" aria-labelledby="transmitter-kit-detail-title" hidden>
+        <a class="kit-detail__back" href="#kits">&larr; Back to kits</a>
+        <h3 class="kit-detail__title" id="transmitter-kit-detail-title" tabindex="-1">Centauri Transmitter Kit</h3>
+        <div class="shop-product kit-detail__product">
+          <figure class="shop-gallery" aria-label="Centauri Transmitter Kit photos">
+            <div class="shop-gallery__stage">
+              <img id="transmitter-kit-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+              <button class="shop-gallery__step shop-gallery__step--previous" type="button" data-gallery-step="-1" aria-label="Previous transmitter kit photo" aria-controls="transmitter-kit-photo">&larr;</button>
+              <button class="shop-gallery__step shop-gallery__step--next" type="button" data-gallery-step="1" aria-label="Next transmitter kit photo" aria-controls="transmitter-kit-photo">&rarr;</button>
+            </div>
+            <div class="shop-gallery__thumbnails" role="group" aria-label="Choose a transmitter kit photo">
+              <button class="shop-gallery__thumbnail" type="button" aria-label="Show kit components photo" aria-pressed="true" aria-controls="transmitter-kit-photo">
+                <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+              </button>
+              <button class="shop-gallery__thumbnail" type="button" aria-label="Show assembled transmitter example, photo 1" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/MEK0Utk.jpg" alt="Assembled Centauri transmitter example, photo 1 of 3" loading="lazy" />
+              </button>
+              <button class="shop-gallery__thumbnail" type="button" aria-label="Show assembled transmitter example, photo 2" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/AWLlA8g.jpg" alt="Assembled Centauri transmitter example, photo 2 of 3" loading="lazy" />
+              </button>
+              <button class="shop-gallery__thumbnail" type="button" aria-label="Show assembled transmitter example, photo 3" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/8A1MOd7.png" alt="Assembled Centauri transmitter example, photo 3 of 3" loading="lazy" />
+              </button>
+            </div>
+            <p class="shop-gallery__position" aria-live="polite" aria-atomic="true">Photo 1 of 4</p>
+            <figcaption class="kit-detail__caption">The first image shows the kit components. Other photos show assembled examples; only the components listed below are included.</figcaption>
+          </figure>
+
+          <div class="shop-product__details">
+            <p class="shop-kit__status">Coming soon</p>
+            <p class="shop-product__price">$80</p>
+            <p class="shop-product__shipping">shipping included</p>
+            <div class="shop-product__description">
+              <p>Build the radio interface that connects your computer to the Centauri quadcopter. The Centauri Transmitter Kit brings together the carrier PCB, Raspberry Pi Pico 2, HC-12 radio, antenna, and the small components and hardware for your transmitter electronics.</p>
+              <p>Once assembled, the transmitter works with Centauri's software on your computer to send your game controller's inputs to the quadcopter. It is a hands-on way to explore the electronics and code behind the pilot's radio link.</p>
+              <p class="shop-product__note">Assembly and soldering required. A compatible computer, game controller, USB cables, 3D-printed platform, and assembly tools are not included.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="build-checklist" aria-labelledby="transmitter-kit-contents-title">
+          <header class="build-checklist__header">
+            <h4 id="transmitter-kit-contents-title">What's included</h4>
+            <p>Each Transmitter Kit includes the following components and supplies.</p>
+          </header>
+          <div class="parts-group">
+            <h5>Electronics and radio</h5>
+            <ul>
+              <li>1 &times; transmitter carrier PCB</li>
+              <li>1 &times; Raspberry Pi Pico 2</li>
+              <li>2 &times; 40-pin male header strips</li>
+              <li>1 &times; HC-12 radio module</li>
+              <li>1 &times; 0.1 &micro;F ceramic capacitor</li>
+              <li>1 &times; 1000 &micro;F capacitor</li>
+              <li>1 &times; ferrite bead</li>
+              <li>1 &times; CP2102 module</li>
+              <li>1 &times; 433 MHz antenna</li>
+              <li>1 &times; 6-inch U.FL-to-SMA cable</li>
+            </ul>
+          </div>
+          <div class="parts-group">
+            <h5>Mounting hardware</h5>
+            <ul>
+              <li>4 &times; M2 &times; 8 mm screws</li>
+              <li>3 &times; M3 &times; 12 mm screws</li>
+              <li>4 &times; M2 nuts</li>
+              <li>3 &times; M3 nuts</li>
+            </ul>
+          </div>
+          <div class="parts-group">
+            <h5>Wiring and soldering supplies</h5>
+            <ul>
+              <li>6 ft of 22-gauge wire for the CP2102-to-PCB connection and ground plane</li>
+              <li>Solder</li>
+              <li>Approximately 6 pieces of 22-gauge heat-shrink tubing for the CP2102</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="shop-product__checkout kit-detail__checkout">
+          <button class="shop-product__purchase" type="button" disabled aria-describedby="transmitter-kit-checkout-status">Purchase coming soon</button>
+          <p id="transmitter-kit-checkout-status">Online ordering for this kit is not available yet.</p>
+          <p class="shop-product__disclaimer"><small>This is a hands-on electronics project. Some soldering, wiring, and troubleshooting knowledge is needed. Please check your work carefully: damage to components caused by assembly or wiring mistakes is the buyer's responsibility.</small></p>
+        </div>
+      </article>
 
       <div class="parts-layout" id="components" role="region" aria-label="Individual components" hidden>
         <nav class="parts-nav" aria-label="Select a system">
