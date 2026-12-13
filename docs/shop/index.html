@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop &amp; Parts | Full Stack Flight</title>
-  <meta name="description" content="Build the Centauri ecosystem. Shop carrier boards and find complete parts lists for the quadcopter, transmitter, and Link radio monitor, all in one place." />
-  <link rel="stylesheet" href="../styles.css?v=shop-disclaimer-20261117" />
+  <meta name="description" content="Build the Centauri ecosystem. Explore quadcopter and transmitter kits, or shop individual carrier boards and component lists for your next build." />
+  <link rel="stylesheet" href="../styles.css?v=shop-kits-20261213" />
   <script src="../site.js" defer></script>
-  <script src="shop.js?v=no-scroll-20261117" defer></script>
+  <script src="shop.js?v=kits-20261213" defer></script>
   <link rel="icon" type="image/svg+xml" href="../full-stack-flight.svg">
 
   <!--Microsoft Clarity-->
@@ -48,9 +48,37 @@
   <main id="main">
     <section class="shop" id="shop">
       <h2>Everything for your next build</h2>
-      <p class="section-blurb">Choose what you want to build. Each guide separates the carrier PCB you buy here from the other components you gather separately, so you know exactly what you are buying and what you still need.</p>
+      <p class="section-blurb">Find your next Centauri build. Explore the kits, or choose individual components and gather the parts yourself.</p>
 
-      <div class="parts-layout">
+      <nav class="shop-toggle" aria-label="Shop by">
+        <a class="shop-toggle__item" href="#kits" aria-current="true">Kits</a>
+        <a class="shop-toggle__item" href="#components">Individual Components</a>
+      </nav>
+
+      <div class="shop-kits" id="kits" role="region" aria-label="Kits">
+        <div class="shop-kits__grid">
+          <article class="shop-kit" aria-labelledby="quadcopter-kit-title">
+            <img class="shop-kit__image" src="https://i.imgur.com/1arnApD.png" alt="Centauri Quadcopter Kit preview (placeholder image)" />
+            <div class="shop-kit__body">
+              <p class="shop-kit__status">Coming soon</p>
+              <h3 id="quadcopter-kit-title">Centauri Quadcopter Kit</h3>
+              <p>Your next hands-on aircraft project. Explore the Centauri quadcopter build while kit details and ordering are on the way.</p>
+              <a class="shop-kit__link" href="#quadcopter">Explore quadcopter components &rarr;</a>
+            </div>
+          </article>
+          <article class="shop-kit" aria-labelledby="transmitter-kit-title">
+            <img class="shop-kit__image" src="https://i.imgur.com/1arnApD.png" alt="Centauri Transmitter Kit preview (placeholder image)" />
+            <div class="shop-kit__body">
+              <p class="shop-kit__status">Coming soon</p>
+              <h3 id="transmitter-kit-title">Centauri Transmitter Kit</h3>
+              <p>The pilot's connection to Centauri. Explore the transmitter build while kit details and ordering are on the way.</p>
+              <a class="shop-kit__link" href="#transmitter">Explore transmitter components &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="parts-layout" id="components" role="region" aria-label="Individual components" hidden>
         <nav class="parts-nav" aria-label="Select a system">
           <a class="parts-nav__item is-active" href="#quadcopter" aria-current="true">
             <span class="parts-nav__label">Quadcopter</span>

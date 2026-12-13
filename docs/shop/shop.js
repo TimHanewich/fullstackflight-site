@@ -1,10 +1,23 @@
 (() => {
   const links = Array.from(document.querySelectorAll(".parts-nav__item"));
   const panels = Array.from(document.querySelectorAll(".parts-panel"));
+  const shopLinks = Array.from(document.querySelectorAll(".shop-toggle__item"));
+  const kits = document.getElementById("kits");
+  const components = document.getElementById("components");
 
   const showSystem = (moveFocus) => {
     const target = document.getElementById(window.location.hash.slice(1));
-    const selected = (target && target.closest(".parts-panel")) || panels[0];
+    const targetPanel = target && target.closest(".parts-panel");
+    const showComponents = target === components || Boolean(targetPanel);
+    const selected = targetPanel || panels.find((panel) => !panel.hidden) || panels[0];
+
+    kits.hidden = showComponents;
+    components.hidden = !showComponents;
+    shopLinks.forEach((link) => {
+      const active = link.hash === (showComponents ? "#components" : "#kits");
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
 
     panels.forEach((panel) => {
       const active = panel === selected;
@@ -27,7 +40,7 @@
     }
   };
 
-  links.forEach((link) => {
+  [...shopLinks, ...links, ...document.querySelectorAll(".shop-kit__link")].forEach((link) => {
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
