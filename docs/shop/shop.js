@@ -21,7 +21,7 @@
       if (dialog === targetKit) {
         if (!dialog.open) {
           dialog.showModal();
-          dialog.scrollTop = 0;
+          dialog.querySelector(".kit-modal__description").scrollTop = 0;
         }
       } else if (dialog.open) {
         dialog.close();

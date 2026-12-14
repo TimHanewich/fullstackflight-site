@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop &amp; Parts | Full Stack Flight</title>
   <meta name="description" content="Build the Centauri ecosystem. Explore quadcopter and transmitter kits, or shop individual carrier boards and component lists for your next build." />
-  <link rel="stylesheet" href="../styles.css?v=transmitter-kit-modal-20261213" />
+  <link rel="stylesheet" href="../styles.css?v=kit-modal-scroll-20261214" />
   <script src="../site.js" defer></script>
-  <script src="shop.js?v=transmitter-kit-modal-20261213" defer></script>
+  <script src="shop.js?v=kit-modal-scroll-20261214" defer></script>
   <link rel="icon" type="image/svg+xml" href="../full-stack-flight.svg">
 
   <!--Microsoft Clarity-->
@@ -89,9 +89,7 @@
       </div>
 
       <dialog class="kit-modal" id="transmitter-kit" aria-labelledby="transmitter-kit-detail-title">
-        <div class="kit-modal__header">
-          <button class="kit-modal__close" type="button" aria-label="Close Transmitter Kit details" autofocus>Close &times;</button>
-        </div>
+        <button class="kit-modal__close" type="button" aria-label="Close Transmitter Kit details" autofocus><span aria-hidden="true">&times;</span></button>
         <div class="kit-modal__layout">
           <div class="kit-modal__summary">
             <figure class="shop-gallery" aria-label="Centauri Transmitter Kit photo">
@@ -101,14 +99,13 @@
             </figure>
             <h3 class="kit-modal__title" id="transmitter-kit-detail-title">Centauri Transmitter Kit</h3>
             <p class="shop-product__price">$80</p>
-            <p class="shop-product__shipping">shipping included</p>
+            <p class="shop-product__shipping">shipping included to the contiguous US</p>
             <div class="shop-product__checkout">
-              <button class="shop-product__purchase" type="button" disabled aria-describedby="transmitter-kit-checkout-status">Purchase coming soon</button>
-              <p id="transmitter-kit-checkout-status">Online ordering for this kit is not available yet.</p>
+              <button class="shop-product__purchase" type="button" disabled>Purchase coming soon</button>
             </div>
           </div>
 
-          <div class="kit-modal__description">
+          <div class="kit-modal__description" tabindex="0" role="region" aria-label="Kit description and included components">
             <h4>About this kit</h4>
             <div class="shop-product__description">
               <p>Build the radio interface that connects your computer to the Centauri quadcopter. The Centauri Transmitter Kit brings together the carrier PCB, Raspberry Pi Pico 2, HC-12 radio, antenna, and the small components and hardware for your transmitter electronics.</p>
