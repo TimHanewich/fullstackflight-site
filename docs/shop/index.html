@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop &amp; Parts | Full Stack Flight</title>
   <meta name="description" content="Build the Centauri ecosystem. Explore quadcopter and transmitter kits, or shop individual carrier boards and component lists for your next build." />
-  <link rel="stylesheet" href="../styles.css?v=shop-inactive-kits-20261214" />
+  <link rel="stylesheet" href="../styles.css?v=transmitter-gallery-20261214" />
   <script src="../site.js" defer></script>
   <script src="shop.js?v=kit-modal-scroll-20261214" defer></script>
   <link rel="icon" type="image/svg+xml" href="../full-stack-flight.svg">
@@ -92,9 +92,20 @@
         <button class="kit-modal__close" type="button" aria-label="Close Transmitter Kit details" autofocus><span aria-hidden="true">&times;</span></button>
         <div class="kit-modal__layout">
           <div class="kit-modal__summary">
-            <figure class="shop-gallery" aria-label="Centauri Transmitter Kit photo">
+            <figure class="shop-gallery" aria-label="Centauri Transmitter Kit images">
               <div class="shop-gallery__stage">
                 <img id="transmitter-kit-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+              </div>
+              <div class="shop-gallery__thumbnails" role="group" aria-label="Choose a transmitter kit image">
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show kit components" aria-pressed="true" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show the three-part transmitter system" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/82c3d4d3/transmitter_three_parts.png" alt="The three parts of the Centauri transmitter system" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show how the transmitter operates" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/82c3d4d3/transmitter_how_operates.png" alt="How the Centauri transmitter operates" loading="lazy" />
+                </button>
               </div>
             </figure>
             <h3 class="kit-modal__title" id="transmitter-kit-detail-title">Centauri Transmitter Kit</h3>
