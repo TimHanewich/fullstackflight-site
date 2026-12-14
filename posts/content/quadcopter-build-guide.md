@@ -48,7 +48,7 @@ First, a look at the anatomy of the Carrier Board.
 
 **Wire sizes:** The board has two sizes of wiring holes. The larger holes for the battery leads and ESC power leads accept thicker **16 AWG wire** for higher current. Use **22 AWG wire** in the smaller holes for signal and other low-current connections, not motor power.
 
-**Power pad polarity:** Across this carrier board's power-supply connections, **circular pads are positive (+)** and **square pads are negative (-/ground)**. Pay close attention to the pad shapes and labels when identifying polarity before wiring or applying power.
+**Power pad polarity:** Across this carrier board's power-supply connections, **circular pads are positive (+)** and **square pads are negative (-/ground)**. This applies to all connections across the board: both low-voltage logic and high-voltage power (e.g. battery leads, ESC leads). Pay close attention to the pad shapes and labels when identifying polarity before wiring or applying power.
 
 ![anatomy](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/N2GZNbZ.png)
 
