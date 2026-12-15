@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shop &amp; Parts | Full Stack Flight</title>
-  <meta name="description" content="Build the Centauri ecosystem. Shop carrier boards and find complete parts lists for the quadcopter, transmitter, and Link radio monitor, all in one place." />
-  <link rel="stylesheet" href="../styles.css?v=shop-disclaimer-20261117" />
+  <meta name="description" content="Build the Centauri ecosystem. Explore quadcopter and transmitter kits, or shop individual carrier boards and component lists for your next build." />
+  <link rel="stylesheet" href="../styles.css?v=kit-gallery-row-20261215" />
   <script src="../site.js" defer></script>
-  <script src="shop.js?v=no-scroll-20261117" defer></script>
+  <script src="shop.js?v=kit-modal-scroll-20261214" defer></script>
   <link rel="icon" type="image/svg+xml" href="../full-stack-flight.svg">
 
   <!--Microsoft Clarity-->
@@ -47,10 +47,139 @@
 
   <main id="main">
     <section class="shop" id="shop">
-      <h2>Everything for your next build</h2>
-      <p class="section-blurb">Choose what you want to build. Each guide separates the carrier PCB you buy here from the other components you gather separately, so you know exactly what you are buying and what you still need.</p>
+      <h2>Everything for your own build</h2>
+      <p class="section-blurb">Get everything you need for your own Centauri build! Explore the kits or choose individual components and gather the parts yourself.</p>
 
-      <div class="parts-layout">
+      <nav class="shop-toggle" aria-label="Shop by">
+        <a class="shop-toggle__item" href="#kits" aria-current="true">Kits</a>
+        <a class="shop-toggle__item" href="#components">Individual Components</a>
+      </nav>
+
+      <div class="shop-kits" id="kits" role="region" aria-label="Kits">
+        <div class="shop-kits__grid">
+          <article class="shop-kit" aria-labelledby="quadcopter-kit-title">
+            <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/3677ce3c/coming_soon_quadcopter_kit.png" alt="Centauri Quadcopter Kit coming soon" />
+            <div class="shop-kit__body">
+              <p class="shop-kit__status">Coming soon</p>
+              <h3 id="quadcopter-kit-title">Centauri Quadcopter Kit</h3>
+              <p class="shop-kit__description">Your next hands-on aircraft project. Explore the Centauri quadcopter build while kit details and ordering are on the way.</p>
+              <p class="shop-kit__price">$270 <small>shipping included</small></p>
+            </div>
+          </article>
+          <a class="shop-kit" href="#transmitter-kit" aria-labelledby="transmitter-kit-title" aria-haspopup="dialog">
+            <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit preview (placeholder image)" />
+            <div class="shop-kit__body">
+              <h3 id="transmitter-kit-title">Centauri Transmitter Kit</h3>
+              <p class="shop-kit__description">The pilot's connection to Centauri. Build your own radio interface with a carrier PCB, Raspberry Pi Pico 2, and the included electronics and hardware.</p>
+              <p class="shop-kit__price">$80 <small>shipping included</small></p>
+            </div>
+          </a>
+          <div class="shop-kits__divider" aria-hidden="true"></div>
+          <article class="shop-kit shop-kit--bundle" aria-labelledby="flight-bundle-title">
+            <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/3677ce3c/coming_soon_flight_bundle.png" alt="Centauri Flight Bundle coming soon" />
+            <div class="shop-kit__body">
+              <p class="shop-kit__status"><span class="shop-kit__badge">Best value</span> Coming soon</p>
+              <h3 id="flight-bundle-title">Centauri Flight Bundle</h3>
+              <p class="shop-kit__description">Centauri Quadcopter Kit + Centauri Transmitter Kit: both kits you need to get flying!</p>
+              <p class="shop-kit__price">$300 <small>shipping included</small></p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <dialog class="kit-modal" id="transmitter-kit" aria-labelledby="transmitter-kit-detail-title">
+        <button class="kit-modal__close" type="button" aria-label="Close Transmitter Kit details" autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="kit-modal__layout">
+          <div class="kit-modal__summary">
+            <figure class="shop-gallery" aria-label="Centauri Transmitter Kit images">
+              <div class="shop-gallery__stage">
+                <img id="transmitter-kit-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+              </div>
+              <div class="shop-gallery__thumbnails" role="group" aria-label="Choose a transmitter kit image">
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show kit components" aria-pressed="true" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show the working transmitter" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/aa904041/working.png" alt="Working Centauri transmitter" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show the transmitter system" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/b8772fe1/centauri_transmitter.png" alt="The Centauri transmitter system" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show how the transmitter operates" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/b8772fe1/centauri_transmitter_how_works.png" alt="How the Centauri transmitter operates" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show transmitter kit animation" aria-pressed="false" aria-controls="transmitter-kit-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb297d94/export2_small.gif" alt="Centauri Transmitter Kit animation" loading="lazy" />
+                </button>
+              </div>
+            </figure>
+            <h3 class="kit-modal__title" id="transmitter-kit-detail-title">Centauri Transmitter Kit</h3>
+            <p class="shop-product__price">$80</p>
+            <p class="shop-product__shipping">shipping included to the contiguous US</p>
+            <div class="shop-product__checkout">
+              <a class="shop-product__purchase" href="https://buy.stripe.com/cNi28re8W9X525mf7raIM04" target="_blank" rel="noopener">Purchase Now</a>
+            </div>
+          </div>
+
+          <div class="kit-modal__description" tabindex="0" role="region" aria-label="Kit description and component requirements">
+            <h4>About this kit</h4>
+            <div class="shop-product__description">
+              <p>Build the radio interface that connects your computer to the Centauri quadcopter. The Centauri Transmitter Kit brings together the carrier PCB, Raspberry Pi Pico 2, HC-12 radio, antenna, and the small components and hardware for your transmitter electronics.</p>
+              <p>Once assembled, the transmitter works with Centauri's software on your computer to send your game controller's inputs to the quadcopter. It is a hands-on way to explore the electronics and code behind the pilot's radio link.</p>
+            </div>
+            <section class="kit-modal__contents" aria-labelledby="transmitter-kit-contents-title">
+              <h4 id="transmitter-kit-contents-title">What's included</h4>
+              <div class="parts-group">
+                <h5>Electronics and radio</h5>
+                <ul>
+                  <li>1 &times; Centauri Transmitter Carrier PCB</li>
+                  <li>1 &times; Raspberry Pi Pico 2</li>
+                  <li>2 &times; 40-pin male header strips</li>
+                  <li>1 &times; HC-12 radio module</li>
+                  <li>1 &times; 0.1 &micro;F ceramic capacitor</li>
+                  <li>1 &times; 1000 &micro;F capacitor</li>
+                  <li>1 &times; ferrite bead</li>
+                  <li>1 &times; CP2102 module</li>
+                  <li>1 &times; 433 MHz antenna</li>
+                  <li>1 &times; 6-inch U.FL-to-SMA cable</li>
+                </ul>
+              </div>
+              <div class="parts-group">
+                <h5>Mounting hardware</h5>
+                <ul>
+                  <li>4 &times; M2 &times; 8 mm screws</li>
+                  <li>3 &times; M3 &times; 12 mm screws</li>
+                  <li>4 &times; M2 nuts</li>
+                  <li>3 &times; M3 nuts</li>
+                  <li>4 &times; 4-inch zip ties</li>
+                </ul>
+              </div>
+              <div class="parts-group">
+                <h5>Wiring and soldering supplies</h5>
+                <ul>
+                  <li>6 ft of 22-gauge wire for the CP2102-to-PCB connection and ground plane</li>
+                  <li>Solder</li>
+                  <li>Approximately 6 pieces of 22-gauge heat-shrink tubing for the CP2102</li>
+                </ul>
+              </div>
+            </section>
+            <section class="kit-modal__contents" aria-labelledby="transmitter-kit-not-included-title">
+              <h4 id="transmitter-kit-not-included-title">What's not included</h4>
+              <p class="parts-note">You'll need to supply these separately:</p>
+              <div class="parts-group">
+                <ul>
+                  <li><strong>3D-printed enclosure:</strong> Print the enclosure for the transceiver platform using the <a href="https://www.thingiverse.com/thing:7452527" target="_blank" rel="noopener">design files on Thingiverse</a>.</li>
+                  <li><strong>Computer:</strong> A laptop or other compatible computing device with a USB port to connect the transceiver platform and run the Centauri Transmitter program.</li>
+                  <li><strong>USB gamepad:</strong> An Xbox controller or other compatible USB gamepad that plugs into your computer. The pilot uses it to provide control inputs, which the Centauri Transmitter program reads on the computer.</li>
+                </ul>
+              </div>
+            </section>
+            <p class="kit-modal__disclaimer"><small>This is a hands-on electronics project. Some soldering, wiring, and troubleshooting knowledge is needed. Please check your work carefully: damage to components caused by assembly or wiring mistakes is the buyer's responsibility.</small></p>
+          </div>
+        </div>
+      </dialog>
+
+      <div class="parts-layout" id="components" role="region" aria-label="Individual components" hidden>
         <nav class="parts-nav" aria-label="Select a system">
           <a class="parts-nav__item is-active" href="#quadcopter" aria-current="true">
             <span class="parts-nav__label">Quadcopter</span>
@@ -224,12 +353,52 @@
 
           <article class="parts-panel" id="transmitter" hidden>
             <h3 class="parts-panel__title" tabindex="-1">Build the Centauri Transmitter</h3>
-            <p class="parts-panel__intro">Your connection from the pilot to the quadcopter, built from off-the-shelf electronics and a 3D-printed platform.</p>
+            <p class="parts-panel__intro">Your connection from the pilot to the quadcopter, built from a carrier board, off-the-shelf electronics, and a 3D-printed platform. There are two parts to gathering your supplies:</p>
+
+            <section class="shop-product" id="transmitter-carrier-board" aria-labelledby="transmitter-carrier-board-title">
+              <header class="shop-product__intro">
+                <h4>1. Get the Transmitter Carrier Board</h4>
+              </header>
+              <div class="shop-gallery" aria-label="Centauri Transmitter Carrier Board photos">
+                <div class="shop-gallery__stage">
+                  <img id="transmitter-product-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/0d2a3981/transceiver_pcb.jpeg" alt="Centauri Transmitter Carrier Board" loading="lazy" />
+                </div>
+                <div class="shop-gallery__thumbnails" role="group" aria-label="Choose a product photo">
+                  <button class="shop-gallery__thumbnail" type="button" aria-label="Show product photo 1" aria-pressed="true" aria-controls="transmitter-product-photo">
+                    <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/0d2a3981/transceiver_pcb.jpeg" alt="Centauri Transmitter Carrier Board" loading="lazy" />
+                  </button>
+                  <button class="shop-gallery__thumbnail" type="button" aria-label="Show product photo 2" aria-pressed="false" aria-controls="transmitter-product-photo">
+                    <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/d91a80d2/transceiver_platform_pcb.png" alt="Centauri transmitter platform PCB" loading="lazy" />
+                  </button>
+                  <button class="shop-gallery__thumbnail" type="button" aria-label="Show product photo 3" aria-pressed="false" aria-controls="transmitter-product-photo">
+                    <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/4a6e3bfa/trans_clamped.png" alt="Centauri transmitter held in a clamp" loading="lazy" />
+                  </button>
+                  <button class="shop-gallery__thumbnail" type="button" aria-label="Show transmitter animation" aria-pressed="false" aria-controls="transmitter-product-photo">
+                    <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/2791868b/output.gif" alt="Centauri transmitter animation" loading="lazy" />
+                  </button>
+                </div>
+              </div>
+
+              <div class="shop-product__details">
+                <h5 id="transmitter-carrier-board-title" tabindex="-1">Centauri Transmitter Carrier Board</h5>
+                <p class="shop-product__price">$29.99</p>
+                <p class="shop-product__shipping">+ shipping</p>
+                <div class="shop-product__description">
+                  <p>Bring your transmitter electronics together with the Centauri Transmitter Carrier Board. It provides an organized foundation for the Raspberry Pi Pico and HC-12 radio, reducing point-to-point wiring while keeping the components accessible for learning and experimentation.</p>
+                  <p>Once assembled, your transmitter works with Centauri's software on your computer to send game controller inputs to the quadcopter. Explore how the code and electronics turn the pilot's commands into a radio link to the aircraft.</p>
+                  <p class="shop-product__note">Includes one bare, unpopulated carrier PCB. Raspberry Pi Pico, radio module, USB-to-UART adapter, and other components sold separately. Assembly and soldering required.</p>
+                </div>
+                <div class="shop-product__checkout">
+                  <a class="shop-product__purchase" href="https://buy.stripe.com/3cIdR97Kyd9h7pGbVfaIM03" target="_blank" rel="noopener">Purchase Now</a>
+                  <p class="shop-product__disclaimer"><small>This is a hands-on electronics project. Some soldering, wiring, and troubleshooting knowledge is needed. Please check your work carefully: damage to the PCB or other components caused by assembly or wiring mistakes is the buyer's responsibility.</small></p>
+                </div>
+              </div>
+            </section>
 
             <section class="build-checklist" id="transmitter-parts" aria-labelledby="transmitter-parts-title">
               <header class="build-checklist__header">
-                <h4 id="transmitter-parts-title" tabindex="-1">Gather the transmitter components</h4>
-                <p><strong>No custom carrier PCB is needed for this build.</strong> Gather the parts below from the linked suppliers or your own workspace.</p>
+                <h4 id="transmitter-parts-title" tabindex="-1">2. Gather the other build components</h4>
+                <p><strong>These are not included with the PCB.</strong> Gather the parts below from the linked suppliers or your own workspace, and assemble them with the board from step 1.</p>
               </header>
 
               <div class="parts-group">
@@ -237,13 +406,15 @@
                 <p class="parts-note">Components required to send the pilot's control inputs to the quadcopter.</p>
                 <ul>
                   <li>1x <a href="https://amzn.to/4vZ5DkH" target="_blank" rel="noopener">Raspberry Pi Pico</a></li>
+                  <li>2x 40-pin male <a href="https://link.amazon/B09admQw7" target="_blank" rel="noopener">header pin strips</a> - for soldering the Raspberry Pi Pico to the carrier board</li>
                   <li>1x <a href="https://amzn.to/4eWx48V" target="_blank" rel="noopener">HC-12 wireless transceiver</a></li>
+                  <li>1x <a href="https://amzn.to/44lKKUT" target="_blank" rel="noopener">0.1 &micro;F ceramic capacitor</a></li>
+                  <li>1x <a href="https://link.amazon/B0bQq4Dx5" target="_blank" rel="noopener">1000 &micro;F capacitor</a></li>
+                  <li>1x ferrite bead from the <a href="https://amzn.to/3SVQRNa" target="_blank" rel="noopener">ferrite bead pack</a></li>
                   <li>1x <a href="https://amzn.to/4wDVgTh" target="_blank" rel="noopener">CP2102 USB-to-UART adapter</a></li>
-                  <li>1x <a href="https://amzn.to/4wUxGlE" target="_blank" rel="noopener">USB-compatible Xbox controller</a></li>
                   <li>1x <a href="https://www.digikey.com/short/qjz8575r" target="_blank" rel="noopener">FLEXI-SMA-433 antenna</a></li>
-                  <li>Any Windows or Linux laptop</li>
-                  <li>Electrical wire</li>
-                  <li>Solder</li>
+                  <li>1x 6-inch <a href="https://link.amazon/B06qBxrV7" target="_blank" rel="noopener">U.FL-to-SMA coaxial cable</a></li>
+                  <li>6 ft of <a href="https://amzn.to/4qRO7wZ" target="_blank" rel="noopener">22-gauge electrical wire</a> - for the CP2102-to-PCB connection and ground plane</li>
                 </ul>
               </div>
 
@@ -251,20 +422,20 @@
                 <h5>3D-Printed Platform</h5>
                 <p class="parts-note">Small 3D-printed platform to mount the components to.</p>
                 <ul>
-                  <li><a href="https://www.thingiverse.com/thing:7376838" target="_blank" rel="noopener">Transceiver platform (two-pieces)</a></li>
-                  <li>PLA filament</li>
+                  <li><a href="https://www.thingiverse.com/thing:7452527" target="_blank" rel="noopener">Transceiver platform (two-pieces)</a></li>
+                  <li><a href="https://link.amazon/B00uXqULl" target="_blank" rel="noopener">PLA filament</a></li>
                 </ul>
               </div>
 
               <div class="parts-group">
                 <h5>Mounting Hardware</h5>
-                <p class="parts-note">Screws for securing the transmitter's components and antenna to the 3D-printed platform.</p>
+                <p class="parts-note">Screws for securing the transmitter carrier board and antenna to the 3D-printed platform, plus zip ties for keeping the wiring tidy.</p>
                 <ul>
                   <li>Screws
                     <ul>
                       <li><a href="https://link.amazon/B03hhJMnQ" target="_blank" rel="noopener">M2 Screw Assortment Kit</a>
                         <ul>
-                          <li>4x M2&times;8mm - securing RPi Pico to 3D-printed platform</li>
+                          <li>4x M2&times;8mm - securing the transmitter carrier board to the 3D-printed platform</li>
                         </ul>
                       </li>
                       <li><a href="https://amzn.to/4hMVHXr" target="_blank" rel="noopener">M3 Screw Assortment Kit</a>
@@ -274,6 +445,16 @@
                       </li>
                     </ul>
                   </li>
+                  <li><a href="https://amzn.to/3UxO6SU" target="_blank" rel="noopener">4-inch zip tie pack</a> - for bundling the four wires between the CP2102 and carrier board together</li>
+                </ul>
+              </div>
+
+              <div class="parts-group">
+                <h5>What You'll Need to Provide</h5>
+                <p class="parts-note">Bring your own computer and gamepad to control the transmitter.</p>
+                <ul>
+                  <li><strong>Computer:</strong> A PC or Windows laptop with a USB port to connect the transmitter and run the Centauri Transmitter program.</li>
+                  <li><strong>USB-connected gamepad:</strong> An <a href="https://amzn.to/4wUxGlE" target="_blank" rel="noopener">Xbox controller</a> or other compatible USB-connected gamepad to provide the pilot's control inputs.</li>
                 </ul>
               </div>
             </section>
@@ -309,7 +490,7 @@
 
               <div class="shop-product__details">
                 <h5 id="link-carrier-board-title" tabindex="-1">Centauri Link Carrier Board</h5>
-                <p class="shop-product__price">$19.99</p>
+                <p class="shop-product__price">$29.99</p>
                 <p class="shop-product__shipping">+ shipping</p>
                 <div class="shop-product__description">
                   <p>Build your own window into Centauri&rsquo;s radio communications. The Centauri Link Carrier Board brings the handheld Link monitor&rsquo;s electronics together in an organized layout, simplifying assembly and reducing point-to-point wiring.</p>
