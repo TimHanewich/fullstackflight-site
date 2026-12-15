@@ -57,15 +57,15 @@
 
       <div class="shop-kits" id="kits" role="region" aria-label="Kits">
         <div class="shop-kits__grid">
-          <article class="shop-kit" aria-labelledby="quadcopter-kit-title">
+          <a class="shop-kit" href="#quadcopter-kit" aria-labelledby="quadcopter-kit-title" aria-haspopup="dialog">
             <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/3c483368/quadcopter_kit.png" alt="Centauri Quadcopter Kit components and assembled quadcopter" />
             <div class="shop-kit__body">
               <p class="shop-kit__status">Coming soon</p>
               <h3 id="quadcopter-kit-title">Centauri Quadcopter Kit</h3>
-              <p class="shop-kit__description">Your next hands-on aircraft project. Explore the Centauri quadcopter build while kit details and ordering are on the way.</p>
+              <p class="shop-kit__description">Build your own Centauri quadcopter with a flight controller carrier PCB, Raspberry Pi Pico, motors, ESCs, and the electronics and hardware for your aircraft.</p>
               <p class="shop-kit__price">$270 <small>shipping included</small></p>
             </div>
-          </article>
+          </a>
           <a class="shop-kit" href="#transmitter-kit" aria-labelledby="transmitter-kit-title" aria-haspopup="dialog">
             <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit preview (placeholder image)" />
             <div class="shop-kit__body">
@@ -86,6 +86,95 @@
           </article>
         </div>
       </div>
+
+      <dialog class="kit-modal" id="quadcopter-kit" aria-labelledby="quadcopter-kit-detail-title">
+        <button class="kit-modal__close" type="button" aria-label="Close Quadcopter Kit details" autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="kit-modal__layout">
+          <div class="kit-modal__summary">
+            <figure class="shop-gallery" aria-label="Centauri Quadcopter Kit image">
+              <div class="shop-gallery__stage">
+                <img id="quadcopter-kit-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/3c483368/quadcopter_kit.png" alt="Centauri Quadcopter Kit components and assembled quadcopter" loading="lazy" />
+              </div>
+            </figure>
+            <h3 class="kit-modal__title" id="quadcopter-kit-detail-title">Centauri Quadcopter Kit</h3>
+            <p class="shop-product__price">$270</p>
+            <p class="shop-product__shipping">shipping included to the contiguous US</p>
+            <div class="shop-product__checkout">
+              <button class="shop-product__purchase" type="button" disabled>Available Soon</button>
+            </div>
+          </div>
+
+          <div class="kit-modal__description" tabindex="0" role="region" aria-label="Kit description and component requirements">
+            <h4>About this kit</h4>
+            <div class="shop-product__description">
+              <p>Build the aircraft at the heart of the Centauri ecosystem. The Centauri Quadcopter Kit brings together the flight controller carrier PCB, Raspberry Pi Pico, motion sensor, radio, motors, ESCs, propellers, and the small components and hardware for your quadcopter electronics and propulsion system.</p>
+              <p>Follow the <a href="../posts/quadcopter-build-guide/">quadcopter build guide</a> to assemble the electronics on your own 3D-printed airframe. Explore the MicroPython flight controller code, learn how the sensors and motors work together, and pair your aircraft with a Centauri transmitter, sold separately.</p>
+            </div>
+            <section class="kit-modal__contents" aria-labelledby="quadcopter-kit-contents-title">
+              <h4 id="quadcopter-kit-contents-title">What's included</h4>
+              <div class="parts-group">
+                <h5>Electronics and propulsion</h5>
+                <ul>
+                  <li>1 &times; Centauri Flight Controller Carrier Board</li>
+                  <li>1 &times; Raspberry Pi Pico</li>
+                  <li>Male header pin strip</li>
+                  <li>1 &times; MPU6050 IMU</li>
+                  <li>1 &times; HC-12 radio module</li>
+                  <li>1 &times; 6-inch U.FL-to-SMA cable</li>
+                  <li>1 &times; TI.10.0111 433 MHz antenna</li>
+                  <li>1 &times; MP1584EN 5 V buck converter</li>
+                  <li>4 &times; motors</li>
+                  <li>4 &times; ESCs</li>
+                  <li>4 &times; propellers</li>
+                  <li>1 &times; female XT60 connector</li>
+                  <li>1 &times; 100 k&#8486; resistor</li>
+                  <li>1 &times; 22 k&#8486; resistor</li>
+                  <li>1 &times; 10 &micro;F capacitor</li>
+                  <li>1 &times; 0.1 &micro;F ceramic capacitor</li>
+                  <li>1 &times; ferrite bead</li>
+                  <li>10 ft of 22-gauge wire</li>
+                  <li>4 ft of 16-gauge wire</li>
+                </ul>
+              </div>
+              <div class="parts-group">
+                <h5>Mounting hardware</h5>
+                <ul>
+                  <li>10 &times; M3 &times; 30 mm screws</li>
+                  <li>4 &times; M3 &times; 16 mm screws</li>
+                  <li>9 &times; M3 &times; 12 mm screws</li>
+                  <li>6 &times; M3 &times; 8 mm screws</li>
+                  <li>3 &times; M2 &times; 12 mm screws</li>
+                  <li>5 &times; M2 &times; 8 mm screws</li>
+                  <li>25 &times; M3 nuts</li>
+                  <li>6 &times; M2 nuts</li>
+                  <li>30 &times; 4-inch zip ties</li>
+                  <li>4 inches of foam tape</li>
+                  <li>6 ft of 1/2-inch Velcro strip</li>
+                </ul>
+              </div>
+              <div class="parts-group">
+                <h5>Soldering supplies</h5>
+                <ul>
+                  <li>Small heat-shrink tubing</li>
+                  <li>Large heat-shrink tubing</li>
+                  <li>Solder</li>
+                </ul>
+              </div>
+            </section>
+            <section class="kit-modal__contents" aria-labelledby="quadcopter-kit-not-included-title">
+              <h4 id="quadcopter-kit-not-included-title">What's not included</h4>
+              <p class="parts-note">You'll need to supply these separately:</p>
+              <div class="parts-group">
+                <ul>
+                  <li><strong>3D-printed airframe:</strong> Print your own airframe using the <a href="https://www.thingiverse.com/thing:7429193" target="_blank" rel="noopener">design files on Thingiverse</a>.</li>
+                  <li><strong>4S LiPo battery:</strong> Supply a <a href="https://link.amazon/B0bp7GHqw" target="_blank" rel="noopener">4S LiPo battery</a> to power your quadcopter.</li>
+                </ul>
+              </div>
+            </section>
+            <p class="kit-modal__disclaimer"><small>This is a hands-on electronics project. Some soldering, wiring, and troubleshooting knowledge is needed. Please check your work carefully: damage to components caused by assembly or wiring mistakes is the buyer's responsibility.</small></p>
+          </div>
+        </div>
+      </dialog>
 
       <dialog class="kit-modal" id="transmitter-kit" aria-labelledby="transmitter-kit-detail-title">
         <button class="kit-modal__close" type="button" aria-label="Close Transmitter Kit details" autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
