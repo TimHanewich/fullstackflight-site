@@ -348,12 +348,38 @@
 
           <article class="parts-panel" id="transmitter" hidden>
             <h3 class="parts-panel__title" tabindex="-1">Build the Centauri Transmitter</h3>
-            <p class="parts-panel__intro">Your connection from the pilot to the quadcopter, built from off-the-shelf electronics and a 3D-printed platform.</p>
+            <p class="parts-panel__intro">Your connection from the pilot to the quadcopter, built from a carrier board, off-the-shelf electronics, and a 3D-printed platform. There are two parts to gathering your supplies:</p>
+
+            <section class="shop-product" id="transmitter-carrier-board" aria-labelledby="transmitter-carrier-board-title">
+              <header class="shop-product__intro">
+                <h4>1. Get the Transmitter Carrier Board</h4>
+              </header>
+              <div class="shop-gallery" aria-label="Centauri Transmitter Carrier Board photo">
+                <div class="shop-gallery__stage">
+                  <img id="transmitter-product-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/0d2a3981/transceiver_pcb.jpeg" alt="Centauri Transmitter Carrier Board" loading="lazy" />
+                </div>
+              </div>
+
+              <div class="shop-product__details">
+                <h5 id="transmitter-carrier-board-title" tabindex="-1">Centauri Transmitter Carrier Board</h5>
+                <p class="shop-product__price">$29.99</p>
+                <p class="shop-product__shipping">+ shipping</p>
+                <div class="shop-product__description">
+                  <p>Bring your transmitter electronics together with the Centauri Transmitter Carrier Board. It provides an organized foundation for the Raspberry Pi Pico and HC-12 radio, reducing point-to-point wiring while keeping the components accessible for learning and experimentation.</p>
+                  <p>Once assembled, your transmitter works with Centauri's software on your computer to send game controller inputs to the quadcopter. Explore how the code and electronics turn the pilot's commands into a radio link to the aircraft.</p>
+                  <p class="shop-product__note">Includes one bare, unpopulated carrier PCB. Raspberry Pi Pico, radio module, USB-to-UART adapter, and other components sold separately. Assembly and soldering required.</p>
+                </div>
+                <div class="shop-product__checkout">
+                  <a class="shop-product__purchase" href="">Purchase Now</a>
+                  <p class="shop-product__disclaimer"><small>This is a hands-on electronics project. Some soldering, wiring, and troubleshooting knowledge is needed. Please check your work carefully: damage to the PCB or other components caused by assembly or wiring mistakes is the buyer's responsibility.</small></p>
+                </div>
+              </div>
+            </section>
 
             <section class="build-checklist" id="transmitter-parts" aria-labelledby="transmitter-parts-title">
               <header class="build-checklist__header">
-                <h4 id="transmitter-parts-title" tabindex="-1">Gather the transmitter components</h4>
-                <p><strong>No custom carrier PCB is needed for this build.</strong> Gather the parts below from the linked suppliers or your own workspace.</p>
+                <h4 id="transmitter-parts-title" tabindex="-1">2. Gather the other build components</h4>
+                <p><strong>These are not included with the PCB.</strong> Gather the parts below from the linked suppliers or your own workspace, and assemble them with the board from step 1.</p>
               </header>
 
               <div class="parts-group">
