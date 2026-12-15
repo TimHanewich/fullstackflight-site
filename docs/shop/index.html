@@ -74,15 +74,15 @@
             </div>
           </a>
           <div class="shop-kits__divider" aria-hidden="true"></div>
-          <article class="shop-kit shop-kit--bundle" aria-labelledby="flight-bundle-title">
+          <a class="shop-kit shop-kit--bundle" href="#flight-bundle" aria-labelledby="flight-bundle-title" aria-haspopup="dialog">
             <img class="shop-kit__image" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/af1dfe81/bundle2.png" alt="Centauri Flight Bundle" />
             <div class="shop-kit__body">
-              <p class="shop-kit__status"><span class="shop-kit__badge">Best value</span> Coming soon</p>
+              <p class="shop-kit__status"><span class="shop-kit__badge">Best value</span></p>
               <h3 id="flight-bundle-title">Centauri Flight Bundle</h3>
               <p class="shop-kit__description">Centauri Quadcopter Kit + Centauri Transmitter Kit: both kits you need to get flying!</p>
               <p class="shop-kit__price">$300 <small>shipping included</small></p>
             </div>
-          </article>
+          </a>
         </div>
       </div>
 
@@ -276,6 +276,80 @@
                   <li><strong>3D-printed enclosure:</strong> Print the enclosure for the transceiver platform using the <a href="https://www.thingiverse.com/thing:7452527" target="_blank" rel="noopener">design files on Thingiverse</a>.</li>
                   <li><strong>Computer:</strong> A laptop or other compatible computing device with a USB port to connect the transceiver platform and run the Centauri Transmitter program.</li>
                   <li><strong>USB gamepad:</strong> An Xbox controller or other compatible USB gamepad that plugs into your computer. The pilot uses it to provide control inputs, which the Centauri Transmitter program reads on the computer.</li>
+                </ul>
+              </div>
+            </section>
+            <p class="kit-modal__disclaimer"><small>This is a hands-on electronics project. Some soldering, wiring, and troubleshooting knowledge is needed. Please check your work carefully: damage to components caused by assembly or wiring mistakes is the buyer's responsibility.</small></p>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="kit-modal" id="flight-bundle" aria-labelledby="flight-bundle-detail-title">
+        <button class="kit-modal__close" type="button" aria-label="Close Flight Bundle details" autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <div class="kit-modal__layout">
+          <div class="kit-modal__summary">
+            <figure class="shop-gallery" aria-label="Centauri Flight Bundle images">
+              <div class="shop-gallery__stage">
+                <img id="flight-bundle-photo" src="https://github.com/TimHanewich/fullstackflight-site/releases/download/af1dfe81/bundle2.png" alt="Centauri Flight Bundle" loading="lazy" />
+              </div>
+              <div class="shop-gallery__thumbnails" role="group" aria-label="Choose a flight bundle image">
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show the flight bundle" aria-pressed="true" aria-controls="flight-bundle-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/af1dfe81/bundle2.png" alt="Centauri Flight Bundle" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show quadcopter kit components" aria-pressed="false" aria-controls="flight-bundle-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/3c483368/quadcopter_kit.png" alt="Centauri Quadcopter Kit components and assembled quadcopter" loading="lazy" />
+                </button>
+                <button class="shop-gallery__thumbnail" type="button" aria-label="Show transmitter kit components" aria-pressed="false" aria-controls="flight-bundle-photo">
+                  <img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/c9aaa40c/trans_kit.png" alt="Centauri Transmitter Kit components" loading="lazy" />
+                </button>
+              </div>
+            </figure>
+            <h3 class="kit-modal__title" id="flight-bundle-detail-title">Centauri Flight Bundle</h3>
+            <p class="shop-product__price">$300</p>
+            <p class="shop-product__shipping">shipping included to the contiguous US</p>
+            <div class="shop-product__checkout">
+              <a class="shop-product__purchase" href="https://buy.stripe.com/9B65kD2qe3yHfWc7EZaIM06" target="_blank" rel="noopener">Purchase Now</a>
+            </div>
+          </div>
+
+          <div class="kit-modal__description" tabindex="0" role="region" aria-label="Bundle description and component requirements">
+            <h4>About this bundle</h4>
+            <div class="shop-product__description">
+              <p>Build both sides of the radio link. The Centauri Flight Bundle combines the Centauri Quadcopter Kit and Centauri Transmitter Kit, bringing together the electronics, propulsion components, and hardware for your aircraft and the transmitter that connects it to your computer.</p>
+              <p>Get both kits for $300, saving $50 compared with buying them separately. Assemble them with your own 3D-printed parts, add a flight battery, and use your computer and USB gamepad to explore the code and electronics behind your own quadcopter.</p>
+              <p>Start with the <a href="../posts/quadcopter-build-guide/">quadcopter build guide</a> for a step-by-step walkthrough of the aircraft assembly.</p>
+            </div>
+            <section class="kit-modal__contents" aria-labelledby="flight-bundle-contents-title">
+              <h4 id="flight-bundle-contents-title">What's included</h4>
+              <div class="parts-group">
+                <h5>1 &times; Centauri Quadcopter Kit</h5>
+                <ul>
+                  <li>Flight controller carrier PCB, Raspberry Pi Pico, MPU6050 IMU, HC-12 radio, antenna, and power electronics</li>
+                  <li>4 motors, 4 ESCs, and 4 propellers</li>
+                  <li>Wiring, mounting hardware, zip ties, foam tape, Velcro strip, heat-shrink tubing, and solder</li>
+                </ul>
+                <p><a href="#quadcopter-kit">View the full Quadcopter Kit contents</a>.</p>
+              </div>
+              <div class="parts-group">
+                <h5>1 &times; Centauri Transmitter Kit</h5>
+                <ul>
+                  <li>Transmitter carrier PCB, Raspberry Pi Pico 2, HC-12 radio, CP2102 USB-to-UART module, and antenna</li>
+                  <li>Header strips, capacitors, ferrite bead, and U.FL-to-SMA cable</li>
+                  <li>Wiring, mounting hardware, zip ties, heat-shrink tubing, and solder</li>
+                </ul>
+                <p><a href="#transmitter-kit">View the full Transmitter Kit contents</a>.</p>
+              </div>
+            </section>
+            <section class="kit-modal__contents" aria-labelledby="flight-bundle-not-included-title">
+              <h4 id="flight-bundle-not-included-title">What's not included</h4>
+              <p class="parts-note">You'll need to supply these separately:</p>
+              <div class="parts-group">
+                <ul>
+                  <li><strong>3D-printed airframe:</strong> Print the quadcopter airframe using the <a href="https://www.thingiverse.com/thing:7429193" target="_blank" rel="noopener">airframe design files on Thingiverse</a>.</li>
+                  <li><strong>3D-printed transmitter enclosure:</strong> Print the transceiver platform using the <a href="https://www.thingiverse.com/thing:7452527" target="_blank" rel="noopener">transmitter design files on Thingiverse</a>.</li>
+                  <li><strong>4S LiPo battery:</strong> Supply a <a href="https://link.amazon/B0bp7GHqw" target="_blank" rel="noopener">4S LiPo battery</a> to power your quadcopter.</li>
+                  <li><strong>Computer:</strong> A laptop or other compatible computing device with a USB port to connect the transmitter and run the Centauri Transmitter program.</li>
+                  <li><strong>USB gamepad:</strong> An Xbox controller or other compatible USB-connected gamepad to provide the pilot's control inputs.</li>
                 </ul>
               </div>
             </section>
