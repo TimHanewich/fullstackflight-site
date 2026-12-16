@@ -266,6 +266,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     for (const part of fpvMount.hiddenParts) part.visible = views[view] !== 'FPV';
     snapCamera = true;
     setText('view', views[view]);
+    canvas.closest('.cockpit').classList.toggle('fpv', views[view] === 'FPV');
   }
   function changeView() {
     view = (view + 1) % views.length;
@@ -427,6 +428,11 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     snapCamera = false;
   }
 
+  const gauges = document.querySelector('.rotors');
+  const priorVelocity = vec();
+  const rotorIdle = 24, rotorMax = 99;
+  let loadFactor = 1;
+
   function frame(time) {
     if (stopped) return;
     requestAnimationFrame(frame);
@@ -434,16 +440,23 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       previousTime = undefined;
       return;
     }
-    const dt = previousTime === undefined ? 0 : clamp((time - previousTime) / 1000, 0, 0.06);
+    const frameMs = previousTime === undefined ? 0 : time - previousTime;
+    const dt = clamp(frameMs / 1000, 0, 0.06);
     previousTime = time;
     capture();
     accumulator += dt;
     while (accumulator >= SETTINGS.step) {
+      priorVelocity.copy(velocity);
       simulate(SETTINGS.step);
+      // Specific force: subtract gravity from the simulated velocity derivative.
+      priorVelocity.subVectors(velocity, priorVelocity).divideScalar(SETTINGS.step);
+      priorVelocity.y += 9.81;
+      loadFactor = priorVelocity.length() / 9.81;
       accumulator -= SETTINGS.step;
     }
+    const rotorSpeed = armed ? rotorIdle + (rotorMax - rotorIdle) * inputs.trigger : 0;
     for (const { pivot, direction: spin } of rotors) {
-      if (armed) pivot.rotation.y = (pivot.rotation.y + spin * (24 + 75 * inputs.trigger) * dt) % (2 * Math.PI);
+      if (armed) pivot.rotation.y = (pivot.rotation.y + spin * rotorSpeed * dt) % (2 * Math.PI);
     }
     placeCamera(dt);
     const position = craft.position;
@@ -460,11 +473,21 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       setText('altitude', `${altitude.toFixed(1)} m`);
       setText('speed', `${Math.hypot(velocity.x, velocity.z).toFixed(1)} m/s`);
       setText('heading', `${String(euclideanModulo(Math.round(-radToDeg(craft.rotation.y)), 360)).padStart(3, '0')}°`);
-      setText('pitch-rate', `${Math.round(angularRates.x)} °/s`);
-      setText('roll-rate', `${Math.round(angularRates.z)} °/s`);
-      setText('yaw-rate', `${Math.round(angularRates.y)} °/s`);
-      setText('pitch-angle', `${Math.round(radToDeg(craft.rotation.x))}°`);
-      setText('roll-angle', `${Math.round(-radToDeg(craft.rotation.z))}°`);
+      setText('pitch-rate', String(Math.round(angularRates.x)));
+      setText('roll-rate', String(Math.round(angularRates.z)));
+      setText('yaw-rate', String(Math.round(angularRates.y)));
+      setText('pitch-angle', String(Math.round(radToDeg(craft.rotation.x))));
+      setText('roll-angle', String(Math.round(-radToDeg(craft.rotation.z))));
+      if (views[view] === 'FPV') {
+        setText('g-force', grounded || crashed ? '1.0' : loadFactor.toFixed(1));
+        setText('frame-ms', frameMs ? String(Math.round(frameMs)) : '—');
+        const speed = Math.round(100 * rotorSpeed / rotorMax);
+        if (gauges.dataset.speed !== String(speed)) {
+          gauges.dataset.speed = String(speed);
+          gauges.style.setProperty('--sweep', `${speed * 2.7}deg`);
+          for (const gauge of gauges.children) gauge.textContent = String(speed);
+        }
+      }
       setText('pitch-input', `${Math.round(inputs.pitch * 100)}%`);
       setText('roll-input', `${Math.round(inputs.roll * 100)}%`);
       setText('yaw-input', `${Math.round(inputs.yaw * 100)}%`);

@@ -17,9 +17,16 @@
   </script>
 </head>
 <body>
-  <main class="cockpit" aria-label="Centauri flight simulator">
+  <main class="cockpit fpv" aria-label="Centauri flight simulator">
     <header class="masthead">
-      <h1>Centauri</h1>
+      <h1><span>Centauri</span>
+        <svg class="fpv-only wordmark" viewBox="0 0 520 60" role="img" aria-label="Centauri" fill="currentColor" fill-rule="evenodd">
+          <path d="M62 20H48V15Q48 12 45 12H18Q14 12 14 16V44Q14 48 18 48H45Q48 48 48 45V40H62V46Q62 60 48 60H14Q0 60 0 46V14Q0 0 14 0H48Q62 0 62 14Z"/>
+          <path d="M76 0H130V12H90V24H126V35H90V48H130V60H76Z M145 60V0H161L198 41V0H212V60H196L159 19V60Z M219 0H281V12H257V60H243V12H219Z"/>
+          <path d="M273 60L304 0H321L346 60H330L325 49H295L289 60Z M301 37H321L312 15Z M354 0H368V43Q368 48 373 48H395Q400 48 400 43V0H414V46Q414 60 400 60H368Q354 60 354 46Z"/>
+          <path d="M430 60V0H474Q489 0 489 14V25Q489 37 476 39L491 60H474L460 40H444V60Z M444 12V28H470Q475 28 475 24V16Q475 12 470 12Z M505 0H519V60H505Z"/>
+        </svg>
+      </h1>
       <p>Nokomis Community Park <span>·</span> Flight simulator</p>
     </header>
     <div class="viewport">
@@ -28,13 +35,19 @@
     <section class="telemetry" aria-label="Flight telemetry">
       <h2>Flight telemetry</h2>
       <dl class="readings">
-        <div><dt>Pitch rate</dt><dd id="pitch-rate">—</dd></div>
-        <div><dt>Roll rate</dt><dd id="roll-rate">—</dd></div>
-        <div><dt>Yaw rate</dt><dd id="yaw-rate">—</dd></div>
+        <div><dt>Pitch Rate (°/s):</dt><dd id="pitch-rate">—</dd></div>
+        <div><dt>Roll Rate (°/s):</dt><dd id="roll-rate">—</dd></div>
+        <div><dt>Yaw Rate (°/s):</dt><dd id="yaw-rate">—</dd></div>
       </dl>
-      <dl class="readings">
-        <div><dt>Pitch angle</dt><dd id="pitch-angle">—</dd></div>
-        <div><dt>Roll angle</dt><dd id="roll-angle">—</dd></div>
+      <dl class="readings fpv-only performance">
+        <div><dt>G-Force:</dt><dd id="g-force">—</dd></div>
+        <div><dt>Frame, ms:</dt><dd id="frame-ms">—</dd></div>
+      </dl>
+      <dl class="readings angles">
+        <div><dt>Pitch Angle (°):</dt><dd id="pitch-angle">—</dd></div>
+        <div><dt>Roll Angle (°):</dt><dd id="roll-angle">—</dd></div>
+      </dl>
+      <dl class="readings navigation">
         <div><dt>Heading</dt><dd id="heading">—</dd></div>
         <div><dt>Height above surface</dt><dd id="altitude">—</dd></div>
         <div><dt>Ground speed</dt><dd id="speed">—</dd></div>
@@ -44,7 +57,7 @@
       <h2>Control inputs</h2>
       <dl class="inputs">
         <div class="trigger">
-          <dt>Trigger travel</dt><dd id="trigger">—</dd>
+          <dt><span class="fpv-only">Throttle</span><span class="other-view">Trigger travel</span></dt><dd id="trigger">—</dd>
           <progress id="trigger-meter" max="100" value="0" aria-label="Right trigger travel"></progress>
         </div>
         <div><dt>Pitch input</dt><dd id="pitch-input">—</dd></div>
@@ -55,11 +68,15 @@
         <div><dt>Throttle command</dt><dd id="throttle">—</dd></div>
         <div><dt>Mode display</dt><dd id="mode">Rate</dd></div>
       </dl>
+      <div class="fpv-only rotors" role="img" aria-label="Shared rotor animation speed, percent of maximum" title="Rotor animation speed (% of maximum). All four rotors share one speed.">
+        <span></span><span></span><span></span><span></span>
+      </div>
     </section>
     <footer class="console">
       <div class="connection">
         <p class="brand">Centauri Flight Controller</p>
-        <a href="../">Full Stack Flight</a>
+        <a class="other-view" href="../">Full Stack Flight</a>
+        <a class="fpv-only" href="https://github.com/TimHanewich/Centauri">github.com/TimHanewich/Centauri</a>
         <p id="controller" role="status"></p>
       </div>
       <div class="flight-status">
