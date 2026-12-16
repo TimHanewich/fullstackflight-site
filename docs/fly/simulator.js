@@ -70,9 +70,11 @@ function makeAircraft(model) {
   visual.updateMatrixWorld(true);
 
   const rotors = [];
+  const hubs = [];
   for (let n = 1; n <= 4; n++) {
     const hub = model.getObjectByName(`Motor_${n}_prop_central_hub`);
     if (!hub) continue;
+    hubs.push(craft.worldToLocal(hub.getWorldPosition(vec())));
     const bladeName = `Motor_${n}_smoked_prop_blade_`;
     const blades = [];
     model.traverse(node => {
@@ -85,7 +87,35 @@ function makeAircraft(model) {
     for (const blade of blades) pivot.attach(blade);
     rotors.push({ pivot, direction: n === 1 || n === 4 ? 1 : -1 });
   }
-  return { craft, rotors, clearance: Math.max(0.055, scale * size.y / 2 + 0.016) };
+  // Locate the front motors in flight coordinates, after the model's yaw correction.
+  const [left, right] = hubs.sort((a, b) => a.z - b.z).slice(0, 2).sort((a, b) => a.x - b.x);
+  const fpvMount = left && right ? {
+    center: left.clone().lerp(right, 0.5),
+    halfSpan: Math.max((right.x - left.x) / 2, 0.06)
+  } : { center: vec(0, 0, -0.11), halfSpan: 0.12 };
+  // In FPV keep only the front, outboard details. The camera, antenna,
+  // wiring and center frame stay intact for the external views.
+  const fpvHidden = [];
+  const frontEdge = fpvMount.center.z + fpvMount.halfSpan * 0.8;
+  const frontRotors = new Set(rotors.filter(({ pivot }) =>
+    craft.worldToLocal(pivot.getWorldPosition(vec())).z < frontEdge
+  ).map(({ pivot }) => pivot));
+  const partBounds = new THREE.Box3();
+  const partCenter = vec();
+  craft.updateMatrixWorld(true);
+  craft.traverse(part => {
+    if (!part.isMesh || !part.visible) return;
+    for (let parent = part.parent; parent && parent !== craft; parent = parent.parent) {
+      if (frontRotors.has(parent)) return;
+    }
+    // Classify in the aircraft's neutral pose so banking doesn't change visibility.
+    if (!part.geometry.boundingBox) part.geometry.computeBoundingBox();
+    partBounds.copy(part.geometry.boundingBox).applyMatrix4(part.matrixWorld).getCenter(partCenter);
+    const outboard = Math.abs(partCenter.x - fpvMount.center.x) > fpvMount.halfSpan * 0.48;
+    if (!outboard || partCenter.z >= frontEdge) fpvHidden.push(part);
+  });
+  fpvMount.hiddenParts = fpvHidden;
+  return { craft, rotors, fpvMount, clearance: Math.max(0.055, scale * size.y / 2 + 0.016) };
 }
 
 export async function start() {
@@ -126,16 +156,16 @@ export async function start() {
     });
     const parkBounds = new THREE.Box3().setFromObject(park);
     if (!obstacles.length || parkBounds.isEmpty()) throw new Error('The park model has no usable mesh bounds.');
-    const { craft, rotors, clearance } = makeAircraft(model);
+    const { craft, rotors, fpvMount, clearance } = makeAircraft(model);
     scene.add(craft);
-    run({ renderer, scene, camera, canvas, craft, rotors, clearance, obstacles, parkBounds, notice });
+    run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearance, obstacles, parkBounds, notice });
   } catch (error) {
     renderer.dispose();
     throw error;
   }
 }
 
-function run({ renderer, scene, camera, canvas, craft, rotors, clearance, obstacles, parkBounds, notice }) {
+function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearance, obstacles, parkBounds, notice }) {
   const raycaster = new THREE.Raycaster();
   raycaster.firstHitOnly = true;
   const hits = [];
@@ -232,6 +262,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, clearance, obstac
   }
   function changeView() {
     view = (view + 1) % views.length;
+    for (const part of fpvMount.hiddenParts) part.visible = views[view] !== 'FPV';
     snapCamera = true;
     setText('view', views[view]);
   }
@@ -337,10 +368,23 @@ function run({ renderer, scene, camera, canvas, craft, rotors, clearance, obstac
   function placeCamera(dt) {
     const position = craft.position;
     const yaw = craft.rotation.y;
-    craft.visible = view !== 1;
     camera.up.copy(UP);
-    if (view === 1) {
-      camera.position.copy(desiredEye.set(0, 0.065, -0.14).applyQuaternion(craft.quaternion).add(position));
+    const fpv = view === 1;
+    const fov = fpv ? Math.min(100, radToDeg(2 * Math.atan(Math.tan(52 * Math.PI / 180) / camera.aspect))) : 64;
+    const near = fpv ? 0.03 : 0.025;
+    if (camera.fov !== fov || camera.near !== near) {
+      camera.fov = fov;
+      camera.near = near;
+      camera.updateProjectionMatrix();
+    }
+    if (fpv) {
+      // Put the front motor hubs just outside the lower corners, so only the
+      // inner arms and the sweep of the real propeller meshes enter the frame.
+      const verticalSpread = Math.tan(fov * Math.PI / 360);
+      const depth = fpvMount.halfSpan / (1.03 * verticalSpread * camera.aspect);
+      const height = 0.91 * verticalSpread * depth;
+      camera.position.copy(desiredEye.set(fpvMount.center.x, fpvMount.center.y + height, fpvMount.center.z + depth)
+        .applyQuaternion(craft.quaternion).add(position));
       camera.quaternion.copy(craft.quaternion);
       return;
     }
