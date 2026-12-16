@@ -50,7 +50,12 @@ h2 { margin-bottom: 10px; }
 .connection a, #controller { color: #bcbcbc; }
 #controller { margin-top: 3px; overflow-wrap: anywhere; }
 .flight-status { text-align: center; }
-.badge { color: #ffd89f; font-weight: 750; letter-spacing: .08em; }
+.cockpit { position: relative; }
+.cockpit .console { padding-bottom: 1.8em; }
+.badge {
+  position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%);
+  color: #ffd89f; font-weight: 750; letter-spacing: .08em;
+}
 .badge[data-armed="true"] { color: #10e548; }
 #notice { color: #ddd; margin-top: 2px; }
 .actions { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -154,6 +159,7 @@ details p { margin-top: 6px; }
     grid-template-areas: 'masthead masthead' 'viewport viewport' 'console console' 'telemetry commands';
     grid-template-rows: auto; align-content: start;
   }
+  .cockpit.fpv { padding-bottom: 32px; }
   .fpv .viewport { width: min(100%, 70dvh); justify-self: center; }
   .fpv .commands { align-self: start; }
   .fpv .readings > div { flex-wrap: wrap; }
@@ -162,6 +168,7 @@ details p { margin-top: 6px; }
   .cockpit { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'masthead masthead' 'viewport viewport' 'console console' 'telemetry commands'; grid-template-rows: auto; align-content: start; }
   .viewport { width: min(100%, 70dvh); justify-self: center; }
   .commands { align-self: start; }
+  .cockpit { padding-bottom: 32px; }
   .console { grid-template-columns: 1fr; }
   .flight-status { grid-row: 1; text-align: left; }
   .connection { grid-row: 3; }

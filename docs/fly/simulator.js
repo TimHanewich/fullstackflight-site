@@ -266,7 +266,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   function applyView() {
     for (const part of fpvMount.hiddenParts) part.visible = views[view] !== 'FPV';
     snapCamera = true;
-    setText('view', views[view]);
     canvas.closest('.cockpit').classList.toggle('fpv', views[view] === 'FPV');
   }
   function changeView() {
