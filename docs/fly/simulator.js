@@ -18,6 +18,7 @@ const SETTINGS = {
   idleCommand: 0.08,
   maxCommand: 0.25,
   hoverCommand: 0.16,
+  maxThrustRatio: 2.10, // Full-throttle thrust relative to aircraft weight.
   idleThrustRatio: 0.10, // Fraction of level hover thrust at zero trigger.
   terminalFallSpeed: 25, // m/s, estimated for a motors-off descent.
   gravity: 9.81,
@@ -333,13 +334,15 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
         rotation.z = clamp(rotation.z - inputs.roll * 2.35 * dt, -limit, limit);
       }
     }
-    // Reduce idle lift without changing the hover point or the climb response above it.
-    const { gravity, idleCommand, hoverCommand, idleThrustRatio, terminalFallSpeed } = SETTINGS;
+    const { gravity, idleCommand, hoverCommand, maxCommand, idleThrustRatio, maxThrustRatio, terminalFallSpeed } = SETTINGS;
     let thrustRatio = 0;
-    if (armed) {
-      thrustRatio = command < hoverCommand
-        ? idleThrustRatio + (1 - idleThrustRatio) * (command - idleCommand) / (hoverCommand - idleCommand)
-        : (command - idleCommand * 0.55) / (hoverCommand - idleCommand * 0.55);
+    if (armed && command < hoverCommand) {
+      thrustRatio = idleThrustRatio + (1 - idleThrustRatio) * (command - idleCommand) / (hoverCommand - idleCommand);
+    } else if (armed) {
+      // Keep the original sensitivity near hover and blend in extra thrust toward full throttle.
+      const travel = (command - hoverCommand) / (maxCommand - hoverCommand);
+      const baseGain = (maxCommand - hoverCommand) / (hoverCommand - idleCommand * 0.55);
+      thrustRatio = 1 + baseGain * travel + (maxThrustRatio - 1 - baseGain) * travel ** 2;
     }
     lift.copy(UP).applyQuaternion(craft.quaternion).multiplyScalar(gravity * thrustRatio);
     lift.y -= gravity;
