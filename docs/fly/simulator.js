@@ -48,9 +48,9 @@ function getController() {
 
 async function loadModel(loader, filename) {
   try {
-    return (await loader.loadAsync(new URL(filename, import.meta.url).href)).scene;
+    return (await loader.loadAsync(new URL(`../models/${filename}`, import.meta.url).href)).scene;
   } catch (error) {
-    throw new Error(`Could not load ${filename}. Check that it is beside index.html.`, { cause: error });
+    throw new Error(`Could not load ${filename}. Check that it is in the models folder.`, { cause: error });
   }
 }
 
