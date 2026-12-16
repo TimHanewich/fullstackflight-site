@@ -4,34 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fly Centauri | Full Stack Flight</title>
-  <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; background: #192d3b; color: #f5f8f5; font: 15px/1.45 system-ui, sans-serif; }
-    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-    .panel { background: #10232bea; border: 1px solid #65817b; border-radius: 12px; padding: 12px 16px; }
-    header { position: fixed; top: 12px; left: 12px; max-width: min(340px, calc(100vw - 24px)); }
-    h1, p { margin: 0; }
-    h1 { font-size: 1.3rem; }
-    .eyebrow { color: #aee3ae; text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
-    #controller { margin-top: 6px; color: #cbdcd8; overflow-wrap: anywhere; font-size: .8rem; }
-    #notice { margin-top: 5px; color: #ffd89f; }
-    #notice:empty { display: none; }
-    .hud { position: fixed; bottom: 12px; left: 12px; width: min(388px, calc(100vw - 24px)); }
-    .badge { color: #ffd89f; font-weight: 750; }
-    .badge[data-armed="true"] { color: #aee3ae; }
-    dl { margin: 8px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; font-variant-numeric: tabular-nums; }
-    dt { color: #cbdcd8; font-size: .73rem; }
-    dd { margin: 0; font-weight: 650; }
-    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
-    button { background: #25433e; border: 1px solid #65817b; border-radius: 6px; color: inherit; padding: 5px 9px; font: inherit; cursor: pointer; }
-    button:disabled { opacity: .5; cursor: default; }
-    button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid #aee3ae; outline-offset: 3px; }
-    details { margin-top: 7px; font-size: .81rem; }
-    summary { cursor: pointer; }
-    details p { margin-top: 5px; }
-    details[open] { max-height: 32dvh; overflow: auto; }
-    a { color: inherit; }
-  </style>
+  <link rel="stylesheet" href="./cockpit.css">
   <script type="importmap">
     {
       "imports": {
@@ -44,37 +17,71 @@
   </script>
 </head>
 <body>
-  <canvas id="scene" aria-label="Centauri flight simulator at Nokomis Community Park"></canvas>
-  <header class="panel">
-    <a class="eyebrow" href="../">Full Stack Flight</a>
-    <h1>Fly Centauri</h1>
-    <p>Nokomis Community Park</p>
-    <p id="controller" role="status"></p>
-    <p id="notice" role="status">Loading the simulator…</p>
-  </header>
-  <section class="hud panel" aria-label="Flight instruments">
-    <p><span id="arm-state" class="badge">DISARMED</span> · <span id="view">Chase</span></p>
-    <dl>
-      <div><dt>Height above surface</dt><dd id="altitude">—</dd></div>
-      <div><dt>Ground speed</dt><dd id="speed">—</dd></div>
-      <div><dt>Heading</dt><dd id="heading">—</dd></div>
-      <div><dt>Trigger travel</dt><dd id="trigger">—</dd></div>
-      <div><dt>Throttle cmd.</dt><dd id="throttle">—</dd></div>
-      <div><dt>Mode display</dt><dd id="mode">Rate</dd></div>
-    </dl>
-    <div class="actions">
-      <button id="camera" type="button" disabled>Change camera</button>
-      <button id="reset" type="button" disabled>Reset flight</button>
-      <button id="disarm" type="button" disabled>Disarm</button>
+  <main class="cockpit" aria-label="Centauri flight simulator">
+    <header class="masthead">
+      <h1>Centauri</h1>
+      <p>Nokomis Community Park <span>·</span> Flight simulator</p>
+    </header>
+    <div class="viewport">
+      <canvas id="scene" aria-label="Flight view at Nokomis Community Park"></canvas>
     </div>
-    <details id="controls">
-      <summary>Controls and simulator settings</summary>
-      <p><strong>Xbox:</strong> A arms, B disarms. RT controls throttle; left stick controls pitch and roll; right stick X controls yaw. LB/RB change the Rate/Angle display only. Y switches camera; View resets.</p>
-      <p><strong>Keyboard fallback:</strong> Enter arms, Esc disarms. Hold Space for throttle (Shift + Space for full throttle). Arrow keys control pitch and roll; Q/E yaw. V switches camera; R resets.</p>
-      <p>While disarmed: S opens these settings, C checks the browser controller connection. This simulator never connects to the aircraft.</p>
-      <p><label><input type="checkbox" id="assist" disabled> Self-level assist (simulator only)</label></p>
-    </details>
-  </section>
+    <section class="telemetry" aria-label="Flight telemetry">
+      <h2>Flight telemetry</h2>
+      <dl class="readings">
+        <div><dt>Pitch rate</dt><dd id="pitch-rate">—</dd></div>
+        <div><dt>Roll rate</dt><dd id="roll-rate">—</dd></div>
+        <div><dt>Yaw rate</dt><dd id="yaw-rate">—</dd></div>
+      </dl>
+      <dl class="readings">
+        <div><dt>Pitch angle</dt><dd id="pitch-angle">—</dd></div>
+        <div><dt>Roll angle</dt><dd id="roll-angle">—</dd></div>
+        <div><dt>Heading</dt><dd id="heading">—</dd></div>
+        <div><dt>Height above surface</dt><dd id="altitude">—</dd></div>
+        <div><dt>Ground speed</dt><dd id="speed">—</dd></div>
+      </dl>
+    </section>
+    <section class="commands" aria-label="Control inputs">
+      <h2>Control inputs</h2>
+      <dl class="inputs">
+        <div class="trigger">
+          <dt>Trigger travel</dt><dd id="trigger">—</dd>
+          <progress id="trigger-meter" max="100" value="0" aria-label="Right trigger travel"></progress>
+        </div>
+        <div><dt>Pitch input</dt><dd id="pitch-input">—</dd></div>
+        <div><dt>Roll input</dt><dd id="roll-input">—</dd></div>
+        <div><dt>Yaw input</dt><dd id="yaw-input">—</dd></div>
+      </dl>
+      <dl class="readings">
+        <div><dt>Throttle command</dt><dd id="throttle">—</dd></div>
+        <div><dt>Mode display</dt><dd id="mode">Rate</dd></div>
+      </dl>
+    </section>
+    <footer class="console">
+      <div class="connection">
+        <p class="brand">Centauri Flight Controller</p>
+        <a href="../">Full Stack Flight</a>
+        <p id="controller" role="status"></p>
+      </div>
+      <div class="flight-status">
+        <p><span id="arm-state" class="badge">DISARMED</span> <span>·</span> <span id="view">FPV</span></p>
+        <p id="notice" role="status">Loading the simulator…</p>
+      </div>
+      <div class="console-controls">
+        <div class="actions">
+          <button id="camera" type="button" disabled>Change camera</button>
+          <button id="reset" type="button" disabled>Reset flight</button>
+          <button id="disarm" type="button" disabled>Disarm</button>
+        </div>
+        <details id="controls">
+          <summary>Controls and settings</summary>
+          <p><strong>Xbox:</strong> A arms, B disarms. RT controls throttle; left stick controls pitch and roll; right stick X controls yaw. LB/RB change the Rate/Angle display only. Y switches camera; View resets.</p>
+          <p><strong>Keyboard:</strong> Enter arms, Esc disarms. Hold Space for throttle (Shift + Space for full throttle). Arrow keys control pitch and roll; Q/E yaw. V switches camera; R resets.</p>
+          <p>While disarmed: S opens these settings, C checks the browser controller connection. This simulator never connects to the aircraft.</p>
+          <p><label><input type="checkbox" id="assist" disabled> Self-level assist (simulator only)</label></p>
+        </details>
+      </div>
+    </footer>
+  </main>
   <script type="module">
     const notice = document.querySelector('#notice');
     import('./simulator.js').then(({ start }) => start()).catch(error => {

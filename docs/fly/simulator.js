@@ -227,7 +227,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   let command = 0;
   let grounded = true;
   let crashed = false;
-  let view = 0;
+  let view = views.indexOf('FPV');
+  const angularRates = vec();
   let snapCamera = true;
   let displayMode = 'Rate';
   let previousTime;
@@ -256,15 +257,19 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     craft.position.copy(launch);
     craft.rotation.set(0, SETTINGS.launchYaw, 0, 'YXZ');
     velocity.set(0, 0, 0);
+    angularRates.set(0, 0, 0);
     grounded = true;
     snapCamera = true;
     accumulator = 0;
   }
-  function changeView() {
-    view = (view + 1) % views.length;
+  function applyView() {
     for (const part of fpvMount.hiddenParts) part.visible = views[view] !== 'FPV';
     snapCamera = true;
     setText('view', views[view]);
+  }
+  function changeView() {
+    view = (view + 1) % views.length;
+    applyView();
   }
   function interrupt(message) {
     keys.clear();
@@ -309,9 +314,11 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     notice.textContent = `${reason} Press View on Xbox or R to reset.`;
   }
   function simulate(dt) {
+    angularRates.set(0, 0, 0);
     if (crashed) return;
     command = armed ? SETTINGS.idleCommand + (SETTINGS.maxCommand - SETTINGS.idleCommand) * inputs.trigger : 0;
     const rotation = craft.rotation;
+    const { x: pitchBefore, y: yawBefore, z: rollBefore } = rotation;
     if (armed) {
       rotation.y = euclideanModulo(rotation.y - inputs.yaw * 2.9 * dt + Math.PI, 2 * Math.PI) - Math.PI;
       if ($('assist').checked) {
@@ -363,6 +370,13 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       return;
     }
     craft.position.copy(next);
+    if (!grounded || armed) {
+      angularRates.set(
+        radToDeg(rotation.x - pitchBefore) / dt,
+        radToDeg(euclideanModulo(yawBefore - rotation.y + Math.PI, 2 * Math.PI) - Math.PI) / dt,
+        radToDeg(rollBefore - rotation.z) / dt
+      );
+    }
   }
 
   function placeCamera(dt) {
@@ -446,7 +460,17 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       setText('altitude', `${altitude.toFixed(1)} m`);
       setText('speed', `${Math.hypot(velocity.x, velocity.z).toFixed(1)} m/s`);
       setText('heading', `${String(euclideanModulo(Math.round(-radToDeg(craft.rotation.y)), 360)).padStart(3, '0')}°`);
-      setText('trigger', `${Math.round(inputs.trigger * 100)}%`);
+      setText('pitch-rate', `${Math.round(angularRates.x)} °/s`);
+      setText('roll-rate', `${Math.round(angularRates.z)} °/s`);
+      setText('yaw-rate', `${Math.round(angularRates.y)} °/s`);
+      setText('pitch-angle', `${Math.round(radToDeg(craft.rotation.x))}°`);
+      setText('roll-angle', `${Math.round(-radToDeg(craft.rotation.z))}°`);
+      setText('pitch-input', `${Math.round(inputs.pitch * 100)}%`);
+      setText('roll-input', `${Math.round(inputs.roll * 100)}%`);
+      setText('yaw-input', `${Math.round(inputs.yaw * 100)}%`);
+      const trigger = Math.round(inputs.trigger * 100);
+      setText('trigger', `${trigger}%`);
+      $('trigger-meter').value = trigger;
       setText('throttle', `${(command * 100).toFixed(1)}%`);
       $('disarm').disabled = !armed;
       $('assist').disabled = armed;
@@ -490,7 +514,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) interrupt('Tab hidden. The simulator disarmed.');
   });
-  window.addEventListener('resize', resize);
+  const viewportObserver = new ResizeObserver(resize);
+  viewportObserver.observe(canvas.parentElement);
   canvas.addEventListener('webglcontextlost', () => {
     stopped = true;
     interrupt();
@@ -498,6 +523,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   });
   resize();
   reset();
+  applyView();
   placeCamera(0);
   renderer.render(scene, camera);
   requestAnimationFrame(frame);
