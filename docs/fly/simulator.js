@@ -249,7 +249,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       return;
     }
     armed = true;
-    notice.textContent = 'Ease into the right trigger. Level hover is about 39% on the throttle gauge.';
+    notice.textContent = 'Ease into the right trigger. Level hover is about 58% on the throttle gauge.';
   }
   function reset() {
     crashed = false;
@@ -435,7 +435,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
 
   function updateThrottle(time) {
     // HUD only: preserve the simulator's calibrated thrust curve.
-    const throttle = armed ? Math.round(20 + 40 * inputs.trigger) : 0;
+    const throttle = armed ? Math.round(20 + 80 * inputs.trigger) : 0;
     setText('trigger', `${throttle}%`);
     $('trigger-meter').value = throttle;
     if (!armed) nextNoise = 0;
@@ -452,7 +452,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     }
     for (let i = 0; i < gauges.children.length; i++) {
       const gauge = gauges.children[i];
-      const value = armed ? throttle + offsets[i] : 0;
+      const spread = Math.min(Math.abs(offsets[i]), 100 - throttle);
+      const value = armed ? throttle + Math.sign(offsets[i]) * spread : 0;
       if (gauge.textContent === String(value)) continue;
       gauge.textContent = String(value);
       gauge.style.setProperty('--sweep', `${value * 2.7}deg`);
