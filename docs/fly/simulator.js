@@ -12,9 +12,9 @@ const SETTINGS = {
   launchX: (620 - 580) * 0.32,
   launchZ: 0,
   launchYaw: -Math.PI / 2,
-  // Normalize the export to this visual width; adjust yaw here if its nose isn't -Z.
   aircraftWidth: 0.38,
-  modelYaw: 0,
+  // The GLB nose points +Z; rotate the model to match the simulator's -Z forward axis.
+  modelYaw: Math.PI,
   idleCommand: 0.08,
   maxCommand: 0.25,
   hoverCommand: 0.16,
