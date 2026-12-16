@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 
 const $ = id => document.getElementById(id);
-const { clamp, radToDeg, euclideanModulo } = THREE.MathUtils;
+const { clamp, radToDeg } = THREE.MathUtils;
 const vec = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const UP = vec(0, 1, 0);
 const DOWN = vec(0, -1, 0);
@@ -230,6 +230,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   let crashed = false;
   let view = views.indexOf('FPV');
   const angularRates = vec();
+  const bodyStep = new THREE.Quaternion();
+  const rotationStep = new THREE.Euler(0, 0, 0, 'YXZ');
   let snapCamera = true;
   let previousTime;
   let accumulator = 0;
@@ -313,13 +315,12 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     if (crashed) return;
     command = armed ? SETTINGS.idleCommand + (SETTINGS.maxCommand - SETTINGS.idleCommand) * inputs.trigger : 0;
     const rotation = craft.rotation;
-    const { x: pitchBefore, y: yawBefore, z: rollBefore } = rotation;
     if (armed) {
-      rotation.y = euclideanModulo(rotation.y - inputs.yaw * 2.9 * dt + Math.PI, 2 * Math.PI) - Math.PI;
-      // Rate mode holds tilt when centered. The sim limits banking to 70 degrees.
-      const limit = 70 * Math.PI / 180;
-      rotation.x = clamp(rotation.x + inputs.pitch * 2.35 * dt, -limit, limit);
-      rotation.z = clamp(rotation.z - inputs.roll * 2.35 * dt, -limit, limit);
+      // Rotate about the quad's own axes, including through vertical and inverted flight.
+      angularRates.set(inputs.pitch * 2.35, inputs.yaw * 2.9, inputs.roll * 2.35);
+      rotationStep.set(angularRates.x * dt, -angularRates.y * dt, -angularRates.z * dt);
+      craft.quaternion.multiply(bodyStep.setFromEuler(rotationStep)).normalize();
+      angularRates.multiplyScalar(radToDeg(1));
     }
     const { gravity, idleCommand, hoverCommand, maxCommand, idleThrustRatio, maxThrustRatio, terminalFallSpeed } = SETTINGS;
     let thrustRatio = 0;
@@ -377,13 +378,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       return;
     }
     craft.position.copy(next);
-    if (!grounded || armed) {
-      angularRates.set(
-        radToDeg(rotation.x - pitchBefore) / dt,
-        radToDeg(euclideanModulo(yawBefore - rotation.y + Math.PI, 2 * Math.PI) - Math.PI) / dt,
-        radToDeg(rollBefore - rotation.z) / dt
-      );
-    }
   }
 
   function placeCamera(dt) {
