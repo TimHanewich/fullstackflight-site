@@ -18,6 +18,9 @@ const SETTINGS = {
   idleCommand: 0.08,
   maxCommand: 0.25,
   hoverCommand: 0.16,
+  idleThrustRatio: 0.10, // Fraction of level hover thrust at zero trigger.
+  terminalFallSpeed: 25, // m/s, estimated for a motors-off descent.
+  gravity: 9.81,
   step: 1 / 120
 };
 
@@ -330,11 +333,26 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
         rotation.z = clamp(rotation.z - inputs.roll * 2.35 * dt, -limit, limit);
       }
     }
-    // The command numbers match the transmitter; the thrust calibration is simulator-only.
-    const thrust = 9.81 * Math.max(0, (command - SETTINGS.idleCommand * 0.55) / (SETTINGS.hoverCommand - SETTINGS.idleCommand * 0.55));
-    lift.copy(UP).applyQuaternion(craft.quaternion).multiplyScalar(thrust);
-    lift.y -= 9.81;
-    velocity.multiplyScalar(Math.exp(-0.78 * dt)).addScaledVector(lift, dt);
+    // Reduce idle lift without changing the hover point or the climb response above it.
+    const { gravity, idleCommand, hoverCommand, idleThrustRatio, terminalFallSpeed } = SETTINGS;
+    let thrustRatio = 0;
+    if (armed) {
+      thrustRatio = command < hoverCommand
+        ? idleThrustRatio + (1 - idleThrustRatio) * (command - idleCommand) / (hoverCommand - idleCommand)
+        : (command - idleCommand * 0.55) / (hoverCommand - idleCommand * 0.55);
+    }
+    lift.copy(UP).applyQuaternion(craft.quaternion).multiplyScalar(gravity * thrustRatio);
+    lift.y -= gravity;
+    // Keep lateral and climb damping. During descent, drag grows with speed squared.
+    const damping = Math.exp(-0.78 * dt);
+    velocity.x *= damping;
+    velocity.z *= damping;
+    if (velocity.y < 0) {
+      lift.y += gravity * (velocity.y / terminalFallSpeed) ** 2;
+    } else {
+      velocity.y *= damping;
+    }
+    velocity.addScaledVector(lift, dt);
     if (grounded && velocity.y <= 0) {
       velocity.x = velocity.z = 0;
       if (Math.abs(rotation.x) + Math.abs(rotation.z) < 0.01 || !armed) {
@@ -477,8 +495,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       simulate(SETTINGS.step);
       // Specific force: subtract gravity from the simulated velocity derivative.
       priorVelocity.subVectors(velocity, priorVelocity).divideScalar(SETTINGS.step);
-      priorVelocity.y += 9.81;
-      loadFactor = priorVelocity.length() / 9.81;
+      priorVelocity.y += SETTINGS.gravity;
+      loadFactor = priorVelocity.length() / SETTINGS.gravity;
       accumulator -= SETTINGS.step;
     }
     const rotorSpeed = armed ? rotorIdle + (rotorMax - rotorIdle) * inputs.trigger : 0;
