@@ -220,7 +220,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   const keys = new Set();
   const keyCodes = new Set(['Space', 'ShiftLeft', 'ShiftRight', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
     'KeyQ', 'KeyE', 'Enter', 'Escape', 'KeyR', 'KeyV', 'KeyS', 'KeyC']);
-  const gamepadButtons = [0, 1, 4, 5, 3, 8];
+  const gamepadButtons = [0, 1, 3, 8];
   let buttons = new Set();
   let activePad;
   let armed = false;
@@ -230,7 +230,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   let view = views.indexOf('FPV');
   const angularRates = vec();
   let snapCamera = true;
-  let displayMode = 'Rate';
   let previousTime;
   let accumulator = 0;
   let lastHud = -Infinity;
@@ -240,6 +239,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   function disarm(message = '') {
     armed = false;
     command = 0;
+    updateThrottle(0);
     if (!crashed) notice.textContent = message;
   }
   function arm() {
@@ -249,7 +249,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       return;
     }
     armed = true;
-    notice.textContent = 'Ease into the right trigger. Level hover takes about 47% trigger.';
+    notice.textContent = 'Ease into the right trigger. Level hover is about 39% on the throttle gauge.';
   }
   function reset() {
     crashed = false;
@@ -299,8 +299,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     inputs.roll = stick(stickOrKey(axis('ArrowRight', 'ArrowLeft') * 0.72, pad?.axes[0]), 0.05);
     inputs.yaw = stick(stickOrKey(axis('KeyE', 'KeyQ') * 0.72, pad?.axes[2]), 0.10);
     const edge = i => nextButtons.has(i) && !buttons.has(i);
-    if (edge(4)) displayMode = 'Rate';
-    if (edge(5)) displayMode = 'Angle';
     if (edge(3)) changeView();
     if (edge(8)) reset();
     else if (edge(1)) disarm(grounded ? 'Disarmed.' : 'Disarmed. Motors off.');
@@ -432,6 +430,34 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   const priorVelocity = vec();
   const rotorIdle = 24, rotorMax = 99;
   let loadFactor = 1;
+  let nextNoise = 0;
+  let offsets = [0, 0, 0, 0];
+
+  function updateThrottle(time) {
+    // HUD only: preserve the simulator's calibrated thrust curve.
+    const throttle = armed ? Math.round(20 + 40 * inputs.trigger) : 0;
+    setText('trigger', `${throttle}%`);
+    $('trigger-meter').value = throttle;
+    if (!armed) nextNoise = 0;
+    if (armed && time >= nextNoise) {
+      // Paired offsets keep the four readings centered exactly on throttle.
+      const a = 1 + Math.floor(Math.random() * 2);
+      const b = 3 + Math.floor(Math.random() * 2);
+      offsets = [a, -a, b, -b];
+      for (let i = offsets.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [offsets[i], offsets[j]] = [offsets[j], offsets[i]];
+      }
+      nextNoise = time + 250;
+    }
+    for (let i = 0; i < gauges.children.length; i++) {
+      const gauge = gauges.children[i];
+      const value = armed ? throttle + offsets[i] : 0;
+      if (gauge.textContent === String(value)) continue;
+      gauge.textContent = String(value);
+      gauge.style.setProperty('--sweep', `${value * 2.7}deg`);
+    }
+  }
 
   function frame(time) {
     if (stopped) return;
@@ -469,10 +495,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       lastHud = time;
       setText('arm-state', crashed ? 'CRASHED' : armed ? 'ARMED' : 'DISARMED');
       $('arm-state').dataset.armed = String(armed);
-      setText('mode', displayMode);
-      setText('altitude', `${altitude.toFixed(1)} m`);
-      setText('speed', `${Math.hypot(velocity.x, velocity.z).toFixed(1)} m/s`);
-      setText('heading', `${String(euclideanModulo(Math.round(-radToDeg(craft.rotation.y)), 360)).padStart(3, '0')}°`);
+      updateThrottle(time);
       setText('pitch-rate', String(Math.round(angularRates.x)));
       setText('roll-rate', String(Math.round(angularRates.z)));
       setText('yaw-rate', String(Math.round(angularRates.y)));
@@ -481,20 +504,10 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       if (views[view] === 'FPV') {
         setText('g-force', grounded || crashed ? '1.0' : loadFactor.toFixed(1));
         setText('frame-ms', frameMs ? String(Math.round(frameMs)) : '—');
-        const speed = Math.round(100 * rotorSpeed / rotorMax);
-        if (gauges.dataset.speed !== String(speed)) {
-          gauges.dataset.speed = String(speed);
-          gauges.style.setProperty('--sweep', `${speed * 2.7}deg`);
-          for (const gauge of gauges.children) gauge.textContent = String(speed);
-        }
       }
       setText('pitch-input', `${Math.round(inputs.pitch * 100)}%`);
       setText('roll-input', `${Math.round(inputs.roll * 100)}%`);
       setText('yaw-input', `${Math.round(inputs.yaw * 100)}%`);
-      const trigger = Math.round(inputs.trigger * 100);
-      setText('trigger', `${trigger}%`);
-      $('trigger-meter').value = trigger;
-      setText('throttle', `${(command * 100).toFixed(1)}%`);
       $('disarm').disabled = !armed;
       $('assist').disabled = armed;
     }

@@ -47,28 +47,19 @@
         <div><dt>Pitch Angle (°):</dt><dd id="pitch-angle">—</dd></div>
         <div><dt>Roll Angle (°):</dt><dd id="roll-angle">—</dd></div>
       </dl>
-      <dl class="readings navigation">
-        <div><dt>Heading</dt><dd id="heading">—</dd></div>
-        <div><dt>Height above surface</dt><dd id="altitude">—</dd></div>
-        <div><dt>Ground speed</dt><dd id="speed">—</dd></div>
-      </dl>
     </section>
     <section class="commands" aria-label="Control inputs">
       <h2>Control inputs</h2>
       <dl class="inputs">
         <div class="trigger">
-          <dt><span class="fpv-only">Throttle</span><span class="other-view">Trigger travel</span></dt><dd id="trigger">—</dd>
-          <progress id="trigger-meter" max="100" value="0" aria-label="Right trigger travel"></progress>
+          <dt>Throttle</dt><dd id="trigger">0%</dd>
+          <progress id="trigger-meter" max="100" value="0" aria-label="Throttle"></progress>
         </div>
         <div><dt>Pitch input</dt><dd id="pitch-input">—</dd></div>
         <div><dt>Roll input</dt><dd id="roll-input">—</dd></div>
         <div><dt>Yaw input</dt><dd id="yaw-input">—</dd></div>
       </dl>
-      <dl class="readings">
-        <div><dt>Throttle command</dt><dd id="throttle">—</dd></div>
-        <div><dt>Mode display</dt><dd id="mode">Rate</dd></div>
-      </dl>
-      <div class="fpv-only rotors" role="img" aria-label="Shared rotor animation speed, percent of maximum" title="Rotor animation speed (% of maximum). All four rotors share one speed.">
+      <div class="fpv-only rotors" role="img" aria-label="Simulated motor percentages" title="Simulated motor percentages with random variation around throttle">
         <span></span><span></span><span></span><span></span>
       </div>
     </section>
@@ -91,7 +82,7 @@
         </div>
         <details id="controls">
           <summary>Controls and settings</summary>
-          <p><strong>Xbox:</strong> A arms, B disarms. RT controls throttle; left stick controls pitch and roll; right stick X controls yaw. LB/RB change the Rate/Angle display only. Y switches camera; View resets.</p>
+          <p><strong>Xbox:</strong> A arms, B disarms. RT controls throttle; left stick controls pitch and roll; right stick X controls yaw. Y switches camera; View resets.</p>
           <p><strong>Keyboard:</strong> Enter arms, Esc disarms. Hold Space for throttle (Shift + Space for full throttle). Arrow keys control pitch and roll; Q/E yaw. V switches camera; R resets.</p>
           <p>While disarmed: S opens these settings, C checks the browser controller connection. This simulator never connects to the aircraft.</p>
           <p><label><input type="checkbox" id="assist" disabled> Self-level assist (simulator only)</label></p>
