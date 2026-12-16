@@ -75,6 +75,12 @@ details p { margin-top: 6px; }
   content: ''; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(ellipse, transparent 48%, rgba(12, 10, 23, .24) 100%);
 }
+.fpv .battery {
+  display: grid; justify-items: end; align-content: center;
+  height: calc(10 * var(--u, 7px)); font-size: calc(2.2 * var(--u, 7px)); line-height: 1;
+}
+.fpv .battery dd { grid-row: 1; font-size: 2em; font-weight: 700; }
+.fpv .battery dt { padding-right: .4em; }
 .fpv .rotors {
   display: grid; grid-template-columns: repeat(2, 2.45em); justify-content: end;
   font: 400 min(7vw, 6.5dvh)/1 Arial, sans-serif; text-align: center;
