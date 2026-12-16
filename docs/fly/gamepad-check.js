@@ -42,7 +42,7 @@
     const percent = value => `${Math.round(value * 100)}%`.padStart(5);
     if (!mapped) {
       const axes = pad.axes.slice(0, 4).map(percent).join(' ');
-      show(true, 'Gamepad connected', `Unsupported flight mapping\n${axes}\n${buttons}`);
+      show(false, 'Unsupported gamepad', `Standard mapping required\n${axes}\n${buttons}`);
       return;
     }
     const stick = i => `X ${percent(pad.axes[i])}  Y ${percent(pad.axes[i + 1])}`;

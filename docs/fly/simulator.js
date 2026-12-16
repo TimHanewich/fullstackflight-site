@@ -3,7 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshBVH, acceleratedRaycast } from 'three-mesh-bvh';
 
 const $ = id => document.getElementById(id);
-const { clamp, damp, radToDeg, euclideanModulo } = THREE.MathUtils;
+const { clamp, radToDeg, euclideanModulo } = THREE.MathUtils;
 const vec = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const UP = vec(0, 1, 0);
 const DOWN = vec(0, -1, 0);
@@ -33,14 +33,14 @@ function stick(value, deadZone) {
 }
 
 function getController() {
-  if (!navigator.getGamepads) return { message: 'Gamepad API unavailable. Keyboard controls are ready.' };
+  if (!navigator.getGamepads) return { message: 'Gamepad API unavailable.' };
   try {
     const connected = Array.from(navigator.getGamepads()).filter(pad => pad?.connected);
     const standard = connected.filter(pad => pad.mapping === 'standard' && pad.axes.length >= 4 && pad.buttons.length >= 8);
     const pad = standard.find(pad => /xbox|xinput/i.test(pad.id)) ?? standard[0];
     if (pad) return { pad, message: `Controller: ${pad.id || 'Standard gamepad'}` };
-    if (connected.length) return { message: 'Nonstandard controller mapping. Keyboard controls are ready.' };
-    return { message: 'Click the page and press A on your Xbox controller, or use the keyboard.' };
+    if (connected.length) return { message: 'Nonstandard controller mapping.' };
+    return { message: 'Connect a gamepad and press a button.' };
   } catch {
     return { message: 'Gamepad access blocked. Try Chrome or Edge on localhost or HTTPS.' };
   }
@@ -221,9 +221,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   const desiredTarget = vec();
   const views = ['Chase', 'FPV', 'Pilot'];
   const inputs = { trigger: 0, pitch: 0, roll: 0, yaw: 0 };
-  const keys = new Set();
-  const keyCodes = new Set(['Space', 'ShiftLeft', 'ShiftRight', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    'KeyQ', 'KeyE', 'Enter', 'Escape', 'KeyR', 'KeyV', 'KeyS', 'KeyC']);
   const gamepadButtons = [0, 1, 3, 8];
   let buttons = new Set();
   let activePad;
@@ -277,7 +274,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     applyView();
   }
   function interrupt(message) {
-    keys.clear();
     disarm(message);
     previousTime = undefined;
     accumulator = 0;
@@ -295,13 +291,10 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       activePad = padId;
       buttons = freshConnection ? new Set() : nextButtons;
     }
-    const axis = (positive, negative) => Number(keys.has(positive)) - Number(keys.has(negative));
-    const stickOrKey = (keyboard, gamepad) => keyboard || gamepad || 0;
-    inputs.trigger = Math.max(pad?.buttons[7]?.value ?? 0, keys.has('Space')
-      ? (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 1 : 0.65) : 0);
-    inputs.pitch = stick(stickOrKey(axis('ArrowDown', 'ArrowUp') * 0.72, pad?.axes[1]), 0.05);
-    inputs.roll = stick(stickOrKey(axis('ArrowRight', 'ArrowLeft') * 0.72, pad?.axes[0]), 0.05);
-    inputs.yaw = stick(stickOrKey(axis('KeyE', 'KeyQ') * 0.72, pad?.axes[2]), 0.10);
+    inputs.trigger = pad?.buttons[7]?.value ?? 0;
+    inputs.pitch = stick(pad?.axes[1] ?? 0, 0.05);
+    inputs.roll = stick(pad?.axes[0] ?? 0, 0.05);
+    inputs.yaw = stick(pad?.axes[2] ?? 0, 0.10);
     const edge = i => nextButtons.has(i) && !buttons.has(i);
     if (edge(3)) changeView();
     if (edge(8)) reset();
@@ -314,7 +307,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     crashed = true;
     disarm();
     velocity.set(0, 0, 0);
-    notice.textContent = `${reason} Press View on Xbox or R to reset.`;
+    notice.textContent = `${reason} Press View to reset.`;
   }
   function simulate(dt) {
     angularRates.set(0, 0, 0);
@@ -324,15 +317,10 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     const { x: pitchBefore, y: yawBefore, z: rollBefore } = rotation;
     if (armed) {
       rotation.y = euclideanModulo(rotation.y - inputs.yaw * 2.9 * dt + Math.PI, 2 * Math.PI) - Math.PI;
-      if ($('assist').checked) {
-        rotation.x = damp(rotation.x, inputs.pitch * 0.65, 7, dt);
-        rotation.z = damp(rotation.z, -inputs.roll * 0.65, 7, dt);
-      } else {
-        // Rate mode holds tilt when centered. The sim limits banking to 70 degrees.
-        const limit = 70 * Math.PI / 180;
-        rotation.x = clamp(rotation.x + inputs.pitch * 2.35 * dt, -limit, limit);
-        rotation.z = clamp(rotation.z - inputs.roll * 2.35 * dt, -limit, limit);
-      }
+      // Rate mode holds tilt when centered. The sim limits banking to 70 degrees.
+      const limit = 70 * Math.PI / 180;
+      rotation.x = clamp(rotation.x + inputs.pitch * 2.35 * dt, -limit, limit);
+      rotation.z = clamp(rotation.z - inputs.roll * 2.35 * dt, -limit, limit);
     }
     const { gravity, idleCommand, hoverCommand, maxCommand, idleThrustRatio, maxThrustRatio, terminalFallSpeed } = SETTINGS;
     let thrustRatio = 0;
@@ -530,8 +518,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       setText('pitch-input', `${Math.round(inputs.pitch * 100)}%`);
       setText('roll-input', `${Math.round(inputs.roll * 100)}%`);
       setText('yaw-input', `${Math.round(inputs.yaw * 100)}%`);
-      $('disarm').disabled = !armed;
-      $('assist').disabled = armed;
     }
     renderer.render(scene, camera);
   }
@@ -543,31 +529,6 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
   }
-  $('camera').addEventListener('click', changeView);
-  $('reset').addEventListener('click', reset);
-  $('disarm').addEventListener('click', () => disarm('Disarmed. Motors off.'));
-  $('camera').disabled = $('reset').disabled = $('assist').disabled = false;
-  window.addEventListener('keydown', event => {
-    const { code } = event;
-    if (!keyCodes.has(code) || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (code !== 'Escape' && event.target instanceof Element && event.target.closest('a, button, input, summary')) return;
-    event.preventDefault();
-    keys.add(code);
-    if (event.repeat) return;
-    if (code === 'Enter') {
-      if (keys.has('Space')) notice.textContent = 'Release Space, then arm again.';
-      else arm();
-    }
-    if (code === 'Escape') disarm('Disarmed. Motors off.');
-    if (code === 'KeyR') reset();
-    if (code === 'KeyV') changeView();
-    if (!armed && code === 'KeyS') $('controls').open = !$('controls').open;
-    if (!armed && code === 'KeyC' && !crashed) {
-      const { pad, message } = getController();
-      notice.textContent = pad ? 'Standard controller input is available. No aircraft connection is used.' : message;
-    }
-  });
-  window.addEventListener('keyup', event => keys.delete(event.code));
   window.addEventListener('blur', () => interrupt('Focus lost. The simulator disarmed.'));
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) interrupt('Tab hidden. The simulator disarmed.');
