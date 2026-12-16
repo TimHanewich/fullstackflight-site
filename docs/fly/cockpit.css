@@ -1,0 +1,71 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #111;
+  color: #f4f4f4;
+  font: 15px/1.4 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+p, h1, h2, dl, dd { margin: 0; }
+.cockpit {
+  --screen-width: min(60vw, 102dvh);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--screen-width) minmax(0, 1fr);
+  grid-template-areas: 'telemetry masthead commands' 'telemetry viewport commands' 'console console console';
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(12px, 1.4vw, 28px);
+  row-gap: 10px;
+  min-height: 100dvh;
+  padding: 10px clamp(12px, 1.2vw, 24px) 12px;
+}
+.masthead { grid-area: masthead; text-align: center; align-self: end; }
+h1 {
+  font: 900 clamp(28px, min(4.7vw, 7.2dvh), 90px)/1 system-ui, sans-serif;
+  letter-spacing: .12em;
+  padding-inline-start: .12em;
+  text-transform: uppercase;
+}
+.masthead p, h2 { color: #bcbcbc; letter-spacing: .1em; text-transform: uppercase; font-size: .72rem; }
+.masthead p { margin-top: 4px; }
+.viewport { grid-area: viewport; position: relative; width: 100%; aspect-ratio: 4 / 3; background: #19252c; }
+#scene { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.telemetry { grid-area: telemetry; }
+.commands { grid-area: commands; align-self: center; text-align: right; }
+h2 { margin-bottom: 10px; }
+.readings { display: grid; gap: 6px; }
+.readings + .readings { margin-top: 14px; }
+.readings > div { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; font-size: clamp(.78rem, 1.38vw, 1.65rem); }
+.readings dd { text-align: right; white-space: nowrap; font-weight: 750; }
+.inputs { display: grid; gap: clamp(6px, 1.5dvh, 18px); margin-bottom: 18px; }
+.inputs > div { display: grid; }
+.inputs dt { grid-row: 2; font-size: clamp(.78rem, 1.25vw, 1.45rem); }
+.inputs dd { grid-row: 1; font: 350 clamp(26px, min(4vw, 6.5dvh), 72px)/1 system-ui, sans-serif; }
+.inputs .trigger { grid-template-columns: 1fr clamp(8px, 1.25vw, 24px); column-gap: 10px; }
+#trigger-meter { grid-row: 1 / 3; grid-column: 2; writing-mode: vertical-lr; direction: rtl; width: 100%; height: 100%; min-height: 36px; accent-color: #10e548; background: #272727; border: 0; }
+#trigger-meter::-webkit-progress-bar { background: #272727; }
+#trigger-meter::-webkit-progress-value { background: #10e548; }
+#trigger-meter::-moz-progress-bar { background: #10e548; }
+.console { grid-area: console; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px 18px; align-items: start; font-size: .83rem; }
+.brand { font-weight: 750; font-size: 1rem; }
+.connection a, #controller { color: #bcbcbc; }
+#controller { margin-top: 3px; overflow-wrap: anywhere; }
+.flight-status { text-align: center; }
+.badge { color: #ffd89f; font-weight: 750; letter-spacing: .08em; }
+.badge[data-armed="true"] { color: #10e548; }
+#notice { color: #ddd; margin-top: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+button { background: #222; border: 1px solid #555; border-radius: 4px; color: inherit; padding: 4px 8px; font: inherit; cursor: pointer; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid #10e548; outline-offset: 3px; }
+details { margin-top: 5px; }
+summary { cursor: pointer; color: #ddd; }
+details p { margin-top: 6px; }
+@media (max-width: 850px) and (orientation: portrait), (max-width: 650px) {
+  .cockpit { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'masthead masthead' 'viewport viewport' 'console console' 'telemetry commands'; grid-template-rows: auto; align-content: start; }
+  .viewport { width: min(100%, 70dvh); justify-self: center; }
+  .commands { align-self: start; }
+  .console { grid-template-columns: 1fr; }
+  .flight-status { grid-row: 1; text-align: left; }
+  .connection { grid-row: 3; }
+  h2 { margin-top: 8px; }
+}
