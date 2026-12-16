@@ -250,7 +250,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
       return;
     }
     armed = true;
-    notice.textContent = 'Ease into the right trigger. Level hover is about 58% on the throttle gauge.';
+    notice.textContent = '';
   }
   function reset() {
     crashed = false;

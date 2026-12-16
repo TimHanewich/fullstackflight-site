@@ -49,11 +49,10 @@ h2 { margin-bottom: 10px; }
 .brand { font-weight: 750; font-size: 1rem; }
 .connection a, #controller { color: #bcbcbc; }
 #controller { margin-top: 3px; overflow-wrap: anywhere; }
-.flight-status { text-align: center; }
+.flight-status { text-align: center; align-self: end; }
 .cockpit { position: relative; }
-.cockpit .console { padding-bottom: 1.8em; }
 .badge {
-  position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%);
+  display: block; padding-left: .08em;
   color: #ffd89f; font-weight: 750; letter-spacing: .08em;
 }
 .badge[data-armed="true"] { color: #10e548; }
@@ -141,8 +140,10 @@ details p { margin-top: 6px; }
   .fpv .rotors { font-size: calc(7 * var(--u)); padding-bottom: calc(.2 * var(--u)); margin-right: calc(-2.5 * var(--u)); }
   .fpv .commands { overflow: hidden; }
   .fpv .console {
-    align-self: end; align-items: center; padding: 0 0 var(--u) calc(1.4 * var(--u));
-    grid-template-columns: 35% 1fr auto; gap: var(--u); font-size: clamp(11px, calc(1.45 * var(--u)), 18px);
+    grid-column: 1 / -1; align-self: end; align-items: center;
+    padding: 0 calc(1.4 * var(--u)) 5px;
+    grid-template-columns: minmax(0, 1fr) 40% minmax(0, 1fr);
+    gap: var(--u); font-size: clamp(11px, calc(1.45 * var(--u)), 18px);
   }
   .fpv .brand { font: 700 calc(4 * var(--u))/1.1 Arial, sans-serif; }
   .fpv .connection a { font-size: calc(2.5 * var(--u)); line-height: 1.1; }
@@ -159,7 +160,8 @@ details p { margin-top: 6px; }
     grid-template-areas: 'masthead masthead' 'viewport viewport' 'console console' 'telemetry commands';
     grid-template-rows: auto; align-content: start;
   }
-  .cockpit.fpv { padding-bottom: 32px; }
+  .cockpit.fpv { padding-bottom: 5rem; }
+  .fpv .flight-status { position: absolute; inset: auto 12px 5px; }
   .fpv .viewport { width: min(100%, 70dvh); justify-self: center; }
   .fpv .commands { align-self: start; }
   .fpv .readings > div { flex-wrap: wrap; }
@@ -168,9 +170,8 @@ details p { margin-top: 6px; }
   .cockpit { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: 'masthead masthead' 'viewport viewport' 'console console' 'telemetry commands'; grid-template-rows: auto; align-content: start; }
   .viewport { width: min(100%, 70dvh); justify-self: center; }
   .commands { align-self: start; }
-  .cockpit { padding-bottom: 32px; }
+  .cockpit { padding-bottom: 5rem; }
   .console { grid-template-columns: 1fr; }
-  .flight-status { grid-row: 1; text-align: left; }
-  .connection { grid-row: 3; }
+  .flight-status { position: absolute; inset: auto 12px 5px; }
   h2 { margin-top: 8px; }
 }
