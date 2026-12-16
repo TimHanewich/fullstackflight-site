@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fly Centauri | Full Stack Flight</title>
+  <title>Centauri Flight Simulator | Full Stack Flight</title>
+  <link rel="stylesheet" href="./briefing.css">
   <link rel="stylesheet" href="./cockpit.css">
   <script type="importmap">
     {
@@ -17,14 +18,61 @@
   </script>
 </head>
 <body>
-  <main class="cockpit fpv" aria-label="Centauri flight simulator">
+  <main id="briefing">
+    <header class="partners">
+      <a href="../"><img src="../full-stack-flight.svg" alt="Full Stack Flight"></a>
+      <svg viewBox="0 0 520 60" role="img" aria-label="Centauri" fill="currentColor" fill-rule="evenodd"><use href="#centauri-mark"/></svg>
+    </header>
+    <h1>Flight Simulator</h1>
+    <p class="intro">Fly a virtual Centauri quadcopter around Nokomis Community Park. Practice hovering, bank through turns, and watch the live telemetry change with every stick movement.</p>
+    <button type="button" id="launch">Start simulator <span aria-hidden="true">→</span></button>
+    <section class="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Xbox controller</h2>
+      <div class="map">
+        <div class="pad">
+          <img src="./controller.svg" alt="Xbox controller, front view">
+          <svg viewBox="0 0 500 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M300 10L343 59 M0 50H179L218 89 M0 154H95L136 113 M0 264H194L287 171 M500 50H423L401 28H347 M500 154H436L390 108 M500 264H401L358 136"/>
+            <circle cx="353" cy="70" r="15"/>
+            <circle cx="225" cy="96" r="10"/>
+            <circle cx="153" cy="96" r="24"/>
+            <circle cx="304" cy="154" r="24"/>
+            <circle cx="343" cy="28" r="4"/>
+            <circle cx="379" cy="97" r="15"/>
+            <circle cx="353" cy="122" r="15"/>
+          </svg>
+          <small class="camera-key">Y · Camera</small>
+          <span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span>
+          <span aria-hidden="true">4</span><span aria-hidden="true">5</span><span aria-hidden="true">6</span>
+        </div>
+        <ol>
+          <li><b>View · Reset</b>Return to the launch point.</li>
+          <li><b>Left stick · Pitch &amp; roll</b>Push forward or back to pitch. Move left or right to bank.</li>
+          <li><b>Right stick · Yaw</b>Move left or right to turn the nose.</li>
+        </ol>
+        <ol start="4">
+          <li><b>RT · Throttle</b>Squeeze the right trigger to climb. Ease off to descend.</li>
+          <li><b>B · Disarm</b>Stop the motors. In the air, the quad will fall.</li>
+          <li><b>A · Arm</b>Release RT, then press A to start the motors.</li>
+        </ol>
+      </div>
+      <p class="tip"><strong>First flight:</strong> Press A, then slowly squeeze RT past 58% on the gauge to lift off. Ease back to 58% to hover when level. Press <strong>Y</strong> to cycle through FPV, Chase, and Pilot views.</p>
+      <details>
+        <summary>Flying with a keyboard?</summary>
+        <p>Enter arms, Esc disarms. Hold Space for throttle or Shift + Space for full power. Use the arrows for pitch and roll, Q/E for yaw, V to switch cameras, and R to reset.</p>
+      </details>
+    </section>
+  </main>
+  <main class="cockpit fpv" aria-label="Centauri flight simulator" hidden tabindex="-1">
     <header class="masthead">
       <h1><span>Centauri</span>
         <svg class="fpv-only wordmark" viewBox="0 0 520 60" role="img" aria-label="Centauri" fill="currentColor" fill-rule="evenodd">
+          <g id="centauri-mark">
           <path d="M62 20H48V15Q48 12 45 12H18Q14 12 14 16V44Q14 48 18 48H45Q48 48 48 45V40H62V46Q62 60 48 60H14Q0 60 0 46V14Q0 0 14 0H48Q62 0 62 14Z"/>
           <path d="M76 0H130V12H90V24H126V35H90V48H130V60H76Z M145 60V0H161L198 41V0H212V60H196L159 19V60Z M219 0H281V12H257V60H243V12H219Z"/>
           <path d="M273 60L304 0H321L346 60H330L325 49H295L289 60Z M301 37H321L312 15Z M354 0H368V43Q368 48 373 48H395Q400 48 400 43V0H414V46Q414 60 400 60H368Q354 60 354 46Z"/>
           <path d="M430 60V0H474Q489 0 489 14V25Q489 37 476 39L491 60H474L460 40H444V60Z M444 12V28H470Q475 28 475 24V16Q475 12 470 12Z M505 0H519V60H505Z"/>
+          </g>
         </svg>
       </h1>
       <p>Nokomis Community Park <span>·</span> Flight simulator</p>
@@ -92,12 +140,22 @@
   </main>
   <script type="module">
     const notice = document.querySelector('#notice');
-    import('./simulator.js').then(({ start }) => start()).catch(error => {
-      console.error(error);
-      notice.textContent = location.protocol === 'file:'
-        ? 'Serve this folder over HTTP (for example, python -m http.server 8000), then open http://localhost:8000/.'
-        : `Could not start the simulator. ${error.message}`;
-    });
+    document.querySelector('#launch').addEventListener('click', async () => {
+      const cockpit = document.querySelector('.cockpit');
+      document.querySelector('#briefing').hidden = true;
+      cockpit.hidden = false;
+      cockpit.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+      try {
+        const { start } = await import('./simulator.js');
+        await start();
+      } catch (error) {
+        console.error(error);
+        notice.textContent = location.protocol === 'file:'
+          ? 'Serve this folder over HTTP (for example, python -m http.server 8000), then open http://localhost:8000/.'
+          : `Could not start the simulator. ${error.message}`;
+      }
+    }, { once: true });
   </script>
 </body>
 </html>
