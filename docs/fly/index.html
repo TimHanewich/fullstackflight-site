@@ -19,16 +19,12 @@
 </head>
 <body>
   <main id="briefing">
-    <header class="partners">
-      <a href="../"><img src="../full-stack-flight.svg" alt="Full Stack Flight"></a>
+    <a class="home" href="../"><img src="../full-stack-flight.svg" alt="Full Stack Flight"></a>
+    <header>
       <svg viewBox="0 0 520 60" role="img" aria-label="Centauri" fill="currentColor" fill-rule="evenodd"><use href="#centauri-mark"/></svg>
+      <h1>Flight Simulator</h1>
     </header>
-    <h1>Flight Simulator</h1>
-    <p class="intro">Fly a virtual Centauri quadcopter around Nokomis Community Park. Practice hovering, bank through turns, and watch the live telemetry change with every stick movement.</p>
-    <button type="button" id="launch">Start simulator <span aria-hidden="true">→</span></button>
-    <section class="guide" aria-labelledby="guide-title">
-      <h2 id="guide-title">Xbox controller</h2>
-      <div class="map">
+    <section class="map" aria-label="Xbox controller guide">
         <div class="pad">
           <img src="./controller.svg" alt="Xbox controller, front view">
           <svg viewBox="0 0 500 320" preserveAspectRatio="none" aria-hidden="true">
@@ -55,13 +51,8 @@
           <li><b>B · Disarm</b>Stop the motors. In the air, the quad will fall.</li>
           <li><b>A · Arm</b>Release RT, then press A to start the motors.</li>
         </ol>
-      </div>
-      <p class="tip"><strong>First flight:</strong> Press A, then slowly squeeze RT past 58% on the gauge to lift off. Ease back to 58% to hover when level. Press <strong>Y</strong> to cycle through FPV, Chase, and Pilot views.</p>
-      <details>
-        <summary>Flying with a keyboard?</summary>
-        <p>Enter arms, Esc disarms. Hold Space for throttle or Shift + Space for full power. Use the arrows for pitch and roll, Q/E for yaw, V to switch cameras, and R to reset.</p>
-      </details>
     </section>
+    <button type="button" id="launch">Start simulator</button>
   </main>
   <main class="cockpit fpv" aria-label="Centauri flight simulator" hidden tabindex="-1">
     <header class="masthead">
