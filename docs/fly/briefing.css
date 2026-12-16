@@ -14,7 +14,18 @@ main[hidden] { display: none !important; }
   text-align: center;
 }
 #briefing .home { position: absolute; top: 24px; left: 3vw; }
-.home img { display: block; height: clamp(44px, 5vw, 70px); width: auto; filter: brightness(0) invert(1); }
+.home img { display: block; height: clamp(34px, 4vw, 54px); width: auto; filter: brightness(0) invert(1); }
+#pad-check { position: absolute; top: 24px; right: 3vw; width: min(220px, 68vw); text-align: right; font-size: .88rem; }
+#pad-check strong { color: #ff7373; }
+#pad-check strong::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: currentColor; margin-right: 7px; }
+#pad-check.connected strong { color: var(--accent); }
+.pad-readout { margin-top: 4px; color: #ccc; white-space: pre-line; overflow-wrap: anywhere; font-size: .8rem; }
+.connected .pad-readout { font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; }
+@media (max-width: 1100px), (max-height: 560px) {
+  #briefing .home { top: 18px; }
+  #pad-check { top: 18px; right: 5vw; }
+  body #briefing { padding-top: 140px; }
+}
 #briefing header svg { display: block; width: min(56vw, 540px); margin: auto; }
 #briefing h1 { margin: 16px 0 0; padding: 0; font-size: clamp(1.15rem, 2.6vw, 2rem); font-weight: 500; letter-spacing: .08em; text-transform: none; }
 #launch { background: #fff; border: 1px solid #fff; color: #111; padding: 14px 36px; border-radius: 7px; font-size: 1.1rem; font-weight: 750; }

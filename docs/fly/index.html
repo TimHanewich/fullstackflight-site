@@ -20,6 +20,11 @@
 <body>
   <main id="briefing">
     <a class="home" href="../"><img src="../full-stack-flight.svg" alt="Full Stack Flight"></a>
+    <aside id="pad-check" aria-label="Gamepad test">
+      <strong role="status">Checking gamepad…</strong>
+      <div class="pad-readout"></div>
+    </aside>
+    <script defer src="./gamepad-check.js"></script>
     <header>
       <svg viewBox="0 0 520 60" role="img" aria-label="Centauri" fill="currentColor" fill-rule="evenodd"><use href="#centauri-mark"/></svg>
       <h1>Flight Simulator</h1>
@@ -52,7 +57,7 @@
           <li><b>A · Arm</b>Release RT, then press A to start the motors.</li>
         </ol>
     </section>
-    <button type="button" id="launch">Start simulator</button>
+    <button type="button" id="launch" disabled>Start Simulator</button>
   </main>
   <main class="cockpit fpv" aria-label="Centauri flight simulator" hidden tabindex="-1">
     <header class="masthead">
