@@ -3,118 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nokomis Community Park | Gamepad Test</title>
+  <title>Fly Centauri | Full Stack Flight</title>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: #101820; color: #e8f1f5; font: 16px/1.5 system-ui, sans-serif; }
-    #scene { position: fixed; inset: 0; }
-    canvas { display: block; }
-    main { position: relative; margin: 16px; padding: 16px 20px; width: min(420px, calc(100% - 32px)); background: #12212eee; border: 1px solid #39526a; border-radius: 10px; }
-    h1 { margin: 0; font-size: 1.25rem; }
-    p { margin: 8px 0; }
-    small { display: block; color: #bbcddd; }
-    pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    body { margin: 0; background: #192d3b; color: #f5f8f5; font: 15px/1.45 system-ui, sans-serif; }
+    #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+    .panel { background: #10232bea; border: 1px solid #65817b; border-radius: 12px; padding: 12px 16px; }
+    header { position: fixed; top: 12px; left: 12px; max-width: min(340px, calc(100vw - 24px)); }
+    h1, p { margin: 0; }
+    h1 { font-size: 1.3rem; }
+    .eyebrow { color: #aee3ae; text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
+    #controller { margin-top: 6px; color: #cbdcd8; overflow-wrap: anywhere; font-size: .8rem; }
+    #notice { margin-top: 5px; color: #ffd89f; }
+    #notice:empty { display: none; }
+    .hud { position: fixed; bottom: 12px; left: 12px; width: min(388px, calc(100vw - 24px)); }
+    .badge { color: #ffd89f; font-weight: 750; }
+    .badge[data-armed="true"] { color: #aee3ae; }
+    dl { margin: 8px 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; font-variant-numeric: tabular-nums; }
+    dt { color: #cbdcd8; font-size: .73rem; }
+    dd { margin: 0; font-weight: 650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    button { background: #25433e; border: 1px solid #65817b; border-radius: 6px; color: inherit; padding: 5px 9px; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .5; cursor: default; }
+    button:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid #aee3ae; outline-offset: 3px; }
+    details { margin-top: 7px; font-size: .81rem; }
+    summary { cursor: pointer; }
+    details p { margin-top: 5px; }
+    details[open] { max-height: 32dvh; overflow: auto; }
+    a { color: inherit; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.8.3/build/index.module.js"
+      }
+    }
+  </script>
 </head>
 <body>
-  <div id="scene" aria-hidden="true"></div>
-  <main>
-    <h1>Xbox controller test</h1>
-    <p id="status" role="status">Plug in your controller, click this page, and press A.</p>
-    <small>Left stick tilts the cube. A changes its color (standard Xbox mapping).</small>
-    <small id="scene-status">Loading Three.js…</small>
-    <pre id="inputs"></pre>
-  </main>
-  <script>
-    const status = document.querySelector('#status');
-    const inputs = document.querySelector('#inputs');
-    const sceneStatus = document.querySelector('#scene-status');
-    let drawScene = () => {};
-
-    const xboxLabels = ['A', 'B', 'X', 'Y', 'LB', 'RB', 'LT', 'RT', 'View', 'Menu', 'LS', 'RS', 'Up', 'Down', 'Left', 'Right', 'Xbox'];
-
-    function update() {
-      let pad = null;
-      let message = 'Plug in your controller, click this page, and press A.';
-      if (typeof navigator.getGamepads !== 'function') {
-        message = 'Gamepad API unavailable. Try Chrome or Edge on http://localhost.';
-      } else {
-        try {
-          const pads = Array.from(navigator.getGamepads()).filter(p => p && p.connected);
-          pad = pads.find(p => /xbox|xinput/i.test(p.id)) || pads[0] || null;
-          if (pad) message = `Connected: ${pad.id || 'Gamepad'} (slot ${pad.index})`;
-        } catch {
-          message = 'Browser blocked gamepad access. Try opening this page directly on http://localhost.';
-        }
-      }
-      if (status.textContent !== message) status.textContent = message;
-
-      let readout = '';
-      if (pad) {
-        const standard = pad.mapping === 'standard';
-        const axes = pad.axes.map((value, index) => {
-          const label = standard ? ['Left X', 'Left Y', 'Right X', 'Right Y'][index] : '';
-          return `${label || `Axis ${index}`}: ${value.toFixed(3)}`;
-        });
-        const active = pad.buttons.flatMap((button, index) => {
-          if (!button.pressed && button.value < 0.01) return [];
-          const label = (standard && xboxLabels[index]) || `Button ${index}`;
-          return [`${label}: ${button.value.toFixed(2)}`];
-        });
-        readout = [`Mapping: ${pad.mapping || 'raw'}`, ...axes, '', `Active buttons/triggers: ${active.join(', ') || 'none'}`].join('\n');
-      }
-      if (inputs.textContent !== readout) inputs.textContent = readout;
-      drawScene(pad);
-      requestAnimationFrame(update);
-    }
-    requestAnimationFrame(update);
-
-    async function setupScene() {
-      try {
-        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-        const container = document.querySelector('#scene');
-        const scene = new THREE.Scene();
-        scene.background = new THREE.Color(0x101820);
-        const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 100);
-        camera.position.set(3, 2.4, 4.5);
-        camera.lookAt(0, 0, 0);
-
-        const renderer = new THREE.WebGLRenderer({ antialias: true });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        container.append(renderer.domElement);
-        function resize() {
-          const { clientWidth: width, clientHeight: height } = container;
-          camera.aspect = width / Math.max(height, 1);
-          camera.updateProjectionMatrix();
-          renderer.setSize(width, height);
-        }
-        window.addEventListener('resize', resize);
-        resize();
-
-        const material = new THREE.MeshStandardMaterial({ color: 0x57b8ff });
-        const cube = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), material);
-        scene.add(cube, new THREE.HemisphereLight(0xffffff, 0x25354a, 2));
-        const light = new THREE.DirectionalLight(0xffffff, 2);
-        light.position.set(3, 5, 4);
-        scene.add(light);
-        const grid = new THREE.GridHelper(12, 24, 0x557088, 0x263b4d);
-        grid.position.y = -0.9;
-        scene.add(grid);
-
-        const deadZone = value => Math.abs(value) < 0.12 ? 0 : value;
-        drawScene = pad => {
-          cube.rotation.x = deadZone(pad?.axes[1] ?? 0) * 0.8;
-          cube.rotation.z = -deadZone(pad?.axes[0] ?? 0) * 0.8;
-          material.color.setHex(pad?.buttons[0]?.pressed ? 0x6ee28a : 0x57b8ff);
-          renderer.render(scene, camera);
-        };
-        sceneStatus.textContent = '';
-      } catch (error) {
-        sceneStatus.textContent = '3D preview unavailable. You can still test controller input below.';
-        console.warn('Three.js setup failed:', error);
-      }
-    }
-    setupScene();
+  <canvas id="scene" aria-label="Centauri flight simulator at Nokomis Community Park"></canvas>
+  <header class="panel">
+    <a class="eyebrow" href="../">Full Stack Flight</a>
+    <h1>Fly Centauri</h1>
+    <p>Nokomis Community Park</p>
+    <p id="controller" role="status"></p>
+    <p id="notice" role="status">Loading the simulator…</p>
+  </header>
+  <section class="hud panel" aria-label="Flight instruments">
+    <p><span id="arm-state" class="badge">DISARMED</span> · <span id="view">Chase</span></p>
+    <dl>
+      <div><dt>Height above surface</dt><dd id="altitude">—</dd></div>
+      <div><dt>Ground speed</dt><dd id="speed">—</dd></div>
+      <div><dt>Heading</dt><dd id="heading">—</dd></div>
+      <div><dt>Trigger travel</dt><dd id="trigger">—</dd></div>
+      <div><dt>Throttle cmd.</dt><dd id="throttle">—</dd></div>
+      <div><dt>Mode display</dt><dd id="mode">Rate</dd></div>
+    </dl>
+    <div class="actions">
+      <button id="camera" type="button" disabled>Change camera</button>
+      <button id="reset" type="button" disabled>Reset flight</button>
+      <button id="disarm" type="button" disabled>Disarm</button>
+    </div>
+    <details id="controls">
+      <summary>Controls and simulator settings</summary>
+      <p><strong>Xbox:</strong> A arms, B disarms. RT controls throttle; left stick controls pitch and roll; right stick X controls yaw. LB/RB change the Rate/Angle display only. Y switches camera; View resets.</p>
+      <p><strong>Keyboard fallback:</strong> Enter arms, Esc disarms. Hold Space for throttle (Shift + Space for full throttle). Arrow keys control pitch and roll; Q/E yaw. V switches camera; R resets.</p>
+      <p>While disarmed: S opens these settings, C checks the browser controller connection. This simulator never connects to the aircraft.</p>
+      <p><label><input type="checkbox" id="assist" disabled> Self-level assist (simulator only)</label></p>
+    </details>
+  </section>
+  <script type="module">
+    const notice = document.querySelector('#notice');
+    import('./simulator.js').then(({ start }) => start()).catch(error => {
+      console.error(error);
+      notice.textContent = location.protocol === 'file:'
+        ? 'Serve this folder over HTTP (for example, python -m http.server 8000), then open http://localhost:8000/.'
+        : `Could not start the simulator. ${error.message}`;
+    });
   </script>
 </body>
 </html>
