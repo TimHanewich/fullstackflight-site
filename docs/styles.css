@@ -264,7 +264,7 @@ img.step-card__icon { filter: invert(1); }
 .fsf-intro__bridge strong { color: var(--text); font-weight: 600; }
 .fsf-intro__cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; margin-top: 24px; padding: 9px 24px; border-radius: 999px; background: var(--button-bg); color: var(--white); font-size: 15px; font-weight: 500; text-decoration: none; }
 .fsf-intro__cta:hover { background: var(--button-hover); color: var(--white); }
-.discord-cta, .shop-product__purchase {
+.discord-cta, .shop-product__purchase, .maker-contact {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -279,7 +279,7 @@ img.step-card__icon { filter: invert(1); }
   font-weight: 500;
   text-decoration: none;
 }
-.discord-cta:hover, .shop-product__purchase:hover { background: var(--button-hover); border-color: var(--button-hover); color: var(--white); }
+.discord-cta:hover, .shop-product__purchase:hover, .maker-contact:hover { background: var(--button-hover); border-color: var(--button-hover); color: var(--white); }
 .discord-cta__icon { width: 21px; height: 21px; }
 .maker { border-top: 1px solid var(--border); }
 .maker-grid { display: grid; grid-template-columns: 1fr 1fr; }
@@ -287,6 +287,7 @@ img.step-card__icon { filter: invert(1); }
 .maker-body { background: var(--bg-soft); padding: clamp(32px, 5vw, 80px); font-size: 15px; color: var(--muted); }
 .maker-body p + p { margin-top: 18px; }
 .maker-hi { font-size: clamp(30px, 3vw, 42px); color: var(--text); font-weight: 500; letter-spacing: -1px; line-height: 1.2; margin-bottom: 28px; }
+.maker-contact { margin-top: 24px; }
 .maker-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; }
 .maker-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; text-decoration: none; }
 .maker-links a:hover { text-decoration: underline; }
