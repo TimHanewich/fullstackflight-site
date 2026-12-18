@@ -22,7 +22,7 @@ const SETTINGS = {
   idleThrustRatio: 0.10, // Fraction of level hover thrust at zero trigger.
   terminalFallSpeed: 25, // m/s, estimated for a motors-off descent.
   gravity: 9.81,
-  windStrength: 1.2, // 0 = calm, 1 = light park breeze, 2 = breezy
+  windStrength: 2.7, // 0 = calm, 1 = light park breeze, 2 = breezy
   step: 1 / 120
 };
 
@@ -322,7 +322,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     localGust.copy(gust).addScaledVector(eddy, 0.65).multiplyScalar(SETTINGS.windStrength)
       .applyQuaternion(inverseAttitude.copy(craft.quaternion).invert());
     const response = 1 - Math.exp(-dt / 0.17);
-    const limit = THREE.MathUtils.degToRad(1.8);
+    const limit = THREE.MathUtils.degToRad(4.05);
     // Apply just the change in tilt so a sustained gust doesn't keep rolling the quad.
     const pitchStep = (clamp(localGust.z * 0.03, -limit, limit) - gustPitch) * response;
     const rollStep = (clamp(localGust.x * 0.03, -limit, limit) - gustRoll) * response;
