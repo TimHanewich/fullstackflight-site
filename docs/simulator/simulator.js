@@ -25,6 +25,7 @@ const SETTINGS = {
   terminalFallSpeed: 25, // m/s, estimated for a motors-off descent.
   gravity: 9.81,
   windStrength: 2.7, // 0 = calm, 1 = light park breeze, 2 = breezy
+  inputHz: 20, // Match the PC transmitter's controller polling rate.
   step: 1 / 120
 };
 
@@ -343,6 +344,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   }
   const rotationStep = new THREE.Euler(0, 0, 0, 'YXZ');
   let snapCamera = true;
+  const inputIntervalMs = 1000 / SETTINGS.inputHz;
+  let nextInputTime = 0;
   let previousTime;
   let accumulator = 0;
   let lastHud = -Infinity;
@@ -594,8 +597,13 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     }
     const frameMs = previousTime === undefined ? 0 : time - previousTime;
     const dt = clamp(frameMs / 1000, 0, 0.06);
+    // Hold each sample between polls. Skip missed polls rather than replaying stale input.
+    if (previousTime === undefined) nextInputTime = time;
     previousTime = time;
-    capture();
+    if (time >= nextInputTime) {
+      capture();
+      nextInputTime += (1 + Math.floor((time - nextInputTime) / inputIntervalMs)) * inputIntervalMs;
+    }
     accumulator += dt;
     while (accumulator >= SETTINGS.step) {
       priorVelocity.copy(velocity);
