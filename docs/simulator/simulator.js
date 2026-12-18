@@ -9,8 +9,9 @@ const UP = vec(0, 1, 0);
 const DOWN = vec(0, -1, 0);
 const SETTINGS = {
   // The park export uses meters, Blender's Z-up maps to glTF's Y-up.
-  launchX: (620 - 580) * 0.32,
-  launchZ: 0,
+  // Grass just east of the main pavilion, opposite the northern picnic table.
+  launchX: (497 - 580) * 0.32,
+  launchZ: (299 - 320) * 0.32,
   launchYaw: -Math.PI / 2,
   aircraftWidth: 0.38,
   // The GLB nose points +Z; rotate the model to match the simulator's -Z forward axis.
