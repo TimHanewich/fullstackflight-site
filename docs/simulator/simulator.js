@@ -22,6 +22,7 @@ const SETTINGS = {
   idleThrustRatio: 0.10, // Fraction of level hover thrust at zero trigger.
   terminalFallSpeed: 25, // m/s, estimated for a motors-off descent.
   gravity: 9.81,
+  windStrength: 1.2, // 0 = calm, 1 = light park breeze, 2 = breezy
   step: 1 / 120
 };
 
@@ -266,6 +267,33 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   marker.rotation.x = -Math.PI / 2;
   scene.add(marker);
 
+  // Air speeds in m/s. Slow shifts set the breeze; shorter eddies disturb a hover.
+  const breeze = vec(0.32, 0, -0.18);
+  const gust = vec();
+  const gustTarget = vec();
+  const eddy = vec();
+  const eddyTarget = vec();
+  const wind = vec();
+  let gustTime = 0;
+  let eddyTime = 0;
+  function updateWind(dt) {
+    gustTime -= dt;
+    eddyTime -= dt;
+    if (gustTime <= 0) {
+      gustTime = 1.5 + Math.random() * 2.5;
+      gustTarget.randomDirection().multiplyScalar(0.35 + Math.random() * 0.65);
+      gustTarget.y *= 0.12;
+    }
+    if (eddyTime <= 0) {
+      eddyTime = 0.18 + Math.random() * 0.32;
+      eddyTarget.randomDirection().multiplyScalar(0.32);
+      eddyTarget.y *= 0.35;
+    }
+    gust.lerp(gustTarget, 1 - Math.exp(-dt / 0.85));
+    eddy.lerp(eddyTarget, 1 - Math.exp(-dt / 0.13));
+    wind.copy(breeze).add(gust).add(eddy).multiplyScalar(SETTINGS.windStrength);
+  }
+
   const velocity = vec();
   const lift = vec();
   const next = vec();
@@ -285,6 +313,24 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   let view = views.indexOf('FPV');
   const angularRates = vec();
   const bodyStep = new THREE.Quaternion();
+  const localGust = vec();
+  const inverseAttitude = new THREE.Quaternion();
+  let gustPitch = 0;
+  let gustRoll = 0;
+  function applyBuffet(dt) {
+    // Only changing air tilts the quad. Resolve the gust in the quad's own axes.
+    localGust.copy(gust).addScaledVector(eddy, 0.65).multiplyScalar(SETTINGS.windStrength)
+      .applyQuaternion(inverseAttitude.copy(craft.quaternion).invert());
+    const response = 1 - Math.exp(-dt / 0.17);
+    const limit = THREE.MathUtils.degToRad(1.8);
+    // Apply just the change in tilt so a sustained gust doesn't keep rolling the quad.
+    const pitchStep = (clamp(localGust.z * 0.03, -limit, limit) - gustPitch) * response;
+    const rollStep = (clamp(localGust.x * 0.03, -limit, limit) - gustRoll) * response;
+    gustPitch += pitchStep;
+    gustRoll += rollStep;
+    angularRates.x += pitchStep / dt;
+    angularRates.z += rollStep / dt;
+  }
   const rotationStep = new THREE.Euler(0, 0, 0, 'YXZ');
   let snapCamera = true;
   let previousTime;
@@ -311,6 +357,9 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   function reset() {
     crashed = false;
     disarm('Press A to arm, then gently squeeze the right trigger to take off.');
+    gust.set(0, 0, 0);
+    eddy.set(0, 0, 0);
+    gustTime = eddyTime = 0;
     craft.position.copy(launch);
     craft.rotation.set(0, SETTINGS.launchYaw, 0, 'YXZ');
     velocity.set(0, 0, 0);
@@ -369,9 +418,13 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     if (crashed) return;
     command = armed ? SETTINGS.idleCommand + (SETTINGS.maxCommand - SETTINGS.idleCommand) * inputs.trigger : 0;
     const rotation = craft.rotation;
+    const windy = !grounded && SETTINGS.windStrength > 0;
+    if (windy) updateWind(dt);
+    else gustPitch = gustRoll = 0;
     if (armed) {
       // Rotate about the quad's own axes, including through vertical and inverted flight.
       angularRates.set(inputs.pitch * 2.35, inputs.yaw * 2.9, inputs.roll * 2.35);
+      if (windy) applyBuffet(dt);
       rotationStep.set(angularRates.x * dt, -angularRates.y * dt, -angularRates.z * dt);
       craft.quaternion.multiply(bodyStep.setFromEuler(rotationStep)).normalize();
       angularRates.multiplyScalar(radToDeg(1));
@@ -390,8 +443,15 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     lift.y -= gravity;
     // Keep lateral and climb damping. During descent, drag grows with speed squared.
     const damping = Math.exp(-0.78 * dt);
-    velocity.x *= damping;
-    velocity.z *= damping;
+    // Drag pulls the quad toward the local air velocity, not a fixed point on the ground.
+    if (windy) {
+      velocity.x += (wind.x - velocity.x) * (1 - damping);
+      velocity.z += (wind.z - velocity.z) * (1 - damping);
+      velocity.y += wind.y * (1 - damping);
+    } else {
+      velocity.x *= damping;
+      velocity.z *= damping;
+    }
     if (velocity.y < 0) {
       lift.y += gravity * (velocity.y / terminalFallSpeed) ** 2;
     } else {
