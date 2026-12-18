@@ -274,8 +274,15 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   const eddy = vec();
   const eddyTarget = vec();
   const wind = vec();
+  const windToggle = $('wind-enabled');
   let gustTime = 0;
   let eddyTime = 0;
+  function clearWind() {
+    gust.set(0, 0, 0);
+    eddy.set(0, 0, 0);
+    gustTime = eddyTime = 0;
+  }
+  windToggle.addEventListener('change', clearWind);
   function updateWind(dt) {
     gustTime -= dt;
     eddyTime -= dt;
@@ -321,7 +328,8 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     // Only changing air tilts the quad. Resolve the gust in the quad's own axes.
     localGust.copy(gust).addScaledVector(eddy, 0.65).multiplyScalar(SETTINGS.windStrength)
       .applyQuaternion(inverseAttitude.copy(craft.quaternion).invert());
-    const response = 1 - Math.exp(-dt / 0.17);
+    const settled = !windToggle.checked && Math.abs(gustPitch) + Math.abs(gustRoll) < 0.00001;
+    const response = settled ? 1 : 1 - Math.exp(-dt / 0.17);
     const limit = THREE.MathUtils.degToRad(4.05);
     // Apply just the change in tilt so a sustained gust doesn't keep rolling the quad.
     const pitchStep = (clamp(localGust.z * 0.03, -limit, limit) - gustPitch) * response;
@@ -357,9 +365,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   function reset() {
     crashed = false;
     disarm('Press A to arm, then gently squeeze the right trigger to take off.');
-    gust.set(0, 0, 0);
-    eddy.set(0, 0, 0);
-    gustTime = eddyTime = 0;
+    clearWind();
     craft.position.copy(launch);
     craft.rotation.set(0, SETTINGS.launchYaw, 0, 'YXZ');
     velocity.set(0, 0, 0);
@@ -385,7 +391,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
   }
   function capture() {
     const { pad, message } = getController();
-    setText('controller', message);
+    setText('controller', pad ? pad.id || 'Standard gamepad' : message);
     const padId = pad ? `${pad.index}:${pad.id}` : undefined;
     const nextButtons = new Set(pad ? gamepadButtons.filter(i => pad.buttons[i]?.pressed) : []);
     if (padId !== activePad) {
@@ -418,13 +424,14 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     if (crashed) return;
     command = armed ? SETTINGS.idleCommand + (SETTINGS.maxCommand - SETTINGS.idleCommand) * inputs.trigger : 0;
     const rotation = craft.rotation;
-    const windy = !grounded && SETTINGS.windStrength > 0;
+    const windy = !grounded && windToggle.checked && SETTINGS.windStrength > 0;
     if (windy) updateWind(dt);
-    else gustPitch = gustRoll = 0;
+    if (grounded) gustPitch = gustRoll = 0;
     if (armed) {
       // Rotate about the quad's own axes, including through vertical and inverted flight.
       angularRates.set(inputs.pitch * 2.35, inputs.yaw * 2.9, inputs.roll * 2.35);
-      if (windy) applyBuffet(dt);
+      // Ease out any remaining wind tilt without cancelling the pilot's inputs.
+      if (windy || gustPitch || gustRoll) applyBuffet(dt);
       rotationStep.set(angularRates.x * dt, -angularRates.y * dt, -angularRates.z * dt);
       craft.quaternion.multiply(bodyStep.setFromEuler(rotationStep)).normalize();
       angularRates.multiplyScalar(radToDeg(1));

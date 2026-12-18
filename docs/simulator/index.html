@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Centauri Flight Simulator | Full Stack Flight</title>
   <link rel="stylesheet" href="./briefing.css">
-  <link rel="stylesheet" href="./cockpit.css">
+  <link rel="stylesheet" href="./cockpit.css?v=settings-pane-2">
   <script type="importmap">
     {
       "imports": {
@@ -115,16 +115,41 @@
         <p class="brand">Centauri Flight Controller</p>
         <a class="other-view" href="../">Full Stack Flight</a>
         <a class="fpv-only" href="https://github.com/TimHanewich/Centauri">github.com/TimHanewich/Centauri</a>
-        <p id="controller" role="status"></p>
       </div>
       <div class="flight-status">
         <p id="notice" role="status">Loading the simulator…</p>
         <span id="arm-state" class="badge" role="status">DISARMED</span>
       </div>
+      <div class="sim-settings">
+        <button type="button" id="settings-button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
+        <section id="settings-panel" aria-label="Simulator settings" hidden>
+          <p role="status"><strong>Controller:</strong> <span id="controller">Checking…</span></p>
+          <label class="wind-switch">Wind simulation
+            <input type="checkbox" role="switch" id="wind-enabled" checked>
+            <span aria-hidden="true"></span>
+          </label>
+        </section>
+      </div>
     </footer>
   </main>
   <script type="module">
     const notice = document.querySelector('#notice');
+    const settingsButton = document.querySelector('#settings-button');
+    const panel = document.querySelector('#settings-panel');
+    function showSettings(open) {
+      panel.hidden = !open;
+      settingsButton.setAttribute('aria-expanded', String(open));
+    }
+    settingsButton.addEventListener('click', () => showSettings(panel.hidden));
+    document.addEventListener('click', event => {
+      if (!panel.hidden && !event.target.closest('.sim-settings')) showSettings(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (!panel.hidden && event.key === 'Escape') {
+        showSettings(false);
+        settingsButton.focus();
+      }
+    });
     document.querySelector('#launch').addEventListener('click', async () => {
       const cockpit = document.querySelector('.cockpit');
       document.querySelector('#briefing').hidden = true;
@@ -132,7 +157,7 @@
       cockpit.focus({ preventScroll: true });
       window.scrollTo(0, 0);
       try {
-        const { start } = await import('./simulator.js');
+        const { start } = await import('./simulator.js?v=settings-pane-2');
         await start();
       } catch (error) {
         console.error(error);
