@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Centauri Flight Simulator | Full Stack Flight</title>
   <link rel="stylesheet" href="./briefing.css">
-  <link rel="stylesheet" href="./cockpit.css?v=settings-pane-2">
+  <link rel="stylesheet" href="./cockpit.css?v=analog-2">
   <script type="importmap">
     {
       "imports": {
@@ -75,6 +75,7 @@
     </header>
     <div class="viewport">
       <canvas id="scene" aria-label="Flight view at Nokomis Community Park"></canvas>
+      <canvas id="video-noise" class="fpv-only" width="512" height="384" aria-hidden="true"></canvas>
     </div>
     <section class="telemetry" aria-label="Flight telemetry">
       <h2>Flight telemetry</h2>
@@ -124,7 +125,11 @@
         <button type="button" id="settings-button" aria-expanded="false" aria-controls="settings-panel">Settings</button>
         <section id="settings-panel" aria-label="Simulator settings" hidden>
           <p role="status"><strong>Controller:</strong> <span id="controller">Checking…</span></p>
-          <label class="wind-switch">Wind simulation
+          <label class="settings-switch">Analog video effects
+            <input type="checkbox" role="switch" id="analog-enabled" autocomplete="off">
+            <span aria-hidden="true"></span>
+          </label>
+          <label class="settings-switch">Wind simulation
             <input type="checkbox" role="switch" id="wind-enabled" checked>
             <span aria-hidden="true"></span>
           </label>
@@ -159,6 +164,8 @@
       try {
         const { start } = await import('./simulator.js?v=settings-pane-2');
         await start();
+        import('./analog-video.js?v=2').then(({ startAnalogVideo }) => startAnalogVideo())
+          .catch(error => console.warn('Analog video effect unavailable.', error));
       } catch (error) {
         console.error(error);
         notice.textContent = location.protocol === 'file:'
