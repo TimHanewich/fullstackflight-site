@@ -122,6 +122,53 @@ function makeAircraft(model) {
   return { craft, rotors, fpvMount, clearance: Math.max(0.055, scale * size.y / 2 + 0.016) };
 }
 
+function lightPark(renderer, park, bounds, sun) {
+  const finishes = new Set();
+  park.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    mesh.receiveShadow = true;
+    mesh.castShadow = materials.some(mat => !mat.transparent || mat.alphaTest > 0);
+    for (const mat of materials) {
+      if (finishes.has(mat)) continue;
+      finishes.add(mat);
+      // Keep authored roughness maps, metal, glass and water as exported.
+      if (!mat.isMeshStandardMaterial || mat.roughnessMap || mat.metalnessMap || mat.metalness > 0.2 ||
+          mat.transparent || mat.transmission || /glass|water|mirror|chrome/i.test(mat.name)) continue;
+      mat.roughness = Math.max(mat.roughness, 0.82);
+    }
+  });
+
+  // Fit the shadow map to the park in sun space, independent of the flight camera.
+  const center = bounds.getCenter(vec());
+  const distance = bounds.getSize(vec()).length() + 5;
+  sun.position.setLength(distance).add(center);
+  sun.target.position.copy(center);
+  sun.parent.add(sun.target);
+  const camera = sun.shadow.camera;
+  camera.position.copy(sun.position);
+  camera.lookAt(center);
+  camera.updateMatrixWorld();
+  const box = bounds.clone().applyMatrix4(camera.matrixWorldInverse);
+  camera.left = box.min.x - 1;
+  camera.right = box.max.x + 1;
+  camera.bottom = box.min.y - 1;
+  camera.top = box.max.y + 1;
+  camera.near = -box.max.z - 1;
+  camera.far = -box.min.z + 1;
+  camera.updateProjectionMatrix();
+
+  // Only static scenery casts into this map. Keep the moving contact marker separate.
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.normalBias = 0.04;
+  sun.shadow.bias = -0.00015;
+  sun.shadow.autoUpdate = false;
+  sun.shadow.needsUpdate = true;
+}
+
 export async function start() {
   const canvas = $('scene');
   const notice = $('notice');
@@ -140,9 +187,9 @@ export async function start() {
   });
   scene.fog = new THREE.FogExp2(0xa9d0e9, 0.0045);
   const camera = new THREE.PerspectiveCamera(64, 1, 0.025, 1800);
-  const sun = new THREE.DirectionalLight(0xffeed5, 2.0);
-  sun.position.set(-48, 85, 32);
-  scene.add(sun, new THREE.HemisphereLight(0xe2f1ff, 0xb6ab87, 1.9));
+  const sun = new THREE.DirectionalLight(0xffeed5, 2.65);
+  sun.position.set(-48, 75, 32);
+  scene.add(sun, new THREE.HemisphereLight(0xdceeff, 0xb6ab87, 1.45));
 
   try {
     const loader = new GLTFLoader();
@@ -166,6 +213,7 @@ export async function start() {
     });
     const parkBounds = new THREE.Box3().setFromObject(park);
     if (!obstacles.length || parkBounds.isEmpty()) throw new Error('The park model has no usable mesh bounds.');
+    lightPark(renderer, park, parkBounds, sun);
     const { craft, rotors, fpvMount, clearance } = makeAircraft(model);
     scene.add(craft);
     run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearance, obstacles, parkBounds, notice });
