@@ -19,6 +19,7 @@ const SETTINGS = {
   idleCommand: 0.08,
   maxCommand: 0.25,
   hoverCommand: 0.16,
+  maxStickRate: THREE.MathUtils.degToRad(90), // Full-stick pitch, yaw and roll.
   maxThrustRatio: 2.10, // Full-throttle thrust relative to aircraft weight.
   idleThrustRatio: 0.10, // Fraction of level hover thrust at zero trigger.
   terminalFallSpeed: 25, // m/s, estimated for a motors-off descent.
@@ -430,7 +431,7 @@ function run({ renderer, scene, camera, canvas, craft, rotors, fpvMount, clearan
     if (grounded) gustPitch = gustRoll = 0;
     if (armed) {
       // Rotate about the quad's own axes, including through vertical and inverted flight.
-      angularRates.set(inputs.pitch * 2.35, inputs.yaw * 2.9, inputs.roll * 2.35);
+      angularRates.set(inputs.pitch, inputs.yaw, inputs.roll).multiplyScalar(SETTINGS.maxStickRate);
       // Ease out any remaining wind tilt without cancelling the pilot's inputs.
       if (windy || gustPitch || gustRoll) applyBuffet(dt);
       rotationStep.set(angularRates.x * dt, -angularRates.y * dt, -angularRates.z * dt);

@@ -162,7 +162,7 @@
       cockpit.focus({ preventScroll: true });
       window.scrollTo(0, 0);
       try {
-        const { start } = await import('./simulator.js?v=settings-pane-2');
+        const { start } = await import('./simulator.js?v=stick-rate-90');
         await start();
         import('./analog-video.js?v=2').then(({ startAnalogVideo }) => startAnalogVideo())
           .catch(error => console.warn('Analog video effect unavailable.', error));
