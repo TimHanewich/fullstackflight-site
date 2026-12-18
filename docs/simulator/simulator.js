@@ -131,7 +131,13 @@ export async function start() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   const scene = new THREE.Scene();
+  // Keep the horizon color as a fallback while the panorama loads.
   scene.background = new THREE.Color(0xa9d0e9);
+  new THREE.TextureLoader().load(new URL('./park-sky.jpg', import.meta.url).href, sky => {
+    sky.colorSpace = THREE.SRGBColorSpace;
+    sky.mapping = THREE.EquirectangularReflectionMapping;
+    scene.background = sky;
+  });
   scene.fog = new THREE.FogExp2(0xa9d0e9, 0.0045);
   const camera = new THREE.PerspectiveCamera(64, 1, 0.025, 1800);
   const sun = new THREE.DirectionalLight(0xffeed5, 2.0);
