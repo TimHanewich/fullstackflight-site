@@ -6,78 +6,35 @@ description: 'A step-by-step guide for building and using the Centauri Transmitt
 
 # Centauri Transmitter: Build Guide
 
-> NOTE: A more detailed, descriptive Transmitter Build Guide is in progress and coming soon! The photos below are provided in the interim for reference.
+## Acquire the Parts
+Acquire the necessary Centauri Transmitter Kit from the shop, as this kit contains everything you will need to put together the *Transmitter Platform* that will be USB-attached to your computer, acting as the control interface that the pilot uses to communicate with your *Centauri Quadcopter*.
 
-![PXL_20261205_153427096](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261205_153427096.jpg)
+We'll start with the Transmitter Carrier Board, the "secret ingredient" in the Transmitter:
 
-![PXL_20261211_121020225](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_121020225.jpg)
+![PCB](https://i.imgur.com/qVmFbOf.jpeg)
 
-![PXL_20261211_121032710.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_121032710.MACRO_FOCUS.jpg)
+This printed circuit board completes all necessary connections between the electrical components required in this transmitter platform.
 
-![PXL_20261211_121149630.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_121149630.MACRO_FOCUS.jpg)
+Be sure to also print the custom-designed frame for the Transmitter Carrier Board as well, shown below. You can find the `.stl` files for this [on Thingiverse]().
 
-![PXL_20261211_121156486](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_121156486.jpg)
+![3d print](https://i.imgur.com/WMfH8Ed.jpeg)
 
-![PXL_20261211_121158937](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_121158937.jpg)
+## Solder the Pico on
+Step by step, we'll solder each electrical component onto the carrier board, starting first with the Raspberry Pi Pico, the "brain" of this transmitter platform. We'll do so by first soldering **male header pins** into the carrier board.
 
-![PXL_20261211_121220566.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_121220566.MACRO_FOCUS.jpg)
+Place your carrier board in a pair of helping hands, held like so:
 
-![PXL_20261211_122413769](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_122413769.jpg)
+![helping hands](https://i.imgur.com/jJtKxwx.jpeg)
 
-![PXL_20261211_123237274](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_123237274.jpg)
+Take a strip of 20 male header pins and place them on one side of the carrier board's pico footprint, shown below:
 
-![PXL_20261211_123833004](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_123833004.jpg)
+![header pins](https://i.imgur.com/6Yc3cPV.jpeg)
 
-![PXL_20261211_124057708](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124057708.jpg)
+To solder these header pins in, we will have to access *the back side* of the carrier board. So, flip the carrier board over, securing it with one helping hand and holding the header pins with the other, shown here:
 
-![PXL_20261211_124107247.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124107247.MACRO_FOCUS.jpg)
+![flipped](https://i.imgur.com/clq3zch.jpeg)
 
-![PXL_20261211_124219470.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124219470.MACRO_FOCUS.jpg)
+![flipped2]()
 
-![PXL_20261211_124221991.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124221991.MACRO_FOCUS.jpg)
+As you can see in the photo above, the exposed bottoms of the pins are is where we will use our soldering iron to apply a bit of solder, completing each pins electrical connection with the board's pad it is inserted in. However, we do *not* want to do these all at once right now! *First*, we will do *only one*. The reason for this is because we want the ability to re-heat that solder on that one pin as we *readjust* the exact positioning of the first header pin strip.
 
-![PXL_20261211_124223072.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124223072.MACRO_FOCUS.jpg)
-
-![PXL_20261211_124312121.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124312121.MACRO_FOCUS.jpg)
-
-![PXL_20261211_124447164.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124447164.MACRO_FOCUS.jpg)
-
-![PXL_20261211_124533794](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124533794.jpg)
-
-![PXL_20261211_124544583.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124544583.MACRO_FOCUS.jpg)
-
-![PXL_20261211_124848208.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_124848208.MACRO_FOCUS.jpg)
-
-![PXL_20261211_125020038.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_125020038.MACRO_FOCUS.jpg)
-
-![PXL_20261211_125102335.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_125102335.MACRO_FOCUS.jpg)
-
-![PXL_20261211_125107058.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_125107058.MACRO_FOCUS.jpg)
-
-![PXL_20261211_125403932.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_125403932.MACRO_FOCUS.jpg)
-
-![PXL_20261211_125450729](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_125450729.jpg)
-
-![PXL_20261211_130447098.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_130447098.MACRO_FOCUS.jpg)
-
-![PXL_20261211_130521865.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_130521865.MACRO_FOCUS.jpg)
-
-![PXL_20261211_130546730.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_130546730.MACRO_FOCUS.jpg)
-
-![PXL_20261211_175342603](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261211_175342603.jpg)
-
-![PXL_20261214_165321032](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_165321032.jpg)
-
-![PXL_20261214_170215228.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_170215228.MACRO_FOCUS.jpg)
-
-![PXL_20261214_170256710.MACRO_FOCUS](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_170256710.MACRO_FOCUS.jpg)
-
-![PXL_20261214_170903075](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_170903075.jpg)
-
-![PXL_20261214_170912034](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_170912034.jpg)
-
-![PXL_20261214_171006739](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_171006739.jpg)
-
-![PXL_20261214_171039880](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_171039880.jpg)
-
-![PXL_20261214_171043048](https://github.com/TimHanewich/fullstackflight-site/releases/download/f7cd155f/PXL_20261214_171043048.jpg)
