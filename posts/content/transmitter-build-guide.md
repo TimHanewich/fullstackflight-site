@@ -43,3 +43,51 @@ As you can see in the photo above, the exposed bottoms of the pins are is where 
 Once you have soldered that one down with the header pins aligned how you want, now go ahead and solder the remainder of the pins on the underside!
 
 ![solder_remainder](https://i.imgur.com/lYkXup4.png)
+
+![Build photo 1](https://i.imgur.com/V6wOmjJ.png)
+
+![Build photo 2](https://i.imgur.com/rtH5gEL.png)
+
+![Build photo 3](https://i.imgur.com/n3J5sXv.png)
+
+![Build photo 4](https://i.imgur.com/uTEaVUh.png)
+
+![Build photo 5](https://i.imgur.com/DlIByR6.png)
+
+![Build photo 6](https://i.imgur.com/chmJoPx.png)
+
+![Build photo 7](https://i.imgur.com/4hXArm7.png)
+
+![Build photo 8](https://i.imgur.com/SG6acHu.png)
+
+![Build photo 9](https://i.imgur.com/VTQBPzb.png)
+
+![Build photo 10](https://i.imgur.com/bLPPKdn.png)
+
+![Build photo 11](https://i.imgur.com/06E2TcD.png)
+
+![Build photo 12](https://i.imgur.com/JD5Sx6b.png)
+
+![Build photo 13](https://i.imgur.com/9bx2mmr.png)
+
+![Build photo 14](https://i.imgur.com/xVHc2E6.png)
+
+![Build photo 15](https://i.imgur.com/ibfYZh7.png)
+
+![Build photo 16](https://i.imgur.com/Vcf1ile.png)
+
+![Build photo 17](https://i.imgur.com/ODe3riV.png)
+
+![Build photo 18](https://i.imgur.com/pgouCcE.png)
+
+![Build photo 19](https://i.imgur.com/jC7q36H.png)
+
+![Build photo 20](https://i.imgur.com/EnQSnZr.png)
+
+![Build photo 21](https://i.imgur.com/FwpDmkK.png)
+
+![Build photo 22](https://i.imgur.com/DSZcFMm.png)
+
+![Build photo 23](https://i.imgur.com/B3Utei3.png)
+
+![Build photo 24](https://i.imgur.com/JwQ6zdz.png)
