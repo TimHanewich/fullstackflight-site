@@ -10,7 +10,7 @@ Acquire the necessary Centauri Transmitter Kit from the shop, as this kit contai
 
 We'll start with the Transmitter Carrier Board, the "secret ingredient" in the Transmitter:
 
-![PCB](https://i.imgur.com/qVmFbOf.jpeg)
+![PCB](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/qVmFbOf.jpeg)
 
 This printed circuit board completes all necessary connections between the electrical components required in this transmitter platform.
 
@@ -18,31 +18,31 @@ Be sure to also print the custom-designed frame for the Transmitter Carrier Boar
 
 You can open those `.stl` files in a slicer like [Cura](https://ultimaker.com/software/ultimaker-cura/) to prepare it for printing on your particular 3D printer!
 
-![cura](https://i.imgur.com/zRULLsM.png)
+![cura](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/zRULLsM.png)
 
 And when finished, it should look something like this.
 
-![3d print](https://i.imgur.com/WMfH8Ed.jpeg)
+![3d print](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/WMfH8Ed.jpeg)
 
 Step by step, we'll solder each electrical component onto the carrier board, starting first with the Raspberry Pi Pico, the "brain" of this transmitter platform. We'll do so by first soldering **male header pins** into the carrier board.
 
 Place your carrier board in a pair of helping hands, held like so:
 
-![helping hands](https://i.imgur.com/jJtKxwx.jpeg)
+![helping hands](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/jJtKxwx.jpeg)
 
 Take a strip of 20 male header pins and place them on one side of the carrier board's pico footprint, shown below:
 
-![header pins](https://i.imgur.com/6Yc3cPV.jpeg)
+![header pins](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/6Yc3cPV.jpeg)
 
 To solder these header pins in, we will have to access *the back side* of the carrier board. So, flip the carrier board over, securing it with one helping hand and holding the header pins with the other, shown here:
 
-![flipped](https://i.imgur.com/clq3zch.jpeg)
+![flipped](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/clq3zch.jpeg)
 
-![flipped2](https://i.imgur.com/dSw76yh.png)
+![flipped2](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/dSw76yh.png)
 
 As you can see in the photo above, the exposed bottoms of the pins are where we will use our soldering iron to apply a bit of solder, completing each pin's electrical connection with the board's pad it is inserted in. However, we do *not* want to do these all at once right now! *First*, we will do *only one*. The reason for this is because we want the ability to re-heat that solder on that one pin as we *readjust* the exact positioning of the first header pin strip.
 
-![only one](https://i.imgur.com/jacIYvw.png)
+![only one](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/jacIYvw.png)
 
 Once you have soldered that one down with the header pins aligned how you want, now go ahead and solder the remainder of the pins on the underside!
 
@@ -50,77 +50,77 @@ Once you have soldered that one down with the header pins aligned how you want, 
 
 And once done, it should look something like this!
 
-![solder_remainder](https://i.imgur.com/lYkXup4.png)
+![solder_remainder](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/lYkXup4.png)
 
 And now, repeat this with another 20-pin strip on the other side as well:
 
 First, placing it using helping hands.
 
-![Build photo 1](https://i.imgur.com/V6wOmjJ.png)
+![Build photo 1](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/V6wOmjJ.png)
 
 And then soldering all 20 pins down once satisfied with the alignment.
 
-![Build photo 2](https://i.imgur.com/rtH5gEL.png)
+![Build photo 2](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/rtH5gEL.png)
 
 Now, with all necessary header pins soldered to the board, slide your Raspberry Pi Pico onto the pins. If there is a minor misalignment, it will be challenging to slide it over. You can gently use pliers to bend the header pins into place necessary for the pico to slip on with relative ease.
 
-![Build photo 3](https://i.imgur.com/n3J5sXv.png)
+![Build photo 3](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/n3J5sXv.png)
 
 ![gif of soldering the top of the pico too](https://github.com/TimHanewich/fullstackflight-site/releases/download/4e99ef46/solder_pico.gif)
 
 With the Pico now soldered on, we can move onto soldering the HC-12, the radio communication module. Similarly to how you soldered the header pins of the pico to the board, break off a short strip of 5 header pins and solder them under the HC-12 like so. Alternatively, you can also directly solder the strip of 5 pins to the carrier board and slip the HC-12 over it like you did with the pico. I had this HC-12 pre-soldered sitting around so did it this way!
 
-![Build photo 4](https://i.imgur.com/uTEaVUh.png)
+![Build photo 4](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/uTEaVUh.png)
 
-![Build photo 5](https://i.imgur.com/DlIByR6.png)
+![Build photo 5](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/DlIByR6.png)
 
-![Build photo 7](https://i.imgur.com/4hXArm7.png)
+![Build photo 7](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/4hXArm7.png)
 
 And now we will move on to soldering the first capacitor: the 100 uF capacitor. The circular footprint on the carrier board marks the location it should be soldered to. The photo below depicts which leg belongs in which hole. As you can see, the long leg of the capacitor (the positive leg) belongs in the positive hole while the short leg (negative) belongs in the negative hole.
 
-![Build photo 8](https://i.imgur.com/SG6acHu.png)
+![Build photo 8](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/SG6acHu.png)
 
 After placing it in, solder it to the carrier board on the underside. I am using helping hands here to hold the two legs taut against the board. 
 
-![Build photo 9](https://i.imgur.com/VTQBPzb.png)
+![Build photo 9](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/VTQBPzb.png)
 
 Be sure to trim the long legs of the capacitor with scissors after soldering it down (also depicted in a photo further down).
 
 Now the large capacitor is soldered down!
 
-![Build photo 10](https://i.imgur.com/bLPPKdn.png)
+![Build photo 10](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/bLPPKdn.png)
 
 Now you can move on to the 0.1 uF capacitor, the smaller ceramic capacitor. Follow a very similar process - **however**, note the smaller capacitor does *not* have a positive/negative leg. It is not polarized and thus it does not matter which leg you use in either hole.
 
-![Build photo 12](https://i.imgur.com/JD5Sx6b.png)
+![Build photo 12](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/JD5Sx6b.png)
 
 Similarly with the large capacitor, trim the excess length of the legs after soldering it down:
 
-![Build photo 13](https://i.imgur.com/9bx2mmr.png)
+![Build photo 13](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/9bx2mmr.png)
 
 Follow a very similar process for the ferrite bead! The image below shows the soldering on the underside as well as the legs that need to be trimmed.
 
-![Build photo 14](https://i.imgur.com/xVHc2E6.png)
+![Build photo 14](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/xVHc2E6.png)
 
 Nice work! Now all electrical components are soldered to the board.
 
 Next, we will solder in the communication connection wires that allow the PC (via USB) to communicate with this platform. You can see in the photo below, there are four remaining pads that will be soldered directly to the CP2102's pins.
 
-![Build photo 16](https://i.imgur.com/Vcf1ile.png)
+![Build photo 16](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/Vcf1ile.png)
 
 For now, you can solder down 4 placeholder wires, each being of ~12 inches or so in length.
 
-![Build photo 17](https://i.imgur.com/ODe3riV.png)
+![Build photo 17](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/ODe3riV.png)
 
 ![soldering_placeholder_wires](https://github.com/TimHanewich/fullstackflight-site/releases/download/f881f7b0/solder_wires.gif)
 
 And like before, it is very important to trim the excess length under the board; otherwise you risk a short!
 
-![Build photo 18](https://i.imgur.com/pgouCcE.png)
+![Build photo 18](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/pgouCcE.png)
 
 With the placeholder wires soldered to the board, get out your CP2102!
 
-![Build photo 19](https://i.imgur.com/jC7q36H.png)
+![Build photo 19](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/jC7q36H.png)
 
 **Before moving on**, slip a short bit of heat shrink tubing over each placeholder wire. You must do this now as you will not be able to once you solder the placeholder wires to the pins in the next step!
 
@@ -137,11 +137,11 @@ Solder each placeholder wire to the appropriate pin on the CP2102.
 
 ![soldering_gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/8781f7f3/solder_cp2102.gif)
 
-![Build photo 20](https://i.imgur.com/EnQSnZr.png)
+![Build photo 20](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/EnQSnZr.png)
 
 After soldering the wires to the CP2102, slip the heat shrink tubing over each where the wire meets the pin.
 
-![Build photo 21](https://i.imgur.com/FwpDmkK.png)
+![Build photo 21](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/FwpDmkK.png)
 
 And then use a lighter to apply heat, shrinking the tubing.
 
@@ -155,11 +155,11 @@ At this point you can **screw the carrier board to the 3D printed frame** using 
 
 Attach the u.FL to SMA 6-inch cable to the HC-12. Thread the SMA port through the top of the 3D-printed antenna base, using the screw from the package to secure it to the base. Then use the three M3 screws to secure the 3D-printed antenna base to the platform.
 
-![Build photo 23](https://i.imgur.com/B3Utei3.png)
+![Build photo 23](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/B3Utei3.png)
 
 Brilliant! Now you can use a USB cable to plug in the Pico to your computer, preparing to flash the transceiver platform firmware to it.
 
-![Build photo 24](https://i.imgur.com/JwQ6zdz.png)
+![Build photo 24](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/JwQ6zdz.png)
 
 We'll use Thonny to flash its firmware code to it. Thonny is a lightweight IDE that provides the helpful capability of interfacing with a MicroPython-connected device to send code files to it. 
 
@@ -204,7 +204,7 @@ Now we can move on to *running* the Centauri Transmitter program on the laptop. 
 
 If you do *not* have git installed (and don't want to install it), no worries; you can grab the full repository manually by visiting [the repo on GitHub](https://github.com/TimHanewich/centauri), clicking the green "Code" button, and clicking "Download ZIP".
 
-![manual](https://i.imgur.com/uUJR1nD.png)
+![manual](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/uUJR1nD.png)
 
 With the repo cloned, navigate (using `cd` command) to the Transmitter's source code folder by running `cd centauri/components/transmitter/PC/src/`
 
@@ -230,7 +230,7 @@ Next, run `python3 -m pip install -r requirements.txt`. What does this do? It te
 
 Installing necessary packages may take a moment or two. After it completes, simply run `deactivate` to *deactivate* (step out of) your virtual environment:
 
-![deactivate](https://i.imgur.com/5mO2ha7.png)
+![deactivate](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/5mO2ha7.png)
 
 **Now we are ready to run the Centauri Transmitter program**! Run the Transmitter program's `main.py` script *through* the virtual environment.
 
@@ -243,7 +243,7 @@ The Centauri Transmitter program will boot up, run a CPU benchmark test, set up 
 
 Simply press enter on your keyboard to continue. You will be brought to the main page, the *Centauri Control* page. This is the dashboard-like interface that is used to fly the Centauri quadcopter. It depicts information from various sources:
 
-![dashboard](https://i.imgur.com/kBvlO2i.png)
+![dashboard](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/kBvlO2i.png)
 
 - **System Info**: information about system uptime, number of radio communication packets sent and received, etc.
 - **Control Input**: the control input the pilot is applying via the USB-connected gamepad. Push the sticks around and move right trigger (RT) and you should see these change. *Note: as of the time of this writing, only "Rate" mode is supported, switching to "Angle" mode is not supported and does not change the flight characteristics of the quadcopter.*
