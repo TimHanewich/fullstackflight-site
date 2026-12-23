@@ -40,7 +40,7 @@ To solder these header pins in, we will have to access *the back side* of the ca
 
 ![flipped2](https://i.imgur.com/dSw76yh.png)
 
-As you can see in the photo above, the exposed bottoms of the pins are is where we will use our soldering iron to apply a bit of solder, completing each pins electrical connection with the board's pad it is inserted in. However, we do *not* want to do these all at once right now! *First*, we will do *only one*. The reason for this is because we want the ability to re-heat that solder on that one pin as we *readjust* the exact positioning of the first header pin strip.
+As you can see in the photo above, the exposed bottoms of the pins are where we will use our soldering iron to apply a bit of solder, completing each pin's electrical connection with the board's pad it is inserted in. However, we do *not* want to do these all at once right now! *First*, we will do *only one*. The reason for this is because we want the ability to re-heat that solder on that one pin as we *readjust* the exact positioning of the first header pin strip.
 
 ![only one](https://i.imgur.com/jacIYvw.png)
 
@@ -52,7 +52,7 @@ And once done, it should look something like this!
 
 ![solder_remainder](https://i.imgur.com/lYkXup4.png)
 
-And now, repeat this within another 20-pin strip on the other side as well:
+And now, repeat this with another 20-pin strip on the other side as well:
 
 First, placing it using helping hands.
 
@@ -68,7 +68,7 @@ Now, with all necessary header pins soldered to the board, slide your Raspberry 
 
 ![gif of soldering the top of the pico too](https://github.com/TimHanewich/fullstackflight-site/releases/download/4e99ef46/solder_pico.gif)
 
-With the Pico now soldered on, we can move onto soldering the HC-12, the radio communication module. Similarly to how you soldered the header pins of the pico to the board, break off a short strip of 5 header pins and solder them under the HC-12 like so. Alternatively, you can also directly solder the strip of 5 mins to the carrier board and slip the HC-12 over it like you did with the pico. I had this HC-12 pre-soldered sitting around so did it this way!
+With the Pico now soldered on, we can move onto soldering the HC-12, the radio communication module. Similarly to how you soldered the header pins of the pico to the board, break off a short strip of 5 header pins and solder them under the HC-12 like so. Alternatively, you can also directly solder the strip of 5 pins to the carrier board and slip the HC-12 over it like you did with the pico. I had this HC-12 pre-soldered sitting around so did it this way!
 
 ![Build photo 4](https://i.imgur.com/uTEaVUh.png)
 
@@ -80,7 +80,7 @@ And now we will move on to soldering the first capacitor: the 100 uF capacitor. 
 
 ![Build photo 8](https://i.imgur.com/SG6acHu.png)
 
-After placing it in, solder it to the carrier board on the underside. I am using helping hands here to hold the two legs taught against the board. 
+After placing it in, solder it to the carrier board on the underside. I am using helping hands here to hold the two legs taut against the board. 
 
 ![Build photo 9](https://i.imgur.com/VTQBPzb.png)
 
@@ -118,7 +118,7 @@ And like before, it is very important to trim the excess length under the board;
 
 ![Build photo 18](https://i.imgur.com/pgouCcE.png)
 
-With the placeholder wires solderd to the board, get out your CP2102!
+With the placeholder wires soldered to the board, get out your CP2102!
 
 ![Build photo 19](https://i.imgur.com/jC7q36H.png)
 
@@ -153,7 +153,7 @@ You can use some small 4-inch zip ties to hold the wires together, organizing th
 
 At this point you can **screw the carrier board to the 3D printed frame** using four M2 screws.
 
-Attach the u.FL to SMA 6-inch cable to the HC-12. Thread the SMA port through the top of of the 3D-printed antenna base, using the screw from the package to secure it to the base. Then use the three M3 screws to secure the 3D-printed antenna base to the platform.
+Attach the u.FL to SMA 6-inch cable to the HC-12. Thread the SMA port through the top of the 3D-printed antenna base, using the screw from the package to secure it to the base. Then use the three M3 screws to secure the 3D-printed antenna base to the platform.
 
 ![Build photo 23](https://i.imgur.com/B3Utei3.png)
 
@@ -166,7 +166,7 @@ We'll use Thonny to flash its firmware code to it. Thonny is a lightweight IDE t
 Before you move on to the next step, you will need to ensure you have done three things:
 1. Flash MicroPython to your Raspberry Pi Pico. Follow [the steps here](https://www.raspberrypi.com/documentation/microcontrollers/micropython.html) for the particular pico you have to do that.
 2. Install Thonny from [here](https://thonny.org/).
-3. Save [these two files](https://github.com/TimHanewich/centauri/tree/master/components/transmitter/transceiver/src) (`main.py` and `HC12.py`) to your machine. This is the code that will be loaded onto the pico. The easiest was is a `git clone` of the repo itself, but you can also copy + paste the contents of both to a `main.py` and `HC12.py` file you made on your computer if that is easier.
+3. Save [these two files](https://github.com/TimHanewich/centauri/tree/master/components/transmitter/transceiver/src) (`main.py` and `HC12.py`) to your machine. This is the code that will be loaded onto the pico. The easiest way is a `git clone` of the repo itself, but you can also copy + paste the contents of both to a `main.py` and `HC12.py` file you made on your computer if that is easier.
 
 With Thonny open, go to **Tools > Interpreter Dropdown** and select the item that has something like "Board CDC" in it. You'll see something like this on Windows, likely something different on a Linux device. If you are *not* seeing a "Board CDC" device listed, but your pico *is* USB-connected, it is potentially because you have not yet flashed MicroPython to your Pico; see step 1 in the list above.
 
@@ -206,7 +206,7 @@ If you do *not* have git installed (and don't want to install it), no worries; y
 
 ![manual](https://i.imgur.com/uUJR1nD.png)
 
-With the repo cloned, navigate (using `cd` command) to the Transmitter's source code folder by runnning `cd centauri/components/transmitter/PC/src/`
+With the repo cloned, navigate (using `cd` command) to the Transmitter's source code folder by running `cd centauri/components/transmitter/PC/src/`
 
 ![navigate](https://github.com/TimHanewich/fullstackflight-site/releases/download/1ccd2636/cd.gif)
 
@@ -222,7 +222,7 @@ Next, we will *activate* the new virtual environment so we can install the neces
 - **On Linux** (I am using in these gifs): run `source myvenv/bin/activate`
 - **On Windows**: run `myvenv\Scripts\activate` (works on Command Prompt and PowerShell)
 
-Like is shown in the example below, once activated, you should see the name of your virtual environment in paranthesis at the start of the line.
+Like is shown in the example below, once activated, you should see the name of your virtual environment in parentheses at the start of the line.
 
 Next, run `python3 -m pip install -r requirements.txt`. What does this do? It tells python's package manager module, `pip`, to install code packages, telling it to grab the list of code packages needed from the `requirements.txt` that is part of the Centauri repo!
 
@@ -247,7 +247,7 @@ Simply press enter on your keyboard to continue. You will be brought to the main
 
 - **System Info**: information about system uptime, number of radio communication packets sent and received, etc.
 - **Control Input**: the control input the pilot is applying via the USB-connected gamepad. Push the sticks around and move right trigger (RT) and you should see these change. *Note: as of the time of this writing, only "Rate" mode is supported, switching to "Angle" mode is not supported and does not change the flight characteristics of the quadcopter.*
-- **Drone Status**: information received from the quadcopter via its status packets it sends out while unarmed (not flying). It's battery voltage (which is then inferred into a State of Charge % below based on a 4S pack and estimate of remaining flight time), gyroscope body rates, and an estimate of pitch angle and roll angle.
+- **Drone Status**: information received from the quadcopter via its status packets it sends out while unarmed (not flying). Its battery voltage (which is then inferred into a State of Charge % below based on a 4S pack and estimate of remaining flight time), gyroscope body rates, and an estimate of pitch angle and roll angle.
 - **Drone Messages**: list of text messages the quadcopter has sent out via its "Special Packet". During various parts of operation, the quadcopter may send out some simple text messages to share its status; more on that later.
 
 Now, with our Transmitter program up and running and ready to communicate with and show messages from the quadcopter, boot up your Centauri Quadcopter! Plug in the battery. I *highly* recommend leaving your props off the first time you do this, just for safety purposes while you learn how to use this program for the first time. Within a few seconds, you should see text messages from the quadcopter begin rolling in as the quad relays its status during its boot sequence:
@@ -262,9 +262,9 @@ In the above messages shown from the quadcopter:
 - *IMU Calib OK* = IMU calibration complete.
 - *READY* = the quadcopter boot sequence is complete, it is now operational and ready to go!
 
-If you see most of these command but not all (or some are broken), no need to worry. Sometimes one may be missed by the transceiver platorm if it arrived during its own transmission of a disarm control packet for example.
+If you see most of these commands but not all (or some are broken), no need to worry. Sometimes one may be missed by the transceiver platform if it arrived during its own transmission of a disarm control packet for example.
 
-After seeing these command come through, you then should begin seeing the data in the **Drone Status** column being populated. The Transmitter Program is now received data from the quadcopter, unpacking it, and displaying it here in the dashboard. Excellent!
+After seeing these commands come through, you then should begin seeing the data in the **Drone Status** column being populated. The Transmitter Program is now receiving data from the quadcopter, unpacking it, and displaying it here in the dashboard. Excellent!
 
 Now, before we attempt a flight there are *Transmitter-side* settings that must be configured and *Quadcopter-side* settings that must be configured.
 
@@ -278,7 +278,7 @@ Before you fly, we must update the Throttle settings. The default throttle setti
 
 When it asks you what Transmitter settings you want to change, enter **1** to update the *Throttle Settings*. It will then ask you if you want to **Load Profile** or **Set Values**. Enter **1** again to load the profile I have found works best for Centauri: **idle throttle of 20%** and **max throttle of 60%**. Alternatively, you can enter **2** to enter in your own minimum and maximum range, if for example your quadcopter build is particularly light or heavy, thus needing a higher/lower max throttle.
 
-*Why would you not want to unlock 100% throttle?* It is a good question! I find restricting the maximum throttle is best for a few reasons. For one, with a 20-60% throttle range, the *takeoff throttle* needed to actually takeoff I have found is somewhere around the halfway point, ~45% throttle. Additionally, a 60% throttle with the 2,200 mAh 4S batteries I use is *plenty* of top end performance without making the quadcopter too sensitive to throttle input and thus tough to fly. Obviously, if you have more weight onboard (e.g. a larger battery), you may be best served by raising that to say 80%, or even 100%, but do so at your own risk.
+*Why would you not want to unlock 100% throttle?* It is a good question! I find restricting the maximum throttle is best for a few reasons. For one, with a 20-60% throttle range, the *takeoff throttle* needed to actually take off I have found is somewhere around the halfway point, ~45% throttle. Additionally, a 60% throttle with the 2,200 mAh 4S batteries I use is *plenty* of top end performance without making the quadcopter too sensitive to throttle input and thus tough to fly. Obviously, if you have more weight onboard (e.g. a larger battery), you may be best served by raising that to say 80%, or even 100%, but do so at your own risk.
 
 **IMPORTANT**: I highly recommend using the throttle settings profile. If you do enter in your own throttle range, double-check your work. A mistake can be catastrophic; e.g. entering in a minimum throttle setting too high that itself causes the quadcopter to ascend!
 
@@ -288,7 +288,7 @@ The example below shows this throttle range setting process:
 
 ![throttle_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5bd47302/throttle_settings.gif)
 
-Next, we will move on to configuring to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it in determining how to apply thrust to remain level. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller](../chapter5) where I go into depth explaining this!
+Next, we will move on to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it in determining how to apply thrust to remain level. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller](../chapter5) where I go into depth explaining this!
 
 Press **S** from the main page to open settings again. Enter **2** to select **Drone Settings**. Similarly to the throttle settings, you now have the option of loading a PID rate profile *or* entering in *your own* PID gains. Enter **1** to **Load PID Rate Profile**, loading in a pre-saved profile of PID gains I have found to be near-ideal to optimal flight on Centauri. 
 
@@ -333,7 +333,7 @@ Now, with your expert pilot skills trained in the simulator and the Centauri Tra
 
 Press **A** on your gamepad to arm your quadcopter. You will see under "Control Input" on the dashboard, it turn to "ARMED" in blue and the Throttle, Pitch, Roll, and Yaw inputs to also turn to blue.
 
-Your quadcopter is now armed. The Transmitter program is now sending out an updated control packet (via the Transceiver platform) at a rate of twenty times per second, encoding your gamepad inputs into a control packet. Without applying any throttle via the gamepad's right trigger, you should see the quadcopter's motors at an idle speed, the *minumum throttle* configured in the throttle settings. Gently apply some throttle and you should see the motors spin up faster in real time. 
+Your quadcopter is now armed. The Transmitter program is now sending out an updated control packet (via the Transceiver platform) at a rate of twenty times per second, encoding your gamepad inputs into a control packet. Without applying any throttle via the gamepad's right trigger, you should see the quadcopter's motors at an idle speed, the *minimum throttle* configured in the throttle settings. Gently apply some throttle and you should see the motors spin up faster in real time. 
 
 If you have props on, as you apply more and more throttle you should see the quadcopter eventually take off! From there, it should feel exactly as it does in the simulator. 😊
 
