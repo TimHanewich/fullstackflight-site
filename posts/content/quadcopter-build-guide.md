@@ -317,7 +317,7 @@ Bravo! With all the connections made, you can now test the end-to-end motor conn
 
 In the video above, you'll see I already assembled the antenna mast and attached to the rear left arm, running the U.FL to SMA cable to the top where a small 433 MHz antenna is attached. At this stage it isn't totally necessary as, even without an antenna, the HC-12 should be able to receive control commands when in close proximity to the transmitter itself. Only a few feet across a room should be doable without the antenna. 
 
-The *Centauri transmitter* is sending out control commands to the *Centauri Quadcopter* to turn the motors on ("arm" it), so be sure to follow the Transmitter build guide to get that end up and running to be able to perform this test!
+The *Centauri transmitter* is sending out control commands to the *Centauri Quadcopter* to turn the motors on ("arm" it), so be sure to follow [the Transmitter build guide](../transmitter-build-guide) to get that end up and running to be able to perform this test!
 
 ## Upper Level
 Next we move on to the upper level of the Centauri airframe, the top that will cover the electronics bay you have been working in! The upper level is quite self-explanatory: one single long piece (same dimensions as lower level), with the optional "GoPro" mount at the front, secured to the upper level via M3 screws if you want it for recording or FPV flying.
