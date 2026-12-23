@@ -398,6 +398,6 @@ And that is it! The complete *core* of the quadcopter build. You can also add th
 
 ![complete look around](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/WRwrcy4.gif)
 
-Be sure you also read the *Centauri Transmitter* build guide, a complementary guide to this one for getting your quadcopter up and running!
+Be sure you also read the [Centuari Transmitter Build Guide](../transmitter-build-guide) a complementary guide to this one for getting your quadcopter up and running!
 
 ![fly away](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/iVYgeHR.gif)
