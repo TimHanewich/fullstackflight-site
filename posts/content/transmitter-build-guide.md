@@ -14,7 +14,7 @@ We'll start with the Transmitter Carrier Board, the "secret ingredient" in the T
 
 This printed circuit board completes all necessary connections between the electrical components required in this transmitter platform.
 
-Be sure to also print the custom-designed frame for the Transmitter Carrier Board as well, shown below. You can find the `.stl` files for this [on Thingiverse]().
+Be sure to also print the custom-designed frame for the Transmitter Carrier Board as well, shown below. You can find the `.stl` files for this [on Thingiverse](https://www.thingiverse.com/thing:7458279).
 
 You can open those `.stl` files in a slicer like [Cura]() to prepare it for printing on your particular 3D printer!
 
