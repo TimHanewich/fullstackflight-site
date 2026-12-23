@@ -46,6 +46,10 @@ As you can see in the photo above, the exposed bottoms of the pins are is where 
 
 Once you have soldered that one down with the header pins aligned how you want, now go ahead and solder the remainder of the pins on the underside!
 
+![soldering_gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/4f91a698/solder_pins.gif)
+
+And once done, it should look something like this!
+
 ![solder_remainder](https://i.imgur.com/lYkXup4.png)
 
 And now, repeat this within another 20-pin strip on the other side as well:
@@ -62,7 +66,7 @@ Now, with all necessary header pins soldered to the board, slide your Raspberry 
 
 ![Build photo 3](https://i.imgur.com/n3J5sXv.png)
 
-![gif of soldering the top of the pico too]()
+![gif of soldering the top of the pico too](https://github.com/TimHanewich/fullstackflight-site/releases/download/4e99ef46/solder_pico.gif)
 
 With the Pico now soldered on, we can move onto soldering the HC-12, the radio communication module. Similarly to how you soldered the header pins of the pico to the board, break off a short strip of 5 header pins and solder them under the HC-12 like so. Alternatively, you can also directly solder the strip of 5 mins to the carrier board and slip the HC-12 over it like you did with the pico. I had this HC-12 pre-soldered sitting around so did it this way!
 
@@ -108,6 +112,8 @@ For now, you can solder down 4 placeholder wires, each being of ~12 inches or so
 
 ![Build photo 17](https://i.imgur.com/ODe3riV.png)
 
+![soldering_placeholder_wires](https://github.com/TimHanewich/fullstackflight-site/releases/download/f881f7b0/solder_wires.gif)
+
 And like before, it is very important to trim the excess length under the board; otherwise you risk a short!
 
 ![Build photo 18](https://i.imgur.com/pgouCcE.png)
@@ -129,6 +135,8 @@ Solder each placeholder wire to the appropriate pin on the CP2102.
 
 *Note: "TXD" on the board goes to "TXD" on the CP2102, and "RXD" on the board goes to "RXD" on the CP2102.*
 
+![soldering_gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/8781f7f3/solder_cp2102.gif)
+
 ![Build photo 20](https://i.imgur.com/EnQSnZr.png)
 
 After soldering the wires to the CP2102, slip the heat shrink tubing over each where the wire meets the pin.
@@ -137,11 +145,11 @@ After soldering the wires to the CP2102, slip the heat shrink tubing over each w
 
 And then use a lighter to apply heat, shrinking the tubing.
 
-![lighter to shrink gif]()
+![lighter to shrink gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/8f4b21d2/lighter.gif)
 
 You can use some small 4-inch zip ties to hold the wires together, organizing them.
 
-![using zip ties gif]()
+![using zip ties gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/4ca2cfe2/zip_ties.gif)
 
 At this point you can **screw the carrier board to the 3D printed frame** using four M2 screws.
 
