@@ -238,7 +238,7 @@ Simply press enter on your keyboard to continue. You will be brought to the main
 - **Drone Status**: information received from the quadcopter via its status packets it sends out while unarmed (not flying). It's battery voltage (which is then inferred into a State of Charge % below based on a 4S pack and estimate of remaining flight time), gyroscope body rates, and an estimate of pitch angle and roll angle.
 - **Drone Messages**: list of text messages the quadcopter has sent out via its "Special Packet". During various parts of operation, the quadcopter may send out some simple text messages to share its status; more on that later.
 
-Now, with our Transmitter program up and running and ready to communicate with and show messages from the quadcopter, boot up your Centauri Quadcopter! Plug in the battery. Within a few seconds, you should see text messages from the quadcopter begin rolling in as the quad relays its status during its boot sequence:
+Now, with our Transmitter program up and running and ready to communicate with and show messages from the quadcopter, boot up your Centauri Quadcopter! Plug in the battery. I *highly* recommend leaving your props off the first time you do this, just for safety purposes while you learn how to use this program for the first time. Within a few seconds, you should see text messages from the quadcopter begin rolling in as the quad relays its status during its boot sequence:
 
 ![boot_quad](https://github.com/TimHanewich/fullstackflight-site/releases/download/bee50a73/boot_quad.gif)
 
@@ -253,3 +253,23 @@ In the above messages shown from the quadcopter:
 If you see most of these command but not all (or some are broken), no need to worry. Sometimes one may be missed by the transceiver platorm if it arrived during its own transmission of a disarm control packet for example.
 
 After seeing these command come through, you then should begin seeing the data in the **Drone Status** column being populated. The Transmitter Program is now received data from the quadcopter, unpacking it, and displaying it here in the dashboard. Excellent!
+
+Now, before we attempt a flight there are *Transmitter-side* settings that must be configured and *Quadcopter-side* settings that must be configured.
+
+First, we'll adjust the Transmitter-side settings. Press **S** on your keyboard to open the settings menu. The settings menu page will ask you which settings you want to configure. Enter **1** to update Transmitter Settings.
+
+It will print the current transmitter-side settings: the throttle settings and battery settings.
+- **Throttle Settings**: you can use this to constrain the *actual* transmitted throttle within a specific range, proportionally calculated based on the throttle you apply on the gamepad. For example, you pressing the throttle trigger in 100% can be inferred as only 60% throttle sent out by the transmitter.
+- **Battery Settings**: you can enter in info about the battery onboard the Centauri Quadcopter that is later used by the Transmitter dashboard to estimate the state of charge (as a percentage) of the battery and flight time remaining based on known power draw. This is only informational and does not impact flight dynamics at all.
+
+Before you fly, we must update the Throttle settings. The default throttle settings are a minimum throttle of 8% (it will idle at 8% throttle with no throttle input when armed) and maximum of 25% (if you press the throttle in at 100%, it will really only broadcast a maximum of 25% throttle). 8% is roughly the minimum throttle to actually get the motors to spin (anything below may not be enough to even spin them), while 25% is not even enough to lift off given the quadcopter's weight. This 8-25% range is the default just for safety reasons, allowing you to verify that the motors *do* spin and verify you see them spin faster when applying more throttle *without* actually seeing it take off!
+
+When it asks you what Transmitter settings you want to change, enter **1** to update the *Throttle Settings*. It will then ask you if you want to **Load Profile** or **Set Values**. Enter **1** again to load the profile I have found works best for Centauri: **idle throttle of 20%** and **max throttle of 60%**. Alternatively, you can enter **2** to enter in your own minimum and maximum range, if for example your quadcopter build is particularly light or heavy, thus needing a higher/lower max throttle.
+
+*Why would you not want to unlock 100% throttle?* It is a good question! I find restricting the maximum throttle is best for a few reasons. For one, with a 20-60% throttle range, the *takeoff throttle* needed to actually takeoff I have found is somewhere around the halfway point, ~45% throttle. Additionally, a 60% throttle with the 2,200 mAh 4S batteries I use is *plenty* of top end performance without making the quadcopter too sensitive to throttle input and thus tough to fly. Obviously, if you have more weight onboard (e.g. a larger battery), you may be best served by raising that to say 80%, or even 100%, but do so at your own risk.
+
+After you either load the throttle profile or enter in your own throttle range settings, you should see it print back out the settings again, this time with the updated range. Continuously select "Return" out of the options to return back until you reach the *Centauri Control* page again.
+
+The example below shows this throttle range setting process:
+
+![throttle_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5bd47302/throttle_settings.gif)
