@@ -16,7 +16,7 @@ This printed circuit board completes all necessary connections between the elect
 
 Be sure to also print the custom-designed frame for the Transmitter Carrier Board as well, shown below. You can find the `.stl` files for this [on Thingiverse](https://www.thingiverse.com/thing:7458279).
 
-You can open those `.stl` files in a slicer like [Cura]() to prepare it for printing on your particular 3D printer!
+You can open those `.stl` files in a slicer like [Cura](https://ultimaker.com/software/ultimaker-cura/) to prepare it for printing on your particular 3D printer!
 
 ![cura](https://i.imgur.com/zRULLsM.png)
 
