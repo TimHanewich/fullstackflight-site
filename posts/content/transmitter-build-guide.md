@@ -170,7 +170,7 @@ Before you move on to the next step, you will need to ensure you have done three
 
 With Thonny open, go to **Tools > Interpreter Dropdown** and select the item that has something like "Board CDC" in it. You'll see something like this on Windows, likely something different on a Linux device. If you are *not* seeing a "Board CDC" device listed, but your pico *is* USB-connected, it is potentially because you have not yet flashed MicroPython to your Pico; see step 1 in the list above.
 
-With the board connected, navigate to the folder that contains the `main.py` and `HC12.py` files from step 2 above. Select both (hold down Ctrl), right click, and click "Upload to /". This will send both over to the Pico. Once completed, you should see them appear in the bottom left pane that shows what code files are onboard the pico.
+With the board connected, navigate to the folder that contains the `main.py` and `HC12.py` files from step 3 above. Select both (hold down Ctrl), right click, and click "Upload to /". This will send both over to the Pico. Once completed, you should see them appear in the bottom left pane that shows what code files are onboard the pico.
 
 ![thonny flash](https://github.com/TimHanewich/fullstackflight-site/releases/download/bf4075b4/thonny_trimmed.gif)
 
@@ -288,7 +288,7 @@ The example below shows this throttle range setting process:
 
 ![throttle_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5bd47302/throttle_settings.gif)
 
-Next, we will move on to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it in determining how to apply thrust to remain level. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller](../chapter5) where I go into depth explaining this!
+Next, we will move on to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it determine how to adjust motor thrust to control its rotation rates. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller](../chapter5) where I go into depth explaining this!
 
 Press **S** from the main page to open settings again. Enter **2** to select **Drone Settings**. Similarly to the throttle settings, you now have the option of loading a PID rate profile *or* entering in *your own* PID gains. Enter **1** to **Load PID Rate Profile**, loading in a pre-saved profile of PID gains I have found to be near-ideal to optimal flight on Centauri. 
 
