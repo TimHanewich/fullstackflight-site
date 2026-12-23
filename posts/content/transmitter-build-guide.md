@@ -148,3 +148,108 @@ Attach the u.FL to SMA 6-inch cable to the HC-12. Thread the SMA port through th
 Brilliant! Now you can use a USB cable to plug in the Pico to your computer, preparing to flash the transceiver platform firmware to it.
 
 ![Build photo 24](https://i.imgur.com/JwQ6zdz.png)
+
+We'll use Thonny to flash its firmware code to it. Thonny is a lightweight IDE that provides the helpful capability of interfacing with a MicroPython-connected device to send code files to it. 
+
+Before you move on to the next step, you will need to ensure you have done three things:
+1. Flash MicroPython to your Raspberry Pi Pico. Follow [the steps here](https://www.raspberrypi.com/documentation/microcontrollers/micropython.html) for the particular pico you have to do that.
+2. Install Thonny from [here](https://thonny.org/).
+3. Save [these two files](https://github.com/TimHanewich/centauri/tree/master/components/transmitter/transceiver/src) (`main.py` and `HC12.py`) to your machine. This is the code that will be loaded onto the pico. The easiest was is a `git clone` of the repo itself, but you can also copy + paste the contents of both to a `main.py` and `HC12.py` file you made on your computer if that is easier.
+
+With Thonny open, go to **Tools > Interpreter Dropdown** and select the item that has something like "Board CDC" in it. You'll see something like this on Windows, likely something different on a Linux device. If you are *not* seeing a "Board CDC" device listed, but your pico *is* USB-connected, it is potentially because you have not yet flashed MicroPython to your Pico; see step 1 in the list above.
+
+With the board connected, navigate to the folder that contains the `main.py` and `HC12.py` files from step 2 above. Select both (hold down Ctrl), right click, and click "Upload to /". This will send both over to the Pico. Once completed, you should see them appear in the bottom left pane that shows what code files are onboard the pico.
+
+![thonny flash](https://github.com/TimHanewich/fullstackflight-site/releases/download/bf4075b4/thonny_trimmed.gif)
+
+Great, now the Centauri Transceiver code is onboard the pico ready to go! `main.py` will fire right away as soon as the pico gains power in the future. 
+
+Next, we're ready to boot it up and use it! Plug the CP2102 USB into your computer.
+
+![plug in](https://github.com/TimHanewich/fullstackflight-site/releases/download/6bd65d1d/plug_in.gif)
+
+Upon receiving power, the pico on the Transceiver Platform will use its onboard LED to indicate status:
+- **Solid**: it is operating correctly.
+- **Pulsing**: this is its error pattern, indicating something went wrong.
+
+If you see pulsing LED, troubleshoot the issue. The good news is the pico *is* receiving power and the onboard code *is* running. Ensure both code files (`main.py` *and* `HC12.py` are onboard). If `HC12.py` is not loaded as well, this error may happen. Alternatively, I've seen this error happening in my own experiences due to the HC12 either not being connected or not responding to a configuration request by the pico (adjusting its settings). Ensure all header pins of both the pico and the HC12 are soldered correctly and no shorts exist.
+
+With a confirmed solid LED, screw in your 433 MHz antenna!
+
+![antenna](https://github.com/TimHanewich/fullstackflight-site/releases/download/36b72f6e/screw_in.gif)
+
+Note: you may find that, even without an antenna, the transceiver platform will still operate and send out/receive data within a short range. This may be fine for testing, but I do not recommend operating it without an antenna. Radio transmitters without an antenna are known to fry when an antenna is not present as the energy being exerted is not being channeled by an antenna. The HC12 operates at low power and is rather durable, but I still recommend always screwing in an antenna when operating just to extend the life of the HC12.
+
+And now, plug in your USB-connected gamepad! I recommend using an [Xbox controller]() like I have here, though you may be able to use another gamepad you have laying around, though I can't confirm as I haven't tested each one.
+
+![plug in xbox](https://github.com/TimHanewich/fullstackflight-site/releases/download/7454c3f1/xbox_plug_in.gif)
+
+Great! Now the necessary hardware is plugged in to the computer that will be running the Centauri Transmitter program: the Transceiver Platform, allowing it to communicate over the 433 MHz radio band with the Centauri Quadcopter, and the gamepad, allowing the pilot to input their control commands.
+
+Now we can move on to *running* the Centauri Transmitter program on the laptop. First step is to get the Centauri Transmitter program code (Python-based) on your machine! Assuming you have [git](https://git-scm.com/) installed, you can simply run `git clone https://github.com/TimHanewich/centauri` to copy down the full Centauri code repo to your machine.
+
+![git clone](https://github.com/TimHanewich/fullstackflight-site/releases/download/b16c18b1/git_clone.gif)
+
+If you do *not* have git installed (and don't want to install it), no worries; you can grab the full repository manually by visiting [the repo on GitHub](https://github.com/TimHanewich/centauri), clicking the green "Code" button, and clicking "Download ZIP".
+
+![manual](https://i.imgur.com/uUJR1nD.png)
+
+With the repo cloned, navigate (using `cd` command) to the Transmitter's source code folder by runnning `cd centauri/components/transmitter/PC/src/`
+
+![navigate](https://github.com/TimHanewich/fullstackflight-site/releases/download/1ccd2636/cd.gif)
+
+For the next step, you will need to have Python installed. Python is so common it very well may already be installed, but if not, [install Python](https://www.python.org/downloads/).
+
+Create a new *python virtual environment* in which all necessary code libraries to run the Centauri Transmitter will be added (there are only a handful) by running `python3 -m venv myvenv`. 
+
+What does this command do? It runs Python's `venv` module (virtual environment management) and creates a new virtual environment named `myvenv` in the folder you are in right now. You are welcome to name the virtual environment anything else, but note your commands in the following steps must be adjusted to use this new name instead of `myvenv`. This command may take a moment.
+
+![venv](https://github.com/TimHanewich/fullstackflight-site/releases/download/ad7d4157/venv.gif)
+
+Next, we will *activate* the new virtual environment so we can install the necessary packages into it. 
+- **On Linux** (I am using in these gifs): run `source myvenv/bin/activate`
+- **On Windows**: run `myvenv\Scripts\activate` (works on Command Prompt and PowerShell)
+
+Like is shown in the example below, once activated, you should see the name of your virtual environment in paranthesis at the start of the line.
+
+Next, run `python3 -m pip install -r requirements.txt`. What does this do? It tells python's package manager module, `pip`, to install code packages, telling it to grab the list of code packages needed from the `requirements.txt` that is part of the Centauri repo!
+
+![venv_install](https://github.com/TimHanewich/fullstackflight-site/releases/download/aff9f809/install.gif)
+
+Installing necessary packages may take a moment or two. After it completes, simply run `deactivate` to *deactivate* (step out of) your virtual environment:
+
+![deactivate](https://i.imgur.com/5mO2ha7.png)
+
+**Now we are ready to run the Centauri Transmitter program**! Run the Transmitter program's `main.py` script *through* the virtual environment.
+
+- **On Linux (my example)**: run `sudo myvenv/bin/python3 main.py`. (root permissions are necessary due to the `keyboard` module used to detect keyboard input)
+- **On Windows**: run `myvenv\Scripts\python main.py`.
+
+The Centauri Transmitter program will boot up, run a CPU benchmark test, set up controller integration, validate the Centauri Transceiver platform is USB-connected and operational, and then wait for your input to continue once all checks have passed.
+
+![run](https://github.com/TimHanewich/fullstackflight-site/releases/download/6c9e8f2b/run.gif)
+
+Simply press enter on your keyboard to continue. You will be brought to the main page, the *Centauri Control* page. This is the dashboard-like interface that is used to fly the Centauri quadcopter. It depicts information from various sources:
+
+![dashboard](https://i.imgur.com/kBvlO2i.png)
+
+- **System Info**: information about system uptime, number of radio communication packets sent and received, etc.
+- **Control Input**: the control input the pilot is applying via the USB-connected gamepad. Push the sticks around and move right trigger (RT) and you should see these change. *Note: as of the time of this writing, only "Rate" mode is supported, switching to "Angle" mode is not supported and does not change the flight characteristics of the quadcopter.*
+- **Drone Status**: information received from the quadcopter via its status packets it sends out while unarmed (not flying). It's battery voltage (which is then inferred into a State of Charge % below based on a 4S pack and estimate of remaining flight time), gyroscope body rates, and an estimate of pitch angle and roll angle.
+- **Drone Messages**: list of text messages the quadcopter has sent out via its "Special Packet". During various parts of operation, the quadcopter may send out some simple text messages to share its status; more on that later.
+
+Now, with our Transmitter program up and running and ready to communicate with and show messages from the quadcopter, boot up your Centauri Quadcopter! Plug in the battery. Within a few seconds, you should see text messages from the quadcopter begin rolling in as the quad relays its status during its boot sequence:
+
+![boot_quad](https://github.com/TimHanewich/fullstackflight-site/releases/download/bee50a73/boot_quad.gif)
+
+In the above messages shown from the quadcopter:
+- *HC12 OK* = the HC12 is confirmed to be connected, is communicating, and configuring it was successful. Communication is now good to go.
+- *IMU CON* = the onboard IMU (MPU-6050) is confirmed to be connected, communication with it is working.
+- *IMU SET* = the onboard IMU has been configured and confirmed its configuration settings were successful.
+- *IMU Cal...* = IMU calibration is about to take place. You will see this message appear just before the quadcopter begins a 3-second calibration of the IMU, observing its resting values to estimate bias. **VERY IMPORTANT: DO NOT touch your quadcopter during this. Leave it on the ground, untouched, and completely still**.
+- *IMU Calib OK* = IMU calibration complete.
+- *READY* = the quadcopter boot sequence is complete, it is now operational and ready to go!
+
+If you see most of these command but not all (or some are broken), no need to worry. Sometimes one may be missed by the transceiver platorm if it arrived during its own transmission of a disarm control packet for example.
+
+After seeing these command come through, you then should begin seeing the data in the **Drone Status** column being populated. The Transmitter Program is now received data from the quadcopter, unpacking it, and displaying it here in the dashboard. Excellent!
