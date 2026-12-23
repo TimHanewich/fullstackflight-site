@@ -4,7 +4,7 @@ title: 'Centauri Transmitter Build Guide'
 description: 'A step-by-step guide for building and using the Centauri Transmitter'
 ---
 
-# Centauri Transmitter: Build Guide
+# Centauri Transmitter Build Guide
 
 Acquire the necessary Centauri Transmitter Kit from the shop, as this kit contains everything you will need to put together the *Transmitter Platform* that will be USB-attached to your computer, acting as the control interface that the pilot uses to communicate with your *Centauri Quadcopter*.
 
@@ -16,9 +16,14 @@ This printed circuit board completes all necessary connections between the elect
 
 Be sure to also print the custom-designed frame for the Transmitter Carrier Board as well, shown below. You can find the `.stl` files for this [on Thingiverse]().
 
+You can open those `.stl` files in a slicer like [Cura]() to prepare it for printing on your particular 3D printer!
+
+![cura](https://i.imgur.com/zRULLsM.png)
+
+And when finished, it should look something like this.
+
 ![3d print](https://i.imgur.com/WMfH8Ed.jpeg)
 
-## Solder the Pico on
 Step by step, we'll solder each electrical component onto the carrier board, starting first with the Raspberry Pi Pico, the "brain" of this transmitter platform. We'll do so by first soldering **male header pins** into the carrier board.
 
 Place your carrier board in a pair of helping hands, held like so:
