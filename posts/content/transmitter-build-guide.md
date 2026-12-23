@@ -6,6 +6,14 @@ description: 'A step-by-step guide for building and using the Centauri Transmitt
 
 # Centauri Transmitter Build Guide
 
+Welcome to the *Centauri Transmitter* build! This guide walks you step by step through assembling the USB-connected transceiver platform, loading its Raspberry Pi Pico firmware, and setting up the transmitter software on your computer.
+
+Centauri is the open-source drone ecosystem behind *Full Stack Flight*, built around a simple idea: **learn the whole drone, not just fly the drone.** Here you'll see how a gamepad, computer, and radio work together to send pilot commands to the quadcopter and receive telemetry back.
+
+Expect some 3D printing, soldering, software setup, and troubleshooting along the way. Take your time, double-check your connections, and keep the quadcopter's propellers off during initial testing. Let's go!
+
+## Acquire Necessary Components
+
 Acquire the necessary Centauri Transmitter Kit from the shop, as this kit contains everything you will need to put together the *Transmitter Platform* that will be USB-attached to your computer, acting as the control interface that the pilot uses to communicate with your *Centauri Quadcopter*.
 
 We'll start with the Transmitter Carrier Board, the key component in the Transmitter:
