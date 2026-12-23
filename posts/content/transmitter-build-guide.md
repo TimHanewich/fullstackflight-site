@@ -268,8 +268,71 @@ When it asks you what Transmitter settings you want to change, enter **1** to up
 
 *Why would you not want to unlock 100% throttle?* It is a good question! I find restricting the maximum throttle is best for a few reasons. For one, with a 20-60% throttle range, the *takeoff throttle* needed to actually takeoff I have found is somewhere around the halfway point, ~45% throttle. Additionally, a 60% throttle with the 2,200 mAh 4S batteries I use is *plenty* of top end performance without making the quadcopter too sensitive to throttle input and thus tough to fly. Obviously, if you have more weight onboard (e.g. a larger battery), you may be best served by raising that to say 80%, or even 100%, but do so at your own risk.
 
+**IMPORTANT**: I highly recommend using the throttle settings profile. If you do enter in your own throttle range, double-check your work. A mistake can be catastrophic; e.g. entering in a minimum throttle setting too high that itself causes the quadcopter to ascend!
+
 After you either load the throttle profile or enter in your own throttle range settings, you should see it print back out the settings again, this time with the updated range. Continuously select "Return" out of the options to return back until you reach the *Centauri Control* page again.
 
 The example below shows this throttle range setting process:
 
 ![throttle_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5bd47302/throttle_settings.gif)
+
+Next, we will move on to configuring to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it in determining how to apply thrust to remain level. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller]() where I go into depth explaining this!
+
+Press **S** from the main page to open settings again. Enter **2** to select **Drone Settings**. Similarly to the throttle settings, you now have the option of loading a PID rate profile *or* entering in *your own* PID gains. Enter **1** to **Load PID Rate Profile**, loading in a pre-saved profile of PID gains I have found to be near-ideal to optimal flight on Centauri. 
+
+*Note: entering in your own PID rates is only recommended to advanced users that know what they're doing when it comes to PID tuning. PID tuning (refining PID values) is very challenging and also potentially dangerous. I highly recommend using my pre-tested and validated PID rates that I have confirmed work well on the Centauri platform, as long as your quadcopter (mostly) build matches the stock build without any wild changes in weight distribution.*
+
+After you enter **1** to load in the PID rate profile, you will see it re-print the PID settings it is now configured with. At this point, these PID settings have *not* made it over to the quadcopter yet - they're ready to be sent out to it! Next, enter in **4** to send these PID settings over to the quadcopter.
+
+You will see the Transmitter program make an attempt to send over a **Settings Update Packet** to the quadcopter with these PID rates. It will send them out, wait a few moments, and then check if the Centauri quadcopter *sent back* a confirmation it has received those PID rates and is now using them. Usually this works on the first attempt, but sometimes it won't in the case of the quadcopter transmitting a status packet at this exact moment. If it does not work the first time, it will retry nine more times before giving up and reporting back it hasn't worked. Otherwise, it will confirm the PID settings were sent successfully and the quadcopter confirmed receipt!
+
+Press enter to continue, then select "Return" from the dialogs until you are returned back to the main *Centauri Control* page.
+
+The example below shows the PID-flashing process.
+
+![pid_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5c66e7b9/pid_settings.gif)
+
+And now, one last safety check! Before arming your quadcopter (do *not* press "A" on the gamepad yet, as that will arm it), move around the left stick, the right stick, and the right trigger.
+
+The graphic from [the Centauri Flight Simulator]() below shows the basic control scheme
+
+![controller](https://github.com/TimHanewich/fullstackflight-site/releases/download/a2931d18/xbox.png)
+
+- **Left Stick X axis**: roll adjustment
+- **Left Stick Y axis**: pitch adjustment
+- **Right Stick X axis**: yaw adjustment
+- **Right Trigger**: throttle
+- **A**: arm
+- **B**: disarm
+
+Move the **left stick**, **right stick**, and **right trigger** around, observing the read inputs of the controller change in the dashboard, confirming the Transmitter program is reading your inputs correctly.
+
+![check_controller](https://github.com/TimHanewich/fullstackflight-site/releases/download/944cf879/check_controller.gif)
+
+Once you verify your controller inputs are being read correctly, we are now ready to take off for the first time...
+
+**IMPORTANT! Before flying your Centauri quadcopter in real life, I HIGHLY recommend first practicing on the Centauri Flight Simulator to get a feel for what it is like to control Centauri.** The flight simulator feels *extremely accurate* to what it is like flying the real thing in real life and will allow you to understand how to control a rate-controlled quadcopter like Centauri using the gamepad. 
+
+Visit [the Centauri Flight Simulator]() to practice before flying - all you have to do is plug in your gamepad!
+
+![sim_example](https://github.com/TimHanewich/fullstackflight-site/releases/download/94fd3929/simulator_demo.gif)
+
+Now, with your expert pilot skills trained in the simulator and the Centauri Transmitter and Centauri Quadcopter configured, you are ready to arm your quadcopter and take flight! (unless you are first testing with props off)
+
+Press **A** on your gamepad to arm your quadcopter. You will see under "Control Input" on the dashboard, it turn to "ARMED" in blue and the Throttle, Pitch, Roll, and Yaw inputs to also turn to blue.
+
+Your quadcopter is now armed. The Transmitter program is now sending out an updated control packet (via the Transceiver platform) at a rate of twenty times per second, encoding your gamepad inputs into a control packet. Without applying any throttle via the gamepad's right trigger, you should see the quadcopter's motors at an idle speed, the *minumum throttle* configured in the throttle settings. Gently apply some throttle and you should see the motors spin up faster in real time. 
+
+If you have props on, as you apply more and more throttle you should see the quadcopter eventually take off! From there, it should feel exactly as it does in the simulator. 😊
+
+When you finish your flight, fly your quadcopter somewhere low to the ground, above a soft area such as a low grassy patch or a towel. With it ~6-12 inches above the ground, hovering, press **B** on your gamepad to cut the power; this will instantly turn your Transmitter program from "armed" mode to "unarmed" mode, which will immediately begin sending out a "0% throttle" packet over and over at a rate of two packets per second, telling the quadcopter to cut power. Your quadcopter's motors will stop spinning and it will fall to the ground - as long as you were hovering just over the ground, a small fall and bump should be fine!
+
+The onboard video below shows one of my end-to-end flights!
+
+https://www.youtube.com/watch?v=_sjE6yqf4HU
+
+After your flight is over and you are done flying, first unplug the Centauri Quadcopter's battery, cutting power. Approach it carefully with safety precautions (glasses/goggles) and gloves and then unplug its power.
+
+And finally, to close out of the Transmitter program running on your computer, simply enter `Ctrl + C` on your keyboard to kill the Python program:
+
+![close](https://github.com/TimHanewich/fullstackflight-site/releases/download/90317d8c/close.gif)
