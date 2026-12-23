@@ -22,6 +22,8 @@ We'll start with the Transmitter Carrier Board, the key component in the Transmi
 
 This printed circuit board completes all necessary connections between the electrical components required in this transmitter platform.
 
+## 3D Printing
+
 Be sure to also print the custom-designed frame for the Transmitter Carrier Board as well, shown below. You can find the `.stl` files for this [on Thingiverse](https://www.thingiverse.com/thing:7458279).
 
 You can open those `.stl` files in a slicer like [Cura](https://ultimaker.com/software/ultimaker-cura/) to prepare it for printing on your particular 3D printer!
@@ -31,6 +33,8 @@ You can open those `.stl` files in a slicer like [Cura](https://ultimaker.com/so
 And when finished, it should look something like this.
 
 ![3d print](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/WMfH8Ed.jpeg)
+
+## Carrier Board Assembly
 
 Step by step, we'll solder each electrical component onto the carrier board, starting first with the Raspberry Pi Pico, the "brain" of this transmitter platform. We'll do so by first soldering **male header pins** into the carrier board.
 
@@ -112,6 +116,8 @@ Follow a very similar process for the ferrite bead! The image below shows the so
 
 Nice work! Now all electrical components are soldered to the board.
 
+## Connect the USB Adapter
+
 Next, we will solder in the communication connection wires that allow the PC (via USB) to communicate with this platform. You can see in the photo below, there are four remaining pads that will be soldered directly to the CP2102's pins.
 
 ![Build photo 16](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/Vcf1ile.png)
@@ -159,11 +165,15 @@ You can use some small 4-inch zip ties to hold the wires together, organizing th
 
 ![using zip ties gif](https://github.com/TimHanewich/fullstackflight-site/releases/download/4ca2cfe2/zip_ties.gif)
 
+## Mount the Board and Antenna
+
 At this point you can **screw the carrier board to the 3D printed frame** using four M2 screws.
 
 Attach the u.FL to SMA 6-inch cable to the HC-12. Thread the SMA port through the top of the 3D-printed antenna base, using the screw from the package to secure it to the base. Then use the three M3 screws to secure the 3D-printed antenna base to the platform.
 
 ![Build photo 23](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/B3Utei3.png)
+
+## Flash the Transceiver Firmware
 
 Brilliant! Now you can use a USB cable to plug in the Pico to your computer, preparing to flash the transceiver platform firmware to it.
 
@@ -183,6 +193,8 @@ With the board connected, navigate to the folder that contains the `main.py` and
 ![thonny flash](https://github.com/TimHanewich/fullstackflight-site/releases/download/bf4075b4/thonny_trimmed.gif)
 
 Great, now the Centauri Transceiver code is onboard the pico ready to go! `main.py` will fire right away as soon as the pico gains power in the future. 
+
+## Connect and Test the Hardware
 
 Next, we're ready to boot it up and use it! Plug the CP2102 USB into your computer.
 
@@ -205,6 +217,8 @@ And now, plug in your USB-connected gamepad! I recommend using an [Xbox controll
 ![plug in xbox](https://github.com/TimHanewich/fullstackflight-site/releases/download/7454c3f1/xbox_plug_in.gif)
 
 Great! Now the necessary hardware is plugged in to the computer that will be running the Centauri Transmitter program: the Transceiver Platform, allowing it to communicate over the 433 MHz radio band with the Centauri Quadcopter, and the gamepad, allowing the pilot to input their control commands.
+
+## Set Up the Transmitter Software
 
 Now we can move on to *running* the Centauri Transmitter program on the laptop. First step is to get the Centauri Transmitter program code (Python-based) on your machine! Assuming you have [git](https://git-scm.com/) installed, you can simply run `git clone https://github.com/TimHanewich/centauri` to copy down the full Centauri code repo to your machine.
 
@@ -240,6 +254,8 @@ Installing necessary packages may take a moment or two. After it completes, simp
 
 ![deactivate](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/5mO2ha7.png)
 
+## Run the Transmitter
+
 **Now we are ready to run the Centauri Transmitter program**! Run the Transmitter program's `main.py` script *through* the virtual environment.
 
 - **On Linux (my example)**: run `sudo myvenv/bin/python3 main.py`. (root permissions are necessary due to the `keyboard` module used to detect keyboard input)
@@ -258,6 +274,8 @@ Simply press enter on your keyboard to continue. You will be brought to the main
 - **Drone Status**: information received from the quadcopter via its status packets it sends out while unarmed (not flying). Its battery voltage (which is then inferred into a State of Charge % below based on a 4S pack and estimate of remaining flight time), gyroscope body rates, and an estimate of pitch angle and roll angle.
 - **Drone Messages**: list of text messages the quadcopter has sent out via its "Special Packet". During various parts of operation, the quadcopter may send out some simple text messages to share its status; more on that later.
 
+## Connect the Quadcopter
+
 Now, with our Transmitter program up and running and ready to communicate with and show messages from the quadcopter, boot up your Centauri Quadcopter! Plug in the battery. I *highly* recommend leaving your props off the first time you do this, just for safety purposes while you learn how to use this program for the first time. Within a few seconds, you should see text messages from the quadcopter begin rolling in as the quad relays its status during its boot sequence:
 
 ![boot_quad](https://github.com/TimHanewich/fullstackflight-site/releases/download/bee50a73/boot_quad.gif)
@@ -273,6 +291,8 @@ In the above messages shown from the quadcopter:
 If you see most of these commands but not all (or some are broken), no need to worry. Sometimes one may be missed by the transceiver platform if it arrived during its own transmission of a disarm control packet for example.
 
 After seeing these commands come through, you then should begin seeing the data in the **Drone Status** column being populated. The Transmitter Program is now receiving data from the quadcopter, unpacking it, and displaying it here in the dashboard. Excellent!
+
+## Configure Transmitter Settings
 
 Now, before we attempt a flight there are *Transmitter-side* settings that must be configured and *Quadcopter-side* settings that must be configured.
 
@@ -296,6 +316,8 @@ The example below shows this throttle range setting process:
 
 ![throttle_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5bd47302/throttle_settings.gif)
 
+## Configure Quadcopter Settings
+
 Next, we will move on to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it determine how to adjust motor thrust to control its rotation rates. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller](../chapter5) where I go into depth explaining this!
 
 Press **S** from the main page to open settings again. Enter **2** to select **Drone Settings**. Similarly to the throttle settings, you now have the option of loading a PID rate profile *or* entering in *your own* PID gains. Enter **1** to **Load PID Rate Profile**, loading in a pre-saved profile of PID gains I have found to be near-ideal to optimal flight on Centauri. 
@@ -311,6 +333,8 @@ Press enter to continue, then select "Return" from the dialogs until you are ret
 The example below shows the PID-flashing process.
 
 ![pid_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5c66e7b9/pid_settings.gif)
+
+## Check Controller Inputs
 
 And now, one last safety check! Before arming your quadcopter (do *not* press "A" on the gamepad yet, as that will arm it), move around the left stick, the right stick, and the right trigger.
 
@@ -328,6 +352,8 @@ The graphic from [the Centauri Flight Simulator](../../simulator) below shows th
 Move the **left stick**, **right stick**, and **right trigger** around, observing the read inputs of the controller change in the dashboard, confirming the Transmitter program is reading your inputs correctly.
 
 ![check_controller](https://github.com/TimHanewich/fullstackflight-site/releases/download/944cf879/check_controller.gif)
+
+## Practice and Fly!
 
 Once you verify your controller inputs are being read correctly, we are now ready to take off for the first time...
 
