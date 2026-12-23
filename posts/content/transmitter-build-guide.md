@@ -192,7 +192,7 @@ With a confirmed solid LED, screw in your 433 MHz antenna!
 
 Note: you may find that, even without an antenna, the transceiver platform will still operate and send out/receive data within a short range. This may be fine for testing, but I do not recommend operating it without an antenna. Radio transmitters without an antenna are known to fry when an antenna is not present as the energy being exerted is not being channeled by an antenna. The HC12 operates at low power and is rather durable, but I still recommend always screwing in an antenna when operating just to extend the life of the HC12.
 
-And now, plug in your USB-connected gamepad! I recommend using an [Xbox controller]() like I have here, though you may be able to use another gamepad you have laying around, though I can't confirm as I haven't tested each one.
+And now, plug in your USB-connected gamepad! I recommend using an [Xbox controller](https://amzn.to/4wUxGlE) like I have here, though you may be able to use another gamepad you have laying around, though I can't confirm as I haven't tested each one.
 
 ![plug in xbox](https://github.com/TimHanewich/fullstackflight-site/releases/download/7454c3f1/xbox_plug_in.gif)
 
@@ -288,7 +288,7 @@ The example below shows this throttle range setting process:
 
 ![throttle_settings](https://github.com/TimHanewich/fullstackflight-site/releases/download/5bd47302/throttle_settings.gif)
 
-Next, we will move on to configuring to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it in determining how to apply thrust to remain level. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller]() where I go into depth explaining this!
+Next, we will move on to configuring to configuring the quadcopter-side settings, primarily consisting of the **PID gains**! "PID gains" are basically a set of weights the quadcopter applies to internal math that helps it in determining how to apply thrust to remain level. If you'd like to learn more about PID gains, visit [the write up about the Centauri Flight Controller](../chapter5) where I go into depth explaining this!
 
 Press **S** from the main page to open settings again. Enter **2** to select **Drone Settings**. Similarly to the throttle settings, you now have the option of loading a PID rate profile *or* entering in *your own* PID gains. Enter **1** to **Load PID Rate Profile**, loading in a pre-saved profile of PID gains I have found to be near-ideal to optimal flight on Centauri. 
 
@@ -306,7 +306,7 @@ The example below shows the PID-flashing process.
 
 And now, one last safety check! Before arming your quadcopter (do *not* press "A" on the gamepad yet, as that will arm it), move around the left stick, the right stick, and the right trigger.
 
-The graphic from [the Centauri Flight Simulator]() below shows the basic control scheme
+The graphic from [the Centauri Flight Simulator](../../simulator) below shows the basic control scheme
 
 ![controller](https://github.com/TimHanewich/fullstackflight-site/releases/download/a2931d18/xbox.png)
 
@@ -325,7 +325,7 @@ Once you verify your controller inputs are being read correctly, we are now read
 
 **IMPORTANT! Before flying your Centauri quadcopter in real life, I HIGHLY recommend first practicing on the Centauri Flight Simulator to get a feel for what it is like to control Centauri.** The flight simulator feels *extremely accurate* to what it is like flying the real thing in real life and will allow you to understand how to control a rate-controlled quadcopter like Centauri using the gamepad. 
 
-Visit [the Centauri Flight Simulator]() to practice before flying - all you have to do is plug in your gamepad!
+Visit [the Centauri Flight Simulator](../../simulator) to practice before flying - all you have to do is plug in your gamepad!
 
 ![sim_example](https://github.com/TimHanewich/fullstackflight-site/releases/download/94fd3929/simulator_demo.gif)
 
