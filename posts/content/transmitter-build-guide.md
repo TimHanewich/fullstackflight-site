@@ -8,7 +8,7 @@ description: 'A step-by-step guide for building and using the Centauri Transmitt
 
 Acquire the necessary Centauri Transmitter Kit from the shop, as this kit contains everything you will need to put together the *Transmitter Platform* that will be USB-attached to your computer, acting as the control interface that the pilot uses to communicate with your *Centauri Quadcopter*.
 
-We'll start with the Transmitter Carrier Board, the "secret ingredient" in the Transmitter:
+We'll start with the Transmitter Carrier Board, the key component in the Transmitter:
 
 ![PCB](https://github.com/TimHanewich/fullstackflight-site/releases/download/ebda2251/qVmFbOf.jpeg)
 
