@@ -311,6 +311,37 @@ At this stage, while you still have easy access to the electronics bay, it is al
 
 As you will also observe in that picture, I passed the cable *under* one of the zip ties holding down the HC-12. I did this to alleviate strain on the HC-12's tiny and weak U.FL port. This prevents something like a simple bump of the wire from ripping it out. I'd recommend this method (which may need you to cut the zip tie and use another), or you can skip this step at your own risk.
 
+## ESC Calibration
+Excellent job wiring up the Centauri quadcopter! Before we move on to motor testing, it is important to perform a precise calibration of the onboard ESCs.
+
+What does *calibrating* the ESCs mean? It simply means informing each ESC of what the throttle "high point" and what the throttle "low point" PWM signal it should expect. The onboard Raspberry Pi Pico controls the throttle of each of the four motors by sending a PWM, or *Pulse Width Modulation*, signal to each of the four ESCs. I go into detail on this in [chapter 5](../chapter5) of the educational series, so check it out if you are interested! But for sake of this build guide, we'll carry on.
+
+Each of the four onboard ESCs must be calibrated. To calibrate the ESCs, you will have to load a very lightweight **calibration script** onto the Raspberry Pi Pico. This calibration script is *also* called `main.py` and thus will **replace** the flight controller's `main.py` you have already loaded onto it (if you did that in the previous step). But that's okay - you will load the flight controller code back on later anyway.
+
+You can find the calibration script here: [main.py](https://github.com/TimHanewich/centauri/blob/71f47c68b48a7addec97371a754718855d50b3c1/components/quadcopter/calibrate/main.py). You can save this script to your computer by clicking the download button at the top:
+
+![download](https://i.imgur.com/DF1bSS1.png)
+
+When you have it open in Thonny, you will have the opportunity to update the `motor` variable with the particular ESC you'd like to calibrate next. The process of calibrating each ESC will involve:
+1. Update the `motor` variable to the ESC you want to calibrate (`1`, `2`, `3`, or `4`) and saving it.
+2. Loading the `main.py` saved calibration script to the Pico, then unplugging it from your computer.
+3. Plug the quadcopter's battery in (power it on), which will commence the calibration.
+4. Once calibration is complete, unplug the quadcopter's battery.
+5. *Repeat the above for the remaining three ESCs*!
+
+The image below shows the `motor` variable you will update and save each time!
+
+![motor_num](https://i.imgur.com/6OCiwOg.png)
+
+**IMPORTANT: be sure to do this calibration with props OFF!** When you plug the quadcopter battery in, you will hear a series of beeps as the target ESC performs its calibration. I've provided a video below of my own Centauri quadcopter calibration to demonstrate this, with an explanation of the beeps you are expecting to hear.
+
+https://youtu.be/3cNhng4jsGI
+
+*Note: you may notice in my video that all four ESCs were being calibrated at once. This is because in a previous version of the calibration script, I had it written to perform all four ESC calibrations in one go! I later, through trial and error, found this did not consistently calibrate all four and instead pivoted to the one-by-one method, which works perfectly. But the beep patterns are consistent regardless.*
+
+Once all four of the ESCs are calibrated, you can load the Centauri Flight Controller code *back on* to the Pico. If you only removed/replaced the `main.py` (other flight controller code files are there), simply load the flight controller `main.py` onto the Pico; otherwise, loading the entire flight controller code base (multiple files) is fine as well.
+
+## Motor Connectivity Test
 Bravo! With all the connections made, you can now test the end-to-end motor connectivity in its current state.
 
 ![video running](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/V9xi3f6.gif)
@@ -374,36 +405,6 @@ After performing these swaps on the necessary motors, try the blue tape test aga
 Now, with your motors spinning in the right direction, it is time for a props-on test! A very simple thrust test to validate it can throttle up and produce thrust (moderate to high current draw) without any issues.
 
 Attach your props to the top of the motors. **Ensure you are placing the correct direction of props on each motor.** Each prop has a direction it produces downward thrust in (clockwise or counter-clockwise). Ensure you place the CW props on the CW motors and vice versa. You can tell them apart by the way they appear to "push" air down in whichever direction they spin in.
-
-## ESC Calibration
-Excellent job on putting together the Centauri quadcopter! Your build is now complete. Before we move on any further with actual testing, it is important to perform a precise calibration of the onboard ESCs.
-
-What does *calibrating* the ESCs mean? It simply means informing each ESC of what the throttle "high point" and what the throttle "low point" PWM signal it should expect. The onboard Raspberry Pi Pico controls the throttle of each of the four motors by sending a PWM, or *Pulse Width Modulation*, signal to each of the four ESCs. I go into detail on this in [chapter 5](../chapter5) of the educational series, so check it out if you are interested! But for sake of this build guide, we'll carry on.
-
-Each of the four onboard ESCs must be calibrated. To calibrate the ESCs, you will have to load a very lightweight **calibration script** onto the Raspberry Pi Pico. This calibration script is *also* called `main.py` and thus will **replace** the flight controller's `main.py` you have already loaded onto it (if you did that in the previous step). But that's okay - you will load the flight controller code back on later anyway.
-
-You can find the calibration script here: [main.py](https://github.com/TimHanewich/centauri/blob/71f47c68b48a7addec97371a754718855d50b3c1/components/quadcopter/calibrate/main.py). You can save this script to your computer by clicking the download button at the top:
-
-![download](https://i.imgur.com/DF1bSS1.png)
-
-When you have it open in Thonny, you will have the opportunity to update the `motor` variable with the particular ESC you'd like to calibrate next. The process of calibrating each ESC will involve:
-1. Update the `motor` variable to the ESC you want to calibrate (`1`, `2`, `3`, or `4`) and saving it.
-2. Loading the `main.py` saved calibration script to the Pico, then unplugging it from your computer.
-3. Plug the quadcopter's battery in (power it on), which will commence the calibration.
-4. Once calibration is complete, unplug the quadcopter's battery.
-5. *Repeat the above for the remaining three ESCs*!
-
-The image below shows the `motor` variable you will update and save each time!
-
-![motor_num](https://i.imgur.com/6OCiwOg.png)
-
-**IMPORTANT: be sure to do this calibration with props OFF!** When you plug the quadcopter battery in, you will hear a series of beeps as the target ESC performs its calibration. I've provided a video below of my own Centauri quadcopter calibration to demonstrate this, with an explanation of the beeps you are expecting to hear.
-
-https://youtu.be/3cNhng4jsGI
-
-*Note: you may notice in my video that all four ESCs were being calibrated at once. This is because in a previous version of the calibration script, I had it written to perform all four ESC calibrations in one go! I later, through trial and error, found this did not consistently calibrate all four and instead pivoted to the one-by-one method, which works perfectly. But the beep patterns are consistent regardless.*
-
-Once all four of the ESCs are calibrated, you can load the Centauri Flight Controller code *back on* to the Pico. If you only removed/replaced the `main.py` (other flight controller code files are there), simply load the flight controller `main.py` onto the Pico; otherwise, loading the entire flight controller code base (multiple files) is fine as well.
 
 ## Tethered Test
 Great! Now the quadcopter is able to produce downward thrust and, with the right flight settings flashed to it, can *in theory* fly! Before attempting a flight, a restrained thrust test can help check its operation under load, but **this is a hazardous test, not a casual bench check. Spinning propellers can cause serious injury, and the aircraft can shift, tip, or break free if the mounting fails. A propeller can also break or detach even if the aircraft remains secured.**
