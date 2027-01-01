@@ -264,6 +264,29 @@
 <p>At this stage, while you still have easy access to the electronics bay, it is also a good idea to connect the <strong>U.FL to SMA</strong> connector to the HC-12's U.FL port. This is the cable that will connect the HC-12 to the antenna which will later sit atop the mast. You can see this depicted in the picture below.</p>
 <p><img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/7rPJOCx.png" alt="HC-12 U.FL to SMA" /></p>
 <p>As you will also observe in that picture, I passed the cable <em>under</em> one of the zip ties holding down the HC-12. I did this to alleviate strain on the HC-12's tiny and weak U.FL port. This prevents something like a simple bump of the wire from ripping it out. I'd recommend this method (which may need you to cut the zip tie and use another), or you can skip this step at your own risk.</p>
+<h2>ESC Calibration</h2>
+<p>Excellent job wiring up the Centauri quadcopter! Before we move on to motor testing, it is important to perform a precise calibration of the onboard ESCs.</p>
+<p>What does <em>calibrating</em> the ESCs mean? It simply means informing each ESC of what the throttle &quot;high point&quot; and what the throttle &quot;low point&quot; PWM signal it should expect. The onboard Raspberry Pi Pico controls the throttle of each of the four motors by sending a PWM, or <em>Pulse Width Modulation</em>, signal to each of the four ESCs. I go into detail on this in <a href="../chapter5">chapter 5</a> of the educational series, so check it out if you are interested! But for sake of this build guide, we'll carry on.</p>
+<p>Each of the four onboard ESCs must be calibrated. To calibrate the ESCs, you will have to load a very lightweight <strong>calibration script</strong> onto the Raspberry Pi Pico. This calibration script is <em>also</em> called <code>main.py</code> and thus will <strong>replace</strong> the flight controller's <code>main.py</code> you have already loaded onto it (if you did that in the previous step). But that's okay - you will load the flight controller code back on later anyway.</p>
+<p>You can find the calibration script here: <a href="https://github.com/TimHanewich/centauri/blob/71f47c68b48a7addec97371a754718855d50b3c1/components/quadcopter/calibrate/main.py">main.py</a>. You can save this script to your computer by clicking the download button at the top:</p>
+<p><img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/233a9ebe/DF1bSS1.png" alt="download" /></p>
+<p>When you have it open in Thonny, you will have the opportunity to update the <code>motor</code> variable with the particular ESC you'd like to calibrate next. The process of calibrating each ESC will involve:</p>
+<ol>
+<li>Update the <code>motor</code> variable to the ESC you want to calibrate (<code>1</code>, <code>2</code>, <code>3</code>, or <code>4</code>) and saving it.</li>
+<li>Loading the saved <code>main.py</code> calibration script onto the Pico, then unplugging it from your computer.</li>
+<li>Plug the quadcopter's battery in (power it on), which will commence the calibration.</li>
+<li>Once calibration is complete, unplug the quadcopter's battery.</li>
+<li><em>Repeat the above for the remaining three ESCs</em>!</li>
+</ol>
+<p>The image below shows the <code>motor</code> variable you will update and save each time!</p>
+<p><img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/233a9ebe/6OCiwOg.png" alt="motor_num" /></p>
+<p><strong>IMPORTANT: be sure to do this calibration with props OFF!</strong> When you plug the quadcopter battery in, you will hear a series of beeps as the target ESC performs its calibration. I've provided a video below of my own Centauri quadcopter calibration to demonstrate this, with an explanation of the beeps you are expecting to hear.</p>
+<div class="video-wrap">
+  <iframe src="https://www.youtube.com/embed/3cNhng4jsGI" title="YouTube video player" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p><em>Note: you may notice in my video that all four ESCs were being calibrated at once. This is because in a previous version of the calibration script, I had it written to perform all four ESC calibrations in one go! I later, through trial and error, found this did not consistently calibrate all four and instead pivoted to the one-by-one method, which works perfectly. But the beep patterns are consistent regardless.</em></p>
+<p>Once all four of the ESCs are calibrated, you can load the Centauri Flight Controller code <em>back on</em> to the Pico. If you only removed/replaced the <code>main.py</code> (other flight controller code files are there), simply load the flight controller <code>main.py</code> onto the Pico; otherwise, loading the entire flight controller code base (multiple files) is fine as well.</p>
+<h2>Motor Connectivity Test</h2>
 <p>Bravo! With all the connections made, you can now test the end-to-end motor connectivity in its current state.</p>
 <p><img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/V9xi3f6.gif" alt="video running" /></p>
 <p>In the video above, you'll see I already assembled the antenna mast and attached to the rear left arm, running the U.FL to SMA cable to the top where a small 433 MHz antenna is attached. At this stage it isn't totally necessary as, even without an antenna, the HC-12 should be able to receive control commands when in close proximity to the transmitter itself. Only a few feet across a room should be doable without the antenna.</p>
@@ -301,6 +324,7 @@
 <p>After performing these swaps on the necessary motors, try the blue tape test again - hopefully now your motors spin in the correct direction!</p>
 <p>Now, with your motors spinning in the right direction, it is time for a props-on test! A very simple thrust test to validate it can throttle up and produce thrust (moderate to high current draw) without any issues.</p>
 <p>Attach your props to the top of the motors. <strong>Ensure you are placing the correct direction of props on each motor.</strong> Each prop has a direction it produces downward thrust in (clockwise or counter-clockwise). Ensure you place the CW props on the CW motors and vice versa. You can tell them apart by the way they appear to &quot;push&quot; air down in whichever direction they spin in.</p>
+<h2>Tethered Test</h2>
 <p>Great! Now the quadcopter is able to produce downward thrust and, with the right flight settings flashed to it, can <em>in theory</em> fly! Before attempting a flight, a restrained thrust test can help check its operation under load, but <strong>this is a hazardous test, not a casual bench check. Spinning propellers can cause serious injury, and the aircraft can shift, tip, or break free if the mounting fails. A propeller can also break or detach even if the aircraft remains secured.</strong></p>
 <p>Use a secure, sturdy test fixture and a stable, firmly anchored base designed to withstand the aircraft's full thrust and vibration. Both the mounting points and restraints must be strong enough for the load, without damaging the airframe or interfering with the propellers. Do not hold the aircraft down by hand or assume that adding weight to a loose object makes it safe. <strong>If you cannot verify that your setup is suitable, do not perform this test.</strong></p>
 <p>The pictures below show an improvised setup I previously used: zip ties securing the lower level to a weighted mesh organizer. They document my build, <strong>not a verified safe fixture or a setup to copy without assessing its strength and stability.</strong> Keep people, pets, loose objects, and yourself clear of the propellers and potential debris, wear eye protection, and plan how to stop the motors without approaching them. Never try to catch or restrain the aircraft if it moves; stop the motors from a safe distance.</p>
@@ -313,7 +337,7 @@
 <h2>Fly!</h2>
 <p>And that is it! The complete <em>core</em> of the quadcopter build. You can also add things like an FPV All-in-One (AIO) module for FPV flying which I will expand on in the future.</p>
 <p><img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/WRwrcy4.gif" alt="complete look around" /></p>
-<p>Be sure you also read the <a href="../transmitter-build-guide">Centuari Transmitter Build Guide</a> a complementary guide to this one for getting your quadcopter up and running!</p>
+<p>Be sure you also read the <a href="../transmitter-build-guide">Centauri Transmitter Build Guide</a> a complementary guide to this one for getting your quadcopter up and running!</p>
 <p><img src="https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/iVYgeHR.gif" alt="fly away" /></p>
 
       </div>
