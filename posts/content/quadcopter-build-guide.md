@@ -324,7 +324,7 @@ You can find the calibration script here: [main.py](https://github.com/TimHanewi
 
 When you have it open in Thonny, you will have the opportunity to update the `motor` variable with the particular ESC you'd like to calibrate next. The process of calibrating each ESC will involve:
 1. Update the `motor` variable to the ESC you want to calibrate (`1`, `2`, `3`, or `4`) and saving it.
-2. Loading the `main.py` saved calibration script to the Pico, then unplugging it from your computer.
+2. Loading the saved `main.py` calibration script onto the Pico, then unplugging it from your computer.
 3. Plug the quadcopter's battery in (power it on), which will commence the calibration.
 4. Once calibration is complete, unplug the quadcopter's battery.
 5. *Repeat the above for the remaining three ESCs*!
