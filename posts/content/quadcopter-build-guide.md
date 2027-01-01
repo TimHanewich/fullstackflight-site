@@ -376,7 +376,7 @@ Now, with your motors spinning in the right direction, it is time for a props-on
 Attach your props to the top of the motors. **Ensure you are placing the correct direction of props on each motor.** Each prop has a direction it produces downward thrust in (clockwise or counter-clockwise). Ensure you place the CW props on the CW motors and vice versa. You can tell them apart by the way they appear to "push" air down in whichever direction they spin in.
 
 ## ESC Calibration
-Excellent job on putting together the Centuari quadcopter! Your build is now complete. Before we move on any further with actual testing, it is important to perform a precise calibration of the onboard ESCs.
+Excellent job on putting together the Centauri quadcopter! Your build is now complete. Before we move on any further with actual testing, it is important to perform a precise calibration of the onboard ESCs.
 
 What does *calibrating* the ESCs mean? It simply means informing each ESC of what the throttle "high point" and what the throttle "low point" PWM signal it should expect. The onboard Raspberry Pi Pico controls the throttle of each of the four motors by sending a PWM, or *Pulse Width Modulation*, signal to each of the four ESCs. I go into detail on this in [chapter 5](../chapter5) of the educational series, so check it out if you are interested! But for sake of this build guide, we'll carry on.
 
@@ -397,7 +397,7 @@ The image below shows the `motor` variable you will update and save each time!
 
 ![motor_num](https://i.imgur.com/6OCiwOg.png)
 
-**IMPORTANT: be sure to do this calibration with props OFF!** When you plug the quadcopter battery in, you will here a series of beeps as the target ESC performs its calibration. I've provided a video below of my own Centauri quadcopter calibration to demonstrate this, with an explanation of the beeps you are expecting to hear.
+**IMPORTANT: be sure to do this calibration with props OFF!** When you plug the quadcopter battery in, you will hear a series of beeps as the target ESC performs its calibration. I've provided a video below of my own Centauri quadcopter calibration to demonstrate this, with an explanation of the beeps you are expecting to hear.
 
 https://youtu.be/3cNhng4jsGI
 
@@ -429,6 +429,6 @@ And that is it! The complete *core* of the quadcopter build. You can also add th
 
 ![complete look around](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/WRwrcy4.gif)
 
-Be sure you also read the [Centuari Transmitter Build Guide](../transmitter-build-guide) a complementary guide to this one for getting your quadcopter up and running!
+Be sure you also read the [Centauri Transmitter Build Guide](../transmitter-build-guide) a complementary guide to this one for getting your quadcopter up and running!
 
 ![fly away](https://github.com/TimHanewich/fullstackflight-site/releases/download/bb0b9ae8/iVYgeHR.gif)
