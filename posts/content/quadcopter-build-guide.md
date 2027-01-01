@@ -320,7 +320,7 @@ Each of the four onboard ESCs must be calibrated. To calibrate the ESCs, you wil
 
 You can find the calibration script here: [main.py](https://github.com/TimHanewich/centauri/blob/71f47c68b48a7addec97371a754718855d50b3c1/components/quadcopter/calibrate/main.py). You can save this script to your computer by clicking the download button at the top:
 
-![download](https://i.imgur.com/DF1bSS1.png)
+![download](https://github.com/TimHanewich/fullstackflight-site/releases/download/233a9ebe/DF1bSS1.png)
 
 When you have it open in Thonny, you will have the opportunity to update the `motor` variable with the particular ESC you'd like to calibrate next. The process of calibrating each ESC will involve:
 1. Update the `motor` variable to the ESC you want to calibrate (`1`, `2`, `3`, or `4`) and saving it.
@@ -331,7 +331,7 @@ When you have it open in Thonny, you will have the opportunity to update the `mo
 
 The image below shows the `motor` variable you will update and save each time!
 
-![motor_num](https://i.imgur.com/6OCiwOg.png)
+![motor_num](https://github.com/TimHanewich/fullstackflight-site/releases/download/233a9ebe/6OCiwOg.png)
 
 **IMPORTANT: be sure to do this calibration with props OFF!** When you plug the quadcopter battery in, you will hear a series of beeps as the target ESC performs its calibration. I've provided a video below of my own Centauri quadcopter calibration to demonstrate this, with an explanation of the beeps you are expecting to hear.
 
